@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myanmar Case Study – Part 2 (Dark)</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0e1120; --panel:#171b2f; --panel2:#1e2340; --ink:#e9ecf8; --muted:#9aa3c2; --line:#2a3050;
+  --blue:#7aa7ff;   --blue-bg:#16264d;
+  --amber:#ffc65c;  --amber-bg:#3a2c0e;
+  --green:#5fdc9e;  --green-bg:#0f3326;
+  --purple:#c4a2ff; --purple-bg:#2a1d4a;
+  --red:#ff8a8a;    --red-bg:#40181d;
+  --teal:#62d9e6;   --teal-bg:#0e3238;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:30px 16px 90px}
+
+.hero{background:linear-gradient(135deg,#1b2350,#2a1d4a);border:1px solid var(--line);border-radius:26px;padding:24px 26px;margin-bottom:22px}
+h1.title{font-size:1.55rem;line-height:1.3;margin:0 0 12px;font-weight:800}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 14px;font-size:.92rem;color:var(--ink)}
+
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 24px}
+.toc b{color:var(--blue)}
+.toc ol{margin:8px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--blue)}
+
+h2{font-size:1.4rem;line-height:1.3;margin:52px 0 16px;padding:13px 20px;background:var(--blue-bg);color:var(--blue);border:1px solid rgba(122,167,255,.35);border-radius:20px;font-weight:800}
+h3{font-size:1.08rem;margin:30px 0 10px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:10px}
+h3:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--purple);flex:none}
+p{margin:10px 0}
+ul{margin:8px 0 12px;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:var(--blue)}
+b{font-weight:700}
+
+/* colored rounded boxes: label on its own line */
+.box{border-radius:22px;padding:16px 20px 17px;margin:18px 0;border:1.5px solid;line-height:1.6}
+.box .lab{display:block;width:fit-content;margin:0 0 10px;padding:3px 13px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#10131f}
+.def{background:var(--blue-bg);border-color:var(--blue)}     .def .lab{background:var(--blue)}
+.key{background:var(--amber-bg);border-color:var(--amber)}   .key .lab{background:var(--amber)}
+.ex{background:var(--green-bg);border-color:var(--green)}    .ex .lab{background:var(--green)}
+.quote{background:var(--purple-bg);border-color:var(--purple)} .quote .lab{background:var(--purple)}
+.quote{font-style:italic} .quote .lab{font-style:normal}
+.warn{background:var(--red-bg);border-color:var(--red)}      .warn .lab{background:var(--red)}
+.who{background:var(--teal-bg);border-color:var(--teal)}     .who .lab{background:var(--teal)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel2);border:1.5px solid var(--blue);border-radius:20px;padding:14px 12px;text-align:center}
+.stat.r{border-color:var(--red)} .stat.g{border-color:var(--green)} .stat.a{border-color:var(--amber)} .stat.p{border-color:var(--purple)}
+.stat .n{font-size:1.65rem;font-weight:800;line-height:1.15;color:var(--blue)}
+.stat.r .n{color:var(--red)} .stat.g .n{color:var(--green)} .stat.a .n{color:var(--amber)} .stat.p .n{color:var(--purple)}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:5px;line-height:1.35}
+
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:16px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;line-height:1.5}
+th{background:var(--blue);color:#10131f;text-align:left;padding:10px 14px;font-weight:800}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+td:first-child{font-weight:700;color:var(--amber);max-width:240px}
+@media (max-width:620px){td:first-child{white-space:normal}}
+
+.tl{border-left:3px solid var(--line);margin:16px 0 16px 10px;padding-left:20px;font-size:.96rem}
+.tl div{margin:10px 0;position:relative;background:var(--panel);border-radius:14px;padding:8px 14px}
+.tl div:before{content:"";position:absolute;left:-29px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.tl b{color:var(--blue);margin-right:4px}
+@media (max-width:620px){.toc ol{columns:1}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1 class="title">2 | SOCIOLOGY OF DEVELOPMENT AND MIGRATION — MYANMAR CASE STUDY (Unit 2)</h1>
+<div class="meta"><span class="chip">Professor: Andrea Castronovo</span><span class="chip">Part 2</span></div>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">SSR and DDR: peace sustainability</a></li>
+<li><a href="#s2">Actors' positions on security</a></li>
+<li><a href="#s3">The 2021 coup and the resistance</a></li>
+<li><a href="#s4">Governance under ongoing war</a></li>
+<li><a href="#s5">Natural resources and political economy</a></li>
+<li><a href="#s6">Women's political participation</a></li>
+<li><a href="#s7">Climate change and conflict</a></li>
+<li><a href="#s8">Gendered repression and women in governance</a></li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1">1. SSR and DDR: peace sustainability</h2>
+<div class="box key"><b class="lab">KEY IDEA</b>Ceasefires and political dialog = the entry point into a peace process; security sector reform (SSR) and disarmament, demobilization and reintegration (DDR) determine whether peace can endure. They are not technical end-stage mechanisms but political battlegrounds.</div>
+<ul>
+<li>Still relevant after the 2021 coup: any future settlement must answer who controls legitimate violence, how armed actors are transformed, and whether security institutions can be restructured along democratic and federal principles.</li>
+<li>Two questions for the transition: will the military give up its structural and constitutional power; will ethnic armed forces (some run entire territories and parallel governments) leave the armed struggle and join civil society.</li>
+</ul>
+<div class="box quote"><b class="lab">NCA, Chapter 3, Article 6</b>"we will negotiate and implement issues related to troop recruitment by ethnic armed organization in accordance with the implementation of this nationwide ceasefire agreement and the process of security reintegration."</div>
+<ul>
+<li>"Security reintegration" is never defined; unclear whether it follows SSR and DDR models.</li>
+<li>Prof. Zubaidi (University of New England, Australia; Senior Fellow, Center for Security Governance): DDR and SSR are highly sensitive in the peace process and downplayed because of their possible negative political implications.</li>
+<li>Postponing DDR sped up early negotiations but risked a later stalemate: no shared agenda on disarmament.</li>
+</ul>
+<div class="box def"><b class="lab">SEQUENCING</b>Delaying security issues for short-term political progress is a common strategy; without a shared understanding of their future resolution it becomes a source of fragility. Myanmar avoided confrontation but embedded unresolved security tension into the peace architecture.</div>
+
+<h3>DDR: two generations</h3>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>First generation</th><th>Second generation</th></tr>
+<tr><td>Target</td><td>Ex-combatants as individuals, seen as a threat to national security</td><td>Ex-combatants + families and communities + those affected by armed violence</td></tr>
+<tr><td>Logic</td><td>Neorealist vision of peace and state building; disarmament and demobilization</td><td>Links DDR to development and social re-establishment</td></tr>
+</table></div>
+<ul>
+<li>Criticized for lacking national ownership and for a centralized peace architecture reinforcing state-centered liberal peacebuilding.</li>
+<li>Outcome depends on political dialog and mutual trust. DDR is part of a multidimensional process, not only a mechanism for dismantling non-state armies.</li>
+<li>As a "neutral technical exercise" it reproduces the power asymmetries behind the conflict. Ethnic armed groups saw DDR not as confidence building but as an instrument of political subordination.</li>
+</ul>
+<div class="box def"><b class="lab">SSR</b>Broader process involving all main security actors: armed forces, police, judiciary, militias. Reforms how institutions are organized, make decisions, and relate to political authority. <b>UN:</b> improve the effectiveness and accountability of security institutions so they protect both state and people without discrimination, respecting human rights and the rule of law. DDR is often one component. Addresses constitution, justice system, long-term security of citizens.</div>
+<ul>
+<li>Critique: top-down liberal state-building model; ignores culture, informal security and justice systems; weakens local ownership.</li>
+<li>In Myanmar, ethnic armed organizations built policing, justice, provision and taxation; SSR ignoring this reinforces perceptions of state domination.</li>
+<li>Nepal, the Philippines, East Timor: negotiations do not follow a set sectoral pattern; the dialog is a hybrid of DDR and SSR elements.</li>
+<li>In Myanmar, SSR talks focus on integrating non-state armed actors into the national army instead of democratizing the security sector and improving security governance.</li>
+<li>Prof. Zubaidi: changing institutional culture and behavior (good governance, transparency, accountability, human rights) matters more than reforming the sector itself. Needs a change in the cultural approach to violence within institutions.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>The culture of violence within the Tatmadaw, fueled by conflict and military regimes, is the real underlying element of the country's destabilization.</div>
+
+<!-- 2 -->
+<h2 id="s2">2. Actors' positions on security</h2>
+<div class="box who"><b class="lab">TATMADAW</b>Primary authority on security; sees itself as sole legitimate guardian of national unity, guided by the "three main national causes". Sharing power with ethnic groups or civilians = threat. Constitutionally protected, so likely to remain dominant in any SSR talk, which limits reform.</div>
+<div class="box who"><b class="lab">MILITIAS (BGFs and People's Militia)</b>Considered inside the Tatmadaw command, so no seat at the table. BGFs have autonomy in their operational areas and compete with ethnic armed organizations over economic activities, legitimacy and taxation of the same communities. Some, once ethnic forces, kept political organizations linked to ethnic parties in Parliament; yet no BGF or militia joined the security negotiations, although the outcome affects them.</div>
+<div class="stats">
+<div class="stat"><div class="n">100,000+</div><div class="l">ethnic armed group soldiers</div></div>
+<div class="stat a"><div class="n">180,000</div><div class="l">militia soldiers</div></div>
+<div class="stat r"><div class="n">280,000+</div><div class="l">armed individuals outside civil society (no official census; pre-2021 estimates)</div></div>
+</div>
+<ul>
+<li>Without DDR for these individuals, lasting peace remains a failed goal.</li>
+</ul>
+<div class="box def"><b class="lab">SECURITY DILEMMA</b>Actions by one actor to increase its own security are read as threats by others, prompting countermeasures that reduce overall security. Armed groups fear that after disarming they would be eliminated; their army = security of their communities + core of their political leverage. Keeping arms = rational response to uncertainty. Disarmament = vulnerability.</div>
+<ul>
+<li>Tatmadaw: ethnic armies are a threat; disarm first (before constitutional amendments or federalism).</li>
+<li>Ethnic groups: approve security sector reform first, as proof of the military's goodwill.</li>
+</ul>
+<h3>Positions in the public debate</h3>
+<div class="tbl-wrap"><table>
+<tr><th style="width: 28%;">Actor</th><th style="width: 72%;">Position</th></tr>
+<tr><td>Tatmadaw</td><td>DDR over SSR; talks limited to disarming ethnic groups and integrating them into the existing system; single army; guarantee of non-secession as precondition. Internal view: Nepal's model (DDR of insurgents into the existing national army) as sustainable. Logic: asymmetry of power; ethnic groups control no major city and the state administers all populated areas, so no drastic SSR for the military</td></tr>
+<tr><td>Ethnic groups that signed the NCA</td><td>Federalism and the principles of a United Federal Army, as the base of the future federal security system (Union and state/regional levels). Order: internal agreement, then principles with the government and Tatmadaw, then command structure, functions, chain of command; only then SSR and DDR. Transition of 10 years for disarmament and reintegration, entire process up to 20 years; keep armies until SSR is completed</td></tr>
+<tr><td>Non-signatories: Federal Policy Negotiation and Consultative Committee ("Ethnic Committee")</td><td>Keep the status quo of the Special Regions; authority over local security forces until a federal system exists; ethnic armies in each state under local autonomy. Mainly the vision of one group: the Wa</td></tr>
+</table></div>
+<ul>
+<li>Counter to the Tatmadaw argument: no ethnic group held a major city, but the territory under ethnic armed groups was considerable; it expanded drastically after 2021.</li>
+</ul>
+<h3>Way forward</h3>
+<ul>
+<li>Integrate DDR into a structured federalism + SSR program: more civilian and democratic control of security forces, including police;</li>
+<li>military should compromise on SSR without demanding pre-emptive disarmament;</li>
+<li>disarmament and reintegration are inevitable for ethnic groups and militias: some fighters integrated into the national security system, many reintegrated into civilian life;</li>
+<li>all within a reform that changes the culture of violence at the institutional level.</li>
+</ul>
+<div class="box key"><b class="lab">THREE LESSONS</b>1) Peace agreements are entry points into prolonged struggles over power and legitimacy, not endpoints. 2) DDR without political guarantees risks reproducing domination instead of reconciliation. 3) SSR that redesigns institutions without addressing military culture, civilian control and democratic accountability stays incomplete.<br><br>Sustainable peace needs not only silencing the guns but redefining who controls them, under what authority, and for whose security.</div>
+
+<!-- 3 -->
+<h2 id="s3">3. The 2021 coup and the resistance</h2>
+<div class="tl">
+<div><b>8 Nov 2020</b> General election: NLD landslide, larger majority than in 2015; judged credible by international and domestic observers. For the military: a political defeat and a challenge to its role</div>
+<div><b>1 Feb 2021</b> Before the new parliament's first session: arrest of Aung San Suu Kyi, the president, all cabinet members, NLD Central Executive Committee, other party members, civil society; internet and mobile networks cut; state TV off the air; state of emergency under the 2008 Constitution; all power to Commander-in-Chief Min Aung Hlaing for one year. Claim: election fraud ("a standard lie used by all dictators")</div>
+<div><b>2 Feb 2021</b> Doctors and nurses of Mandalay General Hospital refuse to work for the military: start of the CDM</div>
+<div><b>16 Apr 2021</b> National Unity Government (NUG) announced, with NLD elected officials and ethnic minority members</div>
+<div><b>5 May 2021</b> NUG forms the People's Defense Forces (PDF)</div>
+<div><b>June 2021</b> Junta cancels the 2020 election results</div>
+<div><b>~Sept 2021</b> After seven months, the NUG declares a nationwide defensive war</div>
+</div>
+<ul>
+<li>Early protests: pots and pans every night in Yangon (8–9 p.m.); tens of thousands in the streets; crackdown with killings, arrests, torture; Buddhists, Christians, Muslims, Hindus protest together; Generation Z key from the start.</li>
+</ul>
+<div class="box def"><b class="lab">CIVIL DISOBEDIENCE MOVEMENT (CDM)</b>Mass strike of public and private sector workers and civil society; withdrawing labor from administration and governance. First sector: health workers.</div>
+<div class="box quote"><b class="lab">LAND RIGHTS ACTIVIST who joined the CDM (interview)</b>"this system will destroy the future of our children and ours, so we cannot let that happen." And: "although our contribution is small, we hope it will be an obstacle for the junta."</div>
+<div class="stats">
+<div class="stat"><div class="n">110+</div><div class="l">hospitals and health departments in 50 townships, 2 days after the coup</div></div>
+<div class="stat g"><div class="n">90%</div><div class="l">of healthcare workers in the CDM in month one</div></div>
+<div class="stat a"><div class="n">200,000</div><div class="l">teachers on strike (NUG figure)</div></div>
+<div class="stat"><div class="n">90%</div><div class="l">of 30,000 railway workers within a week</div></div>
+<div class="stat r"><div class="n">400,000+</div><div class="l">civil servants within weeks: bureaucracy gutted</div></div>
+</div>
+<ul>
+<li>Teachers: many had volunteered in the November 2020 vote during COVID-19, so the fraud excuse was an insult to them.</li>
+<li>Also on strike: ministries (Religious Affairs, Transport and Communications, Electricity and Energy, Social Welfare, Information, Health, Education, Planning and Finance, Foreign Affairs); port and harbor workers; miners; workers in military equipment factories under the Ministry of Defense.</li>
+<li>Defections: 2,000 soldiers reported in September 2021; by December 2021, People's Embrace (organization founded by defectors) counted 6,000 police in contact.</li>
+</ul>
+<h3>From peaceful protest to armed resistance</h3>
+<ul>
+<li>Military response: violent crackdowns, arrests, torture, rape, killings; movement became partially, later fully, armed, focused on defending civilians and targeting military personnel and property.</li>
+<li>Defense forces: young men and women, homemade weapons at first; hundreds of small groups, urban and rural; PDF = coordination and organizational capacity.</li>
+<li>About 250 groups in the first 10 months, from small underground urban cells to units of hundreds of fighters.</li>
+<li>Asymmetric warfare: assassinations of regime-appointed administrators, members of military-backed parties, security personnel and alleged informants (<i>dalan</i>); improvised explosive devices; targets = administration buildings, military-owned businesses, police stations, military posts, checkpoints; drive-by shootings; attacks on convoys (supply lines).</li>
+<li>Many groups trained by long-established ethnic armed organizations in the borderlands.</li>
+<li>Control: large rural and peri-urban areas under resistance; extensive contested territory; major cities held by the junta, with increasingly unstable control.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Better understood as a nationwide revolution (multidimensional, multisectoral) than as a civil war: it builds the base of a new society, with parallel democratic governance, public services, education and healthcare; aim = federal democracy. Ethnic armed forces and the post-coup resistance reclaimed large territory and began a federal state-building process. Repression accelerated, not suppressed, mobilization; armed resistance is not an endpoint: it raises questions of administering territory, regulating violence, justice, civilian needs. Contest over who governs Myanmar and in whose name; "multidimensional political arena" instead of state vs. rebels.</div>
+
+<!-- 4 -->
+<h2 id="s4">4. Governance under ongoing war</h2>
+<ul>
+<li>Pre-coup: ethnic forces provided humanitarian assistance, taxes, healthcare, education, dispute settlement, justice. Mostly the older groups: Karen National Union (KNU), Kachin Independence Organization (KIO). Mixed administration areas: jointly governed or contested; villages received limited services from ethnic forces and the central state and faced overlapping taxation.</li>
+</ul>
+<div class="stats">
+<div class="stat r"><div class="n">~100 towns</div><div class="l">lost by the military by January 2026 to ethnic forces and PDFs, mostly north and west</div></div>
+</div>
+<ul>
+<li>Limit for resistance groups: military airstrikes and long-range shelling.</li>
+<li>Patchwork: from organic village governance by traditional leaders to township administration by new resistance groups, often under the NUG. Ethnic forces increasingly work with other stakeholders on area-based governance less tied to ethnicity: federal democracy "from the bottom up".</li>
+<li>NUG = the most institutionalized body at the national and international level (ministries, offices abroad); not officially present in ethnic-force areas, where most services are provided. Local structures in Bamar-majority areas: Sagaing, Magway, Tanintharyi. Its branches overlap with ethnic forces in Karenni and Karen states and with independent forces in Sagaing.</li>
+<li>Chin: attempts at statewide entities ended in two or three parallel competing resistance councils.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Type</th><th>Description and examples</th></tr>
+<tr><td>1. Direct ethnic forces governance</td><td>Often one-party state in the name of one ethnic group (Arakan, Wa); decades-long administration</td></tr>
+<tr><td>2. Emergent post-coup, area-based governance</td><td>More inclusion of civilians and local minorities; Karenni State governance council</td></tr>
+<tr><td>3. Transitional governance</td><td>Moving from type 1 to type 2; Karen, Ta'ang</td></tr>
+<tr><td>4. Local resistance administration in non-minority areas</td><td>Often NUG-aligned; Magway, Sagaing, Tanintharyi</td></tr>
+</table></div>
+
+<h3>Type 1: direct ethnic forces governance</h3>
+<ul>
+<li>Oldest groups (Karen, Kachin) and new ones (Arakan Army in Rakhine State). Goals differ: Karen, Karenni, Chin aim at a federal democracy aligned with the NUG; the Wa seek self-autonomy ("confederation model"). The Arakan Army (most of Rakhine State) and the Wa (large part of central and northern Shan State, Thai border area) = confederation based on the recognition of sovereign ethnic authority.</li>
+<li>"State within a state": taxes, healthcare, education. In newly expanded territory: return of displaced residents (Rakhine; Ta'ang in northern Shan State), administration, judiciary, law enforcement, schools, agricultural programs, trade policies; some banned small and large scale mining, drafted conservation policies, acted against illegal gem mining, required new business permits.</li>
+<li>Joint administration by several forces: joint committee with village leaders; joint checkpoints (traffic and taxation); joint investigations of complaints.</li>
+<li>Some ethnic forces keep ceasefires with the junta, from tense coexistence to cooperation; more stability and no airstrikes or shelling.</li>
+<li><b>Challenges:</b> engagement with other ethnolinguistic communities (Arakan Army and the Rohingya: human rights abuses); hostility between ethnic forces over territory; lack of inclusion for non-dominant communities.</li>
+</ul>
+<h3>Type 2: Karenni model</h3>
+<div class="box def"><b class="lab">KARENNI INTERIM EXECUTIVE COUNCIL (IEC)</b>Emerged from the Karenni State Consultative Council (KSCC, formed in 2021) by state MPs elected in 2020, ethnic forces, new anti-junta armed groups, political parties, civil society, women's and youth organizations, and local CDM strike committees. KSCC = policy guidance, checks and balances among the branches, executive, legislative and judicial in line with Karenni law.</div>
+<ul>
+<li>Includes armed and non-armed actors and consultation of non-dominant subgroups (minorities marginalized by local elites).</li>
+<li>Citizenship in a geographic region, not one ethnicity: all ethnicities including Bamar; recognizes NLD and other lawmakers elected in 2020.</li>
+<li>Success tied to early support from the largest pre-coup ethnic force in Karenni; young leaders + older leaders. Faces severe security, political, economic challenges; a model for other anti-junta bodies.</li>
+</ul>
+<h3>Type 3: transitional</h3>
+<ul>
+<li><b>Ta'ang (Northwest Shan State):</b> outside the two-township Self-Administered Zone of the 2008 Constitution. Ta'ang National Liberation Army (TNLA) claims authority over seven townships; third draft of a Ta'ang Constitution under consultation; committees under the Department of Administration, Security, Education, Health Protection, Land Conservation; Ta'ang Political Consultative Committee (like the IEC but ethnic-based). Challenge: recognize suppressed Ta'ang self-determination while including others (Kachin, other minorities): a minority within a minority.</li>
+<li><b>Karen:</b> KNU developing the "Kawthoolei" governing body (Kawthoolei = Karen Free State) for the seventh district. Four groups: ethnic forces; civil society including youth and women; elected representatives of the area; representatives of non-Karen communities, but not other ethnic forces. Villagers select representatives.</li>
+</ul>
+<h3>Type 4: local resistance administration</h3>
+<ul>
+<li>Anti-junta resistance in central Myanmar, Bamar majority and traditional recruiting ground of the Tatmadaw, conflict-free for decades.</li>
+<li><b>Bamar People's Liberation Army (BPLA):</b> new Bamar-identity armed group, armed and trained by Karen forces; one of the first explicitly Bamar organizations to endorse federalism and to frame the Bamar as fellow ethnic nationalities of the Union. Bamar regions are new to federalism.</li>
+<li>Sagaing: dialogs for a region-based alliance; Mandalay: negotiation and drafting committee of MPs elected in 2020, parties and civil society as interim administration; January 2023: Ayeyarwady Federal Council; similar initiatives in Tanintharyi.</li>
+<li>Kachin forces influence local PDFs in north Sagaing and Magway; groups work with churches and monasteries via joint committees; elsewhere rivalry among resistance forces.</li>
+<li><b>NUG three-part structure:</b> Pa Ka Pa (People's Administration); Pa Sa Pa (People's Defense System); Pa La Pa (People's police team); mainly Sagaing and Magway. They collect taxes, settle disputes, provide education and healthcare, enforce law (including detaining people suspected of violating NUG policies). Overlapping duties.</li>
+<li>Credit for good governance and grassroots support, but also abuses by armed local bodies; tensions with communities; friction between independent groups and NUG-aligned ones.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>The collapse of central administration produced not an absence of governance but a proliferation of arrangements. Ethnic "state within a state" models are effective but tied to ethnic identity and sometimes exclusionary. Hybrid models (Karenni) shift toward citizenship and geography-based authority = federal democracy articulated from below, not imposed by elite negotiation. Ta'ang and Karen: minorities within minorities aware of the risk of new domination. Risks: uneven institutionalization, overlapping authority, abuses. Armed conflicts are also about the <b>production of political order</b>; the post-coup phase is a formative phase of reconfiguring authority, with federalism, autonomy and democracy tested in practice.</div>
+
+<!-- 5 -->
+<h2 id="s5">5. Natural resources and political economy</h2>
+<ul>
+<li>Natural resources are one fundamental element of the equation: control of land, forest, minerals, energy, extractive rents shaped violence, ceasefires, governance, bargaining. Wars are rarely sustained by ideology alone; peace processes happen inside economies adapted to war.</li>
+<li>Civil wars are self-financed (taxation, smuggling, extraction, trade routes) rather than externally sponsored as in the Cold War.</li>
+</ul>
+<div class="box def"><b class="lab">THREE DYNAMICS OF WAR ECONOMIES</b>1) Resource wealth reduces incentives for compromise. 2) Ceasefires transform rather than dismantle war economies (from battlefield violence to economic consolidation). 3) Agreements ignoring resource governance risk "violent peace": reduced fighting + entrenched exploitation and inequality.</div>
+<ul>
+<li>Resources are active, structuring forces; civil wars as complex adaptive systems (violence, governance, extraction, environmental change evolve together).</li>
+<li>Resources: jade, timber, gold, rare earth minerals, hydropower, soils, agricultural land. They financed armed actors, enabled patronage, produced hybrid authority blurring war/peace, legal/illegal, state/non-state.</li>
+<li><b>Afterlife of conflict:</b> infrastructures, incentives and inequalities of war persist beyond negotiations. Not a linear path (extraction, grievance, war): extraction is embedded in evolving systems of power.</li>
+</ul>
+<h3>Historical governance</h3>
+<ul>
+<li>Authoritarian control, weak institutions, systematic corruption; resources = instruments of regime survival. Timber, mining, gemstones, hydropower dominated by military-owned enterprises, military-linked companies, politically connected cronies. No environmental protection, consultation, revenue sharing.</li>
+<li>Two consequences: grievances (lands taken without consent or compensation); parallel extractive economies financing ethnic armed organizations = "political economy of war".</li>
+<li>Rebel governance: armed groups regulated land access, issued permits, taxed trade (timber, minerals, narcotics, energy); new hierarchies; hybrid organizations; vested interests complicate peace: resource control became an end in itself.</li>
+</ul>
+<div class="tl">
+<div><b>Sept 2011</b> President Thein Sein suspends the Chinese-backed Myitsone Dam: first major project halted because of public resistance. Also protests against the Dawei Development Project and its coal-fired power plant</div>
+<div><b>2012</b> Ministry of Environmental Conservation and Forestry; Environmental Conservation Law (limited impact, delayed implementation; rules drafted with public and private stakeholders)</div>
+<div><b>2015</b> Nationally determined contribution: alignment with the Paris Agreement, despite continued deforestation, illegal logging, destructive mining by military-connected companies; jade landslides and repressed protests; transparency mechanisms struggle with jade</div>
+<div><b>2016–2021</b> Aung San Suu Kyi and NLD: peace process prioritized over political economy; Ministry of Natural Resources and Environmental Conservation; nationwide logging suspension; national environmental policy; weak state capacity, military interests, armed actors in the borderlands; jade and hydropower still tied to militarization and corruption</div>
+<div><b>Feb 2021</b> Coup: transparency and participation abandoned; junta suspended from international initiatives (loss of leverage); gold mining, rare earth extraction, illegal logging expanded, protected by military-linked actors and militias; environmental activists arrested, in exile, underground or in armed resistance</div>
+</div>
+<div class="box key"><b class="lab">KEY IDEA</b>Reforms in law and policy do not automatically become structural transformation. Reforms that do not dismantle the underlying power structure stay fragile and reversible: environmental governance, like the peace process, did not survive the new authoritarian regime.</div>
+
+<!-- 6 -->
+<h2 id="s6">6. Women's political participation</h2>
+<ul>
+<li>Post-2010 reforms opened limited space; women's organizations worked with the Myanmar National Committee for Women's Affairs (leading government agency) on the National Strategic Plan for the Advancement of Women. Feminist peace and state-building scholarship: transitions = fragile windows of opportunity.</li>
+</ul>
+<div class="stats">
+<div class="stat"><div class="n">4% → 10%</div><div class="l">elected women, 2010 → 2015</div></div>
+<div class="stat a"><div class="n">13% / ~14%</div><div class="l">lower / upper house (2015)</div></div>
+<div class="stat r"><div class="n">2 of 166</div><div class="l">military appointees (25% reserved seats) were women</div></div>
+<div class="stat g"><div class="n">16% / 18%</div><div class="l">2020: national / state and region parliaments</div></div>
+<div class="stat p"><div class="n">26% / 21%</div><div class="l">women MPs globally / in Asia (Jan 2022)</div></div>
+</div>
+<ul>
+<li>2015: state and region parliaments averaged 12% elected women, 10% including military appointees. 2020 = highest number of women elected in Myanmar's history, still very low internationally: formal inclusion often does not become substantive power.</li>
+</ul>
+<h3>Women in the peace process</h3>
+<ul>
+<li>Women should be seen as political actors in conflict resolution and peacebuilding, not only victims. Feminist peace theory: sustainable peace = presence of social justice and equality, not only absence of violence.</li>
+<li>Under Thein Sein (2010–2015): no women in the 11-member main peace committee; NCA signatories: only two female MPs among the 50 representatives.</li>
+<li>Alliance for Gender Inclusion in the Peace Process pushed for a 30% gender quota at the 2016 Union Peace Conference; no binding mechanism. Women often observers or facilitators, not decision makers: symbolic inclusion.</li>
+<li><b>Barriers:</b> first-past-the-post electoral system; seats reserved for the Tatmadaw; parties rarely recruit, train or promote women; local structural, institutional and cultural barriers (limited access to political networks; time and resource constraints; gendered expectations of leadership); cultural and religious norms questioning women's leadership.</li>
+</ul>
+<h3>After the coup</h3>
+<div class="stats">
+<div class="stat"><div class="n">60%+</div><div class="l">of frontline protest leaders were women (Gender Equality Network)</div></div>
+<div class="stat g"><div class="n">70–80%</div><div class="l">of CDM leaders</div></div>
+<div class="stat a"><div class="n">21%</div><div class="l">of NUG ministers and deputy ministers (Feb 2024)</div></div>
+</div>
+<ul>
+<li>Highest confidence in women's movements in Southeast Asia.</li>
+<li>Women were also the majority of demonstrators in many urban protests: organizing marches, logistics, morale. Roles: strikers, resistance fighters, medics, intelligence operatives, logistics, trainers, humanitarian aid, social services, informal governance, village administrations to national opposition.</li>
+<li>Present in the Karenni State Consultative Council, the Ta'ang Political Consultative Committee, People's Administration Team (central region), village bodies: bottom-up state building and peacebuilding.</li>
+<li>Political crisis temporarily destabilizes gender hierarchies; with parties and parliament suspended, politics moved to street activism, labor resistance, community organizing: more accessible to women, especially younger ones with civil society, labor union, student movement experience.</li>
+<li>CDM: female civil servants, healthcare workers, teachers, bank employees paralyzed state administration; challenged military authority and patriarchal views of women's labor as secondary or apolitical. Cost: arrest, torture, surveillance, loss of housing and income.</li>
+<li>Armed resistance: men are numerically dominant in the PDFs and ethnic armed organizations, but women also joined. Counters the narrative of women as only peaceful. Agency shaped by structural violence and limited choices, not essentialized gender identities. Many framed it as a response to the failure of peaceful protest and a struggle for dignity, autonomy, federal democracy.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7">7. Climate change and conflict</h2>
+<div class="box key"><b class="lab">FEEDBACK LOOP OF VIOLENCE AND VULNERABILITY</b>Climate change raises conflict risk through indirect pathways (shrinking livelihoods, displacement, migration), depending on the political, social and military context; violent conflict makes populations more vulnerable to weather shocks. In Myanmar they reinforce each other: conflict frustrates environmental efforts, climate change increases instability.</div>
+<ul>
+<li>One of the most climate-vulnerable countries: floods, cyclones, extreme heat, landslides; 5+ million people in low-lying coastal regions; majority rural, dependent on climate-vulnerable agriculture, fisheries, forestry. Illegal logging worsens landslides in the annual rainy season.</li>
+<li>Coping with environmentally disruptive livelihoods: Tanintharyi (southern coast), farmers and fishers turned to charcoal production, causing deforestation; demand for household charcoal rose after the coup.</li>
+<li>Land tenure: ethnic minorities rely on customary land and forests; insecurity feeds resentment against the military. Poor harvests (drought, floods) lead to debt; poor families are charged up to 10% interest per month by landowners.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Event</th><th>State response</th></tr>
+<tr><td>Cyclone Nargis, 2008 (130,000+ dead)</td><td>Complete incompetence; only strategy: restrict access and communication to the Irrawaddy Delta to deflect criticism</td></tr>
+<tr><td>Cyclone, 2023 (Rakhine State)</td><td>Junta militarized the response; restricted UN and international NGO access. The Arakan Army, with local civil society, delivered aid and evacuated 100,000+ people. The stateless Rohingya, without freedom of movement, were disproportionately affected</td></tr>
+</table></div>
+<ul>
+<li>After the 2021 coup: climate and environmental initiatives disrupted; international funding for climate resilience cut; logging and mining increased (jade, rare earths, timber, gold): destruction, pollution, land degradation, higher vulnerability.</li>
+<li>Regional effects: young people migrate (political factors worsened by climate and economy); Thailand hosts about 2.5 million Myanmar migrant workers with permits, plus many undocumented who fled the war.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Climate change is not an external or secondary variable; it does not directly cause conflict but amplifies marginalization, insecure land tenure, weak institutions and livelihood practices. Conflict erodes adaptive capacity: displacement, destroyed infrastructure, restricted mobility, eroded trust. Without an accountable state, climate disasters become political events; non-state actors step in (hybrid, sub-national governance). Resilience is ambivalent: <b>resilience as endurance</b> (survival strategies like illegal mining, logging, charcoal) vs. <b>resilience as political and ecological transformation</b>. Climate change reveals the unfinished and contested nature of the political order; any future peace process is inseparable from climate and environmental governance.</div>
+
+<!-- 8 -->
+<h2 id="s8">8. Gendered repression and women in governance</h2>
+<div class="box who"><b class="lab">SOURCE: "The Cost of Being a Woman in Politics" (paper)</b>Women active after the coup are significantly more likely than men to face harassment, threats, intimidation. The military developed gendered forms of violence to deter women: militarized patriarchy.</div>
+<div class="tbl-wrap"><table>
+<tr><th>Form</th><th>What it looks like</th></tr>
+<tr><td>Symbolic / online</td><td>Coordinated harassment and disinformation targeting sexuality, morality, family roles; rape threats; accusations of moral deviance, to delegitimize and shame women into silence. <b>Symbolic violence</b> = cultural norms and gender stereotypes reinforcing power hierarchies without direct physical force. Many women withdrew from public roles or limited their online presence</td></tr>
+<tr><td>Physical</td><td>Arrest, rape, torture, killing; sexual harassment and threats of sexual violence against detainees or their families: sexualized violence used to enforce compliance and terrorize</td></tr>
+<tr><td>Economic</td><td>Loss of work, housing, social services; pre-existing income, asset and network inequalities; single mothers and rural or ethnic minority women most vulnerable</td></tr>
+</table></div>
+<ul>
+<li>Cumulative effect: reproduction of structural exclusion; the revolution risks replicating the gender hierarchies it seeks to dismantle, even when women are numerically present.</li>
+<li>Resistance: informal support networks, women-led organizations, community solidarity (material help, emotional support, political education); everyday acts of care and collective survival.</li>
+</ul>
+<h3>Women in emergent governance</h3>
+<ul>
+<li>Opposition institutions: about 21% of ministerial and deputy ministerial positions in the NUG (early 2024), short of parity but a clear departure; subnational participation higher (Karenni; ethnic political consultative councils): leadership in interim administrations, policy committees, justice mechanisms. Consultation, civilian oversight, community participation = more open spaces; decentralization and bottom-up governance can facilitate gender inclusion.</li>
+<li>But inclusion does not mean safety or influence: targeted violence, intimidation, burnout; governance in conflict zones + caregiving + trauma; informal hierarchies where military considerations outweigh civilian governance.</li>
+<li><b>Dilemma:</b> how to institutionalize gender equality under ongoing war; without mechanisms on gendered power relations, revolutionary movements risk entrenching exclusion.</li>
+<li>Humanitarian leadership: women-led networks organized food distribution, healthcare, education, protection of displaced people; care work becomes political in state collapse, and sustains the legitimacy of alternative authorities.</li>
+</ul>
+<div class="box key"><b class="lab">CONCLUSION</b>Women are essential actors in mobilization, resistance and governance, challenging their confinement to passive roles; their participation carries disproportionate cost and risk and shows the link between patriarchy and militarism. Their leadership embodies a vision beyond regime change: social justice, inclusion, dignity. Whether it can be institutionalized in a future federal Myanmar depends on treating gender equality as a fundamental element of peace and state building, not a secondary issue.</div>
+
+</div>
+</body>
+</html>

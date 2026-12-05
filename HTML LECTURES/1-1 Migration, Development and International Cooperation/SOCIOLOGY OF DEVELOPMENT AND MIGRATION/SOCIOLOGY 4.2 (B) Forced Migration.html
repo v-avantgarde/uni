@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forced Migration – Unit 4, Section 2</title>
+<style>
+:root{color-scheme:dark;--bg:#050918;--ink:#e4ebff;--strong:#fff;--muted:#8999c0;--line:rgba(255,255,255,.12);
+--blue:88,140,238;--sky:118,190,240;--cyan:56,192,226;--indigo:108,120,240;--violet:160,148,238}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 10% -6%,rgba(40,92,232,.34),transparent 62%),radial-gradient(800px 520px at 98% 2%,rgba(56,192,226,.18),transparent 60%),radial-gradient(760px 600px at 50% 112%,rgba(108,120,240,.16),transparent 60%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:30px 16px 110px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:10px}
+.gt{background:linear-gradient(90deg,rgb(var(--sky)),rgb(var(--blue)) 55%,rgb(var(--indigo)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,rgb(var(--cyan)),rgb(var(--blue)),rgb(var(--indigo)));box-shadow:0 0 14px rgba(var(--blue),.7)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:40px 36px 34px;margin-bottom:22px;border:1px solid var(--line);
+background:linear-gradient(135deg,rgba(32,70,180,.6),rgba(9,19,60,.85) 55%,rgba(50,56,172,.46))}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--cyan),.34),transparent 68%)}
+.hero::after{content:"";position:absolute;left:-70px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(var(--indigo),.3),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+h1.title{margin:0 0 26px;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:900;letter-spacing:.015em;color:var(--strong)}
+h1.title .num{display:inline-block;margin-right:.22em;filter:drop-shadow(0 0 16px rgba(var(--sky),.45))}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-block;border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:600;color:var(--strong);
+background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+
+/* CONTENTS */
+.toc{border-radius:30px;padding:20px 20px 18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%)}
+.toc>b{display:block;margin:0 6px 12px;font-size:1.05rem;font-weight:800;color:rgb(var(--sky))}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:c}
+.toc li{margin:0;counter-increment:c}
+.toc a{display:flex;align-items:center;gap:12px;height:100%;padding:9px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid transparent;line-height:1.35;font-size:.96rem;transition:.2s}
+.toc a::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:.82rem;font-weight:800;background:rgba(var(--blue),.25);color:rgb(var(--sky));transition:.2s}
+.toc a:hover{background:rgba(var(--blue),.2);border-color:rgba(var(--blue),.55);transform:translateX(4px)}
+.toc a:hover::before{background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));color:#06102a}
+
+/* HEADINGS */
+h2{display:flex;align-items:center;gap:16px;scroll-margin-top:20px;font-size:1.38rem;line-height:1.3;margin:54px 0 18px;padding:13px 20px 13px 14px;color:var(--strong);font-weight:800;border-radius:26px;
+background:linear-gradient(120deg,rgba(var(--blue),.3),rgba(var(--indigo),.1) 72%);border:1px solid rgba(var(--blue),.4);box-shadow:0 12px 34px rgba(var(--blue),.12)}
+h2 .hn{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)) 60%,rgb(var(--indigo)));box-shadow:0 8px 22px rgba(var(--blue),.4)}
+h3{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin:32px 0 10px;color:var(--strong);font-weight:700}
+h3::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:linear-gradient(135deg,rgb(var(--cyan)),rgb(var(--indigo)));box-shadow:0 0 12px rgba(var(--cyan),.6)}
+h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sky),.45),transparent)}
+p{margin:10px 0}
+ul{margin:8px 0 12px;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:rgb(var(--sky))}
+b{font-weight:700;color:#f2f6ff}
+
+/* BOXES */
+.box{--m:var(--blue);position:relative;overflow:hidden;border-radius:24px;padding:20px 22px 18px;margin:20px 0;line-height:1.6;border:1px solid rgba(var(--m),.45);
+background:linear-gradient(165deg,rgba(var(--m),.2),rgba(var(--m),.04) 62%);transition:box-shadow .25s,transform .25s}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.1))}
+.box:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(var(--m),.18)}
+.box .lab{display:block;width:fit-content;margin:0 0 10px;padding:3px 13px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#06102a;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.7))}
+.def{--m:88,140,238}
+.key{--m:56,192,226}
+.ex{--m:108,120,240}
+.quote{--m:160,148,238;font-style:italic} .quote .lab{font-style:normal}
+.warn{--m:146,110,238}
+.who{--m:100,178,238}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.stat{--a:var(--sky);--b:var(--blue);border-radius:22px;padding:16px 12px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);transition:.25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(var(--b),.6);box-shadow:0 14px 34px rgba(var(--b),.2)}
+.stat.g{--a:var(--cyan);--b:var(--sky)} .stat.a{--a:var(--sky);--b:var(--indigo)} .stat.p{--a:var(--violet);--b:var(--indigo)} .stat.r{--a:var(--violet);--b:var(--blue)}
+.stat .n{font-size:1.7rem;font-weight:800;line-height:1.15;background:linear-gradient(90deg,rgb(var(--a)),rgb(var(--b)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);margin:18px 0;background:rgba(255,255,255,.03)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;line-height:1.5}
+th{background:linear-gradient(90deg,rgb(var(--blue)),rgb(var(--indigo)) 65%,rgb(var(--sky)));color:#06102a;text-align:left;padding:11px 14px;font-weight:800}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;transition:background .2s}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+tr:hover td{background:rgba(var(--blue),.13)}
+td:first-child{font-weight:700;color:rgb(var(--sky));max-width:240px}
+@media (max-width:620px){td:first-child{white-space:normal}}
+
+/* TIMELINE (if used) */
+.tl{border-left:3px solid rgba(var(--blue),.35);margin:16px 0 16px 10px;padding-left:20px;font-size:.96rem}
+.tl div{margin:10px 0;position:relative;background:rgba(255,255,255,.045);border-radius:16px;padding:9px 14px;transition:.2s}
+.tl div:hover{background:rgba(var(--blue),.16);transform:translateX(4px)}
+.tl div::before{content:"";position:absolute;left:-29px;top:14px;width:13px;height:13px;border-radius:50%;background:rgb(var(--sky));border:3px solid var(--bg)}
+.tl b{color:rgb(var(--sky));margin-right:4px}
+
+/* PAGER */
+.pager{display:grid;grid-template-columns:1.35fr .8fr 1.5fr;gap:14px;margin-top:64px}
+.pg{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:20px 24px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transition:transform .25s,box-shadow .25s,border-color .25s}
+.pg small{font-size:.82rem;color:var(--muted);font-weight:600}
+.pg b{font-size:1.2rem;font-weight:800;color:var(--strong)}
+.pg span{font-size:.95rem;color:rgb(var(--sky))}
+.pg:hover{transform:translateY(-3px);border-color:rgba(var(--blue),.6);box-shadow:0 16px 40px rgba(var(--blue),.22)}
+.pg.prev::before{content:"‹";position:absolute;right:20px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.3);transition:.25s}
+.pg.prev:hover::before{right:28px;color:#fff}
+.pg.next{align-items:flex-end;text-align:right;border-color:rgba(var(--blue),.5);background:linear-gradient(135deg,rgba(46,90,222,.5),rgba(56,192,226,.2))}
+.pg.next small{color:#cfe0ff}
+.pg.next::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--sky),.28),transparent 68%);pointer-events:none}
+.pg.next::before{content:"›";position:absolute;left:22px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.5);transition:.25s}
+.pg.next:hover::before{left:30px;color:#fff}
+.top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:800;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.top.on{opacity:1;pointer-events:auto}
+
+.pager.two{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.pager.two{grid-template-columns:1fr}.hero{padding:28px 20px 24px}.toc ol{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pg.prev::before{display:none}.pg.next{align-items:flex-start;text-align:left}.pg.next::before{display:none}h2{font-size:1.2rem;gap:12px}h2 .hn{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1 class="title"><span class="num gt">2 |</span> SOCIOLOGY OF DEVELOPMENT AND MIGRATION (Unit 4)</h1>
+<div class="meta"><span class="chip">Professor: Simone Baglioni</span><span class="chip">Section 2: Forced Migration</span></div>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">Aims and the concept</a></li>
+<li><a href="#s2">Groups within forced migration</a></li>
+<li><a href="#s3">Refugee, asylum seeker, asylum</a></li>
+<li><a href="#s4">Refugee definition and persecution</a></li>
+<li><a href="#s5">Non-refoulement</a></li>
+<li><a href="#s6">Complementary protection and outcomes</a></li>
+<li><a href="#s7">Internally displaced persons</a></li>
+<li><a href="#s8">Global numbers</a></li>
+<li><a href="#s9">Solutions and deadly routes</a></li>
+<li><a href="#s10">How asylum works</a></li>
+<li><a href="#s11">EU outcomes in 2024</a></li>
+<li><a href="#s12">Safe country concepts</a></li>
+<li><a href="#s13">EU figures and Ukraine</a></li>
+<li><a href="#s14">EU Pact, externalization, pushbacks</a></li>
+<li><a href="#s15">Five current issues</a></li>
+<li><a href="#s16">Summary</a></li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1">1. Aims and the concept</h2>
+<div class="box def"><b class="lab">FORCED MIGRATION</b>People moving because staying has become impossible, unsafe or intolerable.</div>
+<ul>
+<li>Two images: a family leaving home at night because armed groups fight in the neighborhood (moving to survive, not for a job or study); a person threatened for political activity or identity who crosses a border and in effect says "I cannot go back". Both are forced migration but not identical: one may cross a border, the other not; one falls under refugee law, the other under internal displacement frameworks. <b>Different legal categories trigger different state duties.</b></li>
+</ul>
+<h3>Four questions to answer by the end</h3>
+<ul>
+<li>What is forced migration and how does it differ from migration in general?</li>
+<li>Who is a refugee, an asylum seeker, an internally displaced person (IDP), and why does it matter?</li>
+<li>Core rules of asylum and refugee protection: the definition and non-refoulement.</li>
+<li>What do recent figures say about scale, and what are the salient current policy issues?</li>
+</ul>
+<div class="box key"><b class="lab">CONTINUUM, NOT A NEAT CATEGORY</b>Forced vs voluntary is not a clean split. One end: clear coercion (bombing, genocide, targeted political persecution). Other end: clearly elective movement (studying abroad, a job opportunity). Middle: mixed drivers (economic collapse caused by conflict, climate shocks plus weak governance, criminal violence plus poverty). Law needs categories because rights and duties depend on definitions, but lives rarely fit them: tension between <b>legal clarity and real-life complexity</b>.</div>
+
+<!-- 2 -->
+<h2 id="s2">2. Groups within forced migration</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Group</th><th>Features</th></tr>
+<tr><td>Refugees and asylum seekers</td><td>Refugee law = protection when a person is outside their country and cannot safely return</td></tr>
+<tr><td>Internally displaced persons (IDPs)</td><td>Forced to flee home but stay within their own country; as vulnerable as refugees but no refugee status, because that status is linked by definition to crossing an international border</td></tr>
+<tr><td>People displaced by disasters, climate impacts, development projects</td><td>Some are IDPs, some cross borders, many do not fit the refugee definition. Big debate: are current legal frameworks adequate for today's drivers of displacement?</td></tr>
+</table></div>
+<ul>
+<li>Morally an IDP's suffering can equal a refugee's, but legally borders matter because the international system rests on <b>state sovereignty</b>. Displaced inside the country: the primary duty of protection lies with your government (which may be unwilling or unable). Displaced across a border: international law gives stronger roles to other states and to international protection.</li>
+<li>Hence forced migration is always political: it sits at the intersection of human vulnerability and state sovereignty.</li>
+</ul>
+<div class="box warn"><b class="lab">QUESTION FOR CLASS</b>If two people flee the same war and one crosses a border while the other cannot, should their access to protection be radically different? What does international law assume about states' responsibilities?</div>
+
+<!-- 3 -->
+<h2 id="s3">3. Refugee, asylum seeker, asylum</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Refugee</td><td>A legal status defined in international law</td></tr>
+<tr><td>Asylum</td><td>The process and practice by which states decide who gets protection and what kind</td></tr>
+<tr><td>Asylum seeker</td><td>Someone who has asked for protection and whose claim is not yet decided; may later be recognized as a refugee, receive another form of protection, or be refused</td></tr>
+</table></div>
+<div class="box warn"><b class="lab">COMMON ERROR</b>Public debate treats asylum seekers as "not real refugees". Legally wrong: an asylum seeker may in fact be a refugee, but the status is not official until determined.</div>
+
+<!-- 4 -->
+<h2 id="s4">4. Refugee definition and persecution</h2>
+<ul>
+<li>The <b>1951 Refugee Convention and its 1967 Protocol</b> = cornerstone of international refugee law, basis of the action of the UN High Commissioner for Refugees (<b>UNHCR</b>); they give the internationally recognized definition of a refugee and set rights and protections.</li>
+</ul>
+<div class="box def"><b class="lab">REFUGEE (1951 CONVENTION)</b>A person who is outside their country of nationality (or of habitual residence, if stateless), has a well-founded fear of being persecuted for reasons of race, religion, nationality, membership of a particular social group, or political opinion, and is unable or unwilling to seek the protection of that country because of that fear.</div>
+<ul>
+<li>To remember: outside the country; fear for life, persecution tied to a specific country; lack of capacity to get protection from that country's government.</li>
+<li><b>Persecution</b>: the Convention gives no tidy definition. In practice = serious harm plus failure of state protection, often linked to fundamental rights violations; courts and academia debate the boundaries. Common examples: imprisonment, torture, violence for political views, severe discrimination threatening life or freedom, persecution based on religion, ethnicity, sexual orientation, gender identity, social group status.</li>
+<li><b>Membership of a particular social group</b> is the most debated ground; used in cases of gender-based persecution, LGBTQ+ persons, family/clan-based targeting, people resisting certain social practices. Refugee law evolves through interpretation.</li>
+</ul>
+
+<!-- 5 -->
+<h2 id="s5">5. Non-refoulement</h2>
+<div class="box quote"><b class="lab">Refugee Convention, Article 33(1)</b>A contracting state (a signatory) shall not expel or return ("refouler", in French) a refugee to a territory where their life or freedom would be threatened for a Convention reason. Plain language: don't send people back to danger.</div>
+<ul>
+<li>Why it matters: (1) it is the legal foundation for the idea that <b>asylum must be available</b>; if people can be removed before their claim is heard, non-refoulement is violated in practice even if it exists on paper. (2) It sits at the center of the conflict between <b>border control and protection</b>: states want to control entry, protection requires access to procedures.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6">6. Complementary protection and outcomes</h2>
+<ul>
+<li>Refugee protection does not stand alone: <b>human rights law</b> strengthens it. Even if someone does not fit the Convention definition, they may be protected from removal if return would expose them to torture or inhuman treatment (often called <b>complementary protection</b>).</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Outcome</th><th>Content</th></tr>
+<tr><td>Refugee status (Convention status)</td><td>Full recognition of refugee rights and entitlements</td></tr>
+<tr><td>Subsidiary / complementary protection</td><td>Human rights-based; a similar form of protection, not the Convention one</td></tr>
+<tr><td>Temporary protection</td><td>Normally group-based and time-limited; e.g., Europe for Ukrainians escaping war</td></tr>
+<tr><td>Refusal</td><td>Application rejected; may combine with return procedures, but return of rejected applicants is mostly theoretical (lack of bilateral or multilateral return agreements, practical difficulty)</td></tr>
+</table></div>
+<div class="stats">
+<div class="stat r"><div class="n">70%+</div><div class="l">of asylum requests in Europe rejected in 2024 (most common outcome)</div></div>
+</div>
+<ul>
+<li>Most rejected people stay in Europe <b>without regular status</b>: consequences for everyday life, employment, education (discussed earlier, to be taken up in class).</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7">7. Internally displaced persons</h2>
+<ul>
+<li>No refugee status (no border crossed). Protected ideally by domestic law, human rights law, and soft law such as the <b>Guiding Principles on Internal Displacement</b> (not a treaty, but important).</li>
+<li>Stronger regional frameworks in some regions, e.g., Africa's <b>Kampala Convention</b> (mentioned in the migration governance lectures).</li>
+<li>Globally IDP protection is uneven because it depends on a state that may be part of the problem.</li>
+</ul>
+<div class="box warn"><b class="lab">QUESTION FOR CLASS</b>Does international law protect people mainly because of their vulnerability or because they have crossed a border? What does this say about the structure of the international system?</div>
+
+<!-- 8 -->
+<h2 id="s8">8. Global numbers</h2>
+<p>Numbers do not tell the whole story but show scale and correct popular misconceptions.</p>
+<div class="stats">
+<div class="stat r"><div class="n">123 million</div><div class="l">forcibly displaced at end of 2024 (UNHCR Global Trends): persecution, conflict, violence, human rights violations, events seriously disturbing public order</div></div>
+<div class="stat a"><div class="n">1 in 67</div><div class="l">people globally forcibly displaced, end of 2024</div></div>
+<div class="stat g"><div class="n">117 million</div><div class="l">end of June 2025 (UNHCR): almost 6 million fewer</div></div>
+<div class="stat p"><div class="n">84 million+</div><div class="l">living in internal displacement, end of 2024 (IDMC)</div></div>
+</div>
+<ul>
+<li>Displacement rises and falls, but the long-term trend is upward, driven by unresolved conflicts and governance failures. Changes reflect real returns, new displacement, and measurement updates: interpret with caution.</li>
+<li>Slightly more than <b>one-third</b> of all forcibly displaced people come from just four nationalities (UNHCR 2024):</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Nationality</th><th>Displaced</th></tr>
+<tr><td>Sudanese</td><td>over 14 million</td></tr>
+<tr><td>Syrian</td><td>almost 14 million</td></tr>
+<tr><td>Afghan</td><td>over 10 million</td></tr>
+<tr><td>Ukrainian</td><td>almost 9 million</td></tr>
+</table></div>
+<ul>
+<li>Structural truth: displacement is unevenly distributed; a few crises produce a large share.</li>
+<li><b>Misconception</b>: most displaced people come to Europe. In reality large shares are internal and many refugees stay in neighboring countries. Migration is selective (needs economic, relational, health, personal, entrepreneurial resources), so lacking them, most people under persecution stay in their country or next door.</li>
+<li>IDMC: displacement is driven by both conflict and disasters; conflict, poverty and climate interact.</li>
+</ul>
+<div class="box def"><b class="lab">FLOW vs STOCK</b>Flow = new displacements (how many times people are forced to move); stock = people living in displacement at a point in time.</div>
+<div class="stats">
+<div class="stat r"><div class="n">20 million</div><div class="l">newly displaced within their country in 2024 (UNHCR)</div></div>
+<div class="stat r"><div class="n">5.4 million</div><div class="l">newly displaced as refugees and asylum seekers in 2024</div></div>
+</div>
+<ul>
+<li>Forced migration is not one journey: many people are displaced repeatedly.</li>
+</ul>
+
+<!-- 9 -->
+<h2 id="s9">9. Solutions and deadly routes</h2>
+<p>Forced migration law concerns not only flight but also <b>solutions</b>.</p>
+<div class="stats">
+<div class="stat g"><div class="n">9.8 million</div><div class="l">displaced people returned in 2024: 8.2 million IDPs + 1.6 million refugees</div></div>
+<div class="stat g"><div class="n">~200,000</div><div class="l">refugees resettled in 2024 (government statistics)</div></div>
+<div class="stat r"><div class="n">~9,000</div><div class="l">deaths on migration routes worldwide in 2024, deadliest year on record in IOM data</div></div>
+</div>
+<ul>
+<li><b>Returns</b>: can be positive but can occur under pressure or into unsafe conditions; governments may push returns for political reasons since migration is a key topic of political competition.</li>
+<li><b>Resettlement</b> = refugees moved, with the agreement of a third country, from the country of first refuge to a third country for permanent or more lasting settlement with family and loved ones. Life-saving, but few countries accept it and only small numbers compared with the overall refugee population.</li>
+<li>Blocked pathways lead people to other, often dangerous, routes. The <b>International Organization for Migration (IOM)</b> (with UNHCR, the UN body dealing with migration globally) reports the ~9,000 deaths; likely an <b>undercount</b> as many deaths are never recorded or identified.</li>
+<li><b>Deterrence</b> strategies assume people can be stopped without harm; in practice they push movement onto more dangerous routes.</li>
+</ul>
+
+<!-- 10 -->
+<h2 id="s10">10. How asylum works</h2>
+<div class="tl">
+<div><b>1.</b> Access to territory = access to the procedure: the person must be able to lodge a claim. Pushbacks, border violence and non-entrée policies are controversial because they prevent applications.</div>
+<div><b>2.</b> Registration and identity checks: who is the person, security risk, where from.</div>
+<div><b>3.</b> Interview and evidence assessment: credibility of the story, country-of-origin information, risk on return, whether the legal definition is met.</div>
+<div><b>4.</b> Decision and appeal (an appeal is always possible).</div>
+<div><b>5.</b> Outcome: protection granted (various statuses, each with specific rights) or refused.</div>
+</div>
+<ul>
+<li>Rights on paper and their implementation are two different things; integration challenges follow legal status (seen earlier).</li>
+<li>Refused: in theory return to the origin country (danger not recognized); in practice this rarely happens.</li>
+</ul>
+
+<!-- 11 -->
+<h2 id="s11">11. EU outcomes in 2024 (slides)</h2>
+<ul>
+<li>First figure: over 70% of applicants in Europe rejected; a tiny percentage get full Geneva Convention status; the rest get temporary or subsidiary protection.</li>
+<li><b>Outcomes differ across the 27 EU member states</b>: in some almost all or most requests rejected, in others a higher recognition rate. <b>Italy</b> is among the countries with higher recognition of subsidiary or humanitarian protection, along with some eastern-border countries.</li>
+<li>Second figure: recognition rates also differ by <b>nationality</b>: Syrians and Afghans have higher recognition than, for example, Georgians (lowest in the figure). Recognition is tied to the situation in the country of origin.</li>
+</ul>
+
+<!-- 12 -->
+<h2 id="s12">12. Safe country concepts</h2>
+<ul>
+<li>Overloaded asylum systems lead to pressure for <b>accelerated decision-making</b>, border processing, <b>admissibility filters</b>: a claim is rejected not because the person is safe but because they should have claimed elsewhere.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Concept</th><th>Effect</th></tr>
+<tr><td>Safe country of origin</td><td>Applicant comes from a country considered safe (no evidence-based persecution): application declared inadmissible</td></tr>
+<tr><td>Safe third country</td><td>Applicant transited through a safe country and applies in another: inadmissible; should have applied in the first safe country on the journey (law in principle; reality harder for people)</td></tr>
+</table></div>
+<ul>
+<li>Supporters: prevent abuse, reduce pressure on asylum systems. Critics: deny protection by shifting responsibility and weakening individual assessment.</li>
+<li>EU: Council of the EU announced a <b>provisional agreement in December 2025</b> revising the safe third country concept, widening circumstances for inadmissibility; human rights organizations criticized it as risking denial of protection through higher procedural hurdles.</li>
+</ul>
+
+<!-- 13 -->
+<h2 id="s13">13. EU figures and Ukraine</h2>
+<div class="stats">
+<div class="stat">  <div class="n">900,000+</div><div class="l">first-time asylum applicants in the EU in 2024 (Eurostat), down about 13% from 2023</div></div>
+<div class="stat g"><div class="n">4.3 million</div><div class="l">non-EU citizens fleeing Ukraine under temporary protection on 30 November 2025 (Eurostat)</div></div>
+</div>
+<ul>
+<li>Top citizenships of asylum seekers in the EU in 2024: <b>Syrian, Venezuelan, Afghan</b> (political turbulence, human rights threats; class: what does this mean for these citizens' capacity to reach Europe?). EU asylum is shaped by war and persecution but also broader political instability.</li>
+<li><b>Temporary Protection</b> for people fleeing Ukraine (Russian aggression): group-based protection without individual refugee status determination as first step, with the right to access and settle in EU states, with access to education, work, health like European citizens. Shows legal tools can be adapted to mass influx, and that political will enables rapid, efficient protection.</li>
+</ul>
+
+<!-- 14 -->
+<h2 id="s14">14. EU Pact, externalization, pushbacks</h2>
+<ul>
+<li><b>EU Pact on Migration and Asylum</b> (earlier lecture): entered into force <b>11 June 2024</b>, applies after a 2-year transition, around <b>mid-2026</b>. The European Commission frames implementation as a complex operational shift balancing solidarity and responsibility.</li>
+</ul>
+<div class="box def"><b class="lab">EXTERNALIZATION</b>Shifting border control, screening, processing or return functions beyond a state's territory, elsewhere, on its behalf.</div>
+<ul>
+<li>Examples: agreements with transit countries; offshore processing of applications; <b>return hubs</b> (rejected applicants removed to a third country in view of return to the country of origin).</li>
+<li>Questions: can a state outsource responsibilities and still comply with non-refoulement? Who monitors conditions and access to fair procedures? Do these policies shift burdens onto less wealthy states?</li>
+<li>Italy: debates on offshore processing and safe country designations intersected with EU law, including <b>Court of Justice</b> litigation on safe country designation and judicial control (a workshop topic in class). Externalization tries to reduce arrivals but tests the boundaries of legal responsibility.</li>
+</ul>
+<div class="box def"><b class="lab">PUSHBACKS</b>Forced returns at borders without individual assessment, e.g., at sea in the Mediterranean with the collaboration of the Libyan Marine Force.</div>
+<ul>
+<li>Legal challenges: violation of the right to seek asylum (where recognized), procedural safeguards, and non-refoulement.</li>
+<li><b>January 2025</b>: reporting on a <b>European Court of Human Rights</b> ruling; legal scholars highlight that the Court confirmed Greece did not respect key principles of international humanitarian and refugee protection in systematic pushback practices (case to be studied in class).</li>
+<li>Lesson: if people cannot access procedures, protection becomes theoretical.</li>
+</ul>
+
+<!-- 15 -->
+<h2 id="s15">15. Five current issues</h2>
+<h3>1. Displacement remains extremely high</h3>
+<ul>
+<li>123 million (end 2024), about 117 million (mid-2025): diminishing but not disappearing; many situations protracted, with repeated displacement across decades (Sudan, Syria).</li>
+</ul>
+<h3>2. Shrinking humanitarian capacity</h3>
+<ul>
+<li>UNHCR warned in <b>July 2025</b> that, due to major funding cuts (continued afterwards), up to <b>11.6 million</b> refugees and others forced to flee risked losing direct humanitarian assistance. Protection also means shelter, legal aid, healthcare, protection from exploitation.</li>
+<li>If assistance collapses: more <b>secondary movement</b> (moving from the first country of refuge to another), greater vulnerability to trafficking and exploitation, political backlash in host states.</li>
+</ul>
+<h3>3. Deterrence through procedure</h3>
+<ul>
+<li>Deterrence increasingly implemented through procedures, not open force: safe country rules, accelerated border procedures, inadmissibility decisions reduce access to full refugee status determination (cf. December 2025 EU provisional agreement).</li>
+</ul>
+<h3>4. Disaster and climate displacement</h3>
+<ul>
+<li>IDMC: internal displacement is where conflict, poverty and climate collide (84 million+ at end 2024).</li>
+<li>Legal challenge: refugee law is built on persecution and specific grounds; climate and disaster displacement, especially cross-border, fits poorly. Alternatives debated: expanded interpretation of existing grounds; complementary protection via human rights law; new regional agreements; humanitarian visas; planned relocation and resilience measures to prevent displacement. One of the most important future-facing issues.</li>
+</ul>
+<h3>5. Deaths on routes</h3>
+<ul>
+<li>IOM: almost 9,000 deaths in 2024 (a warning, not just a statistic). IOM figure of deaths by region, 2014-2024: numbers increasing overall; slight dip with the pandemic (travel restricted), then rising again up to about 9,000; comparable across regions (Mediterranean in dark blue, Europe including deaths at land borders within the EU, Asia in light blue, Africa, others): people die crossing borders in all regions.</li>
+<li>With limited legal routes (resettlement, humanitarian visas, family reunification), people take riskier routes; smugglers profit from restricted mobility (ad hoc lecture).</li>
+</ul>
+
+<!-- 16 -->
+<h2 id="s16">16. Summary</h2>
+<div class="box key"><b class="lab">KEY POINTS</b>
+<ul>
+<li>Forced migration = a continuum of constrained movement, but law requires categories;</li>
+<li>refugee law rests on the 1951 Geneva Convention and non-refoulement;</li>
+<li>asylum = the procedure determining status; asylum seekers may be refugees but are not yet recognized;</li>
+<li>IDPs are often the largest group of forcibly displaced people; internal displacement is at record levels, driven by conflict and disasters;</li>
+<li>current issues: record displacement, humanitarian funding contraction, procedural deterrence (safe country concepts), externalization, pushbacks, climate or disaster displacement; and the deadly consequences of blocked pathways.</li>
+</ul></div>
+
+<nav class="pager" aria-label="Lecture navigation">
+<a class="pg prev" href="SOCIOLOGY%204.1%20%28B%29%20Migration%20Governance.html"><small>Back to the previous section</small><b>Section 1</b><span>Migration Governance</span></a>
+<a class="pg home" href="../../index.html"><small>Back to</small><b>Lecture index</b></a>
+<a class="pg next" href="SOCIOLOGY%204.3%20%28B%29%20Trafficking%20and%20Smuggling.html"><small>Next section</small><b>Go to Section 3</b><span>Trafficking and Smuggling</span></a>
+</nav>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+</div>
+<script>
+(function(){
+  var h2s=[].slice.call(document.querySelectorAll('h2[id]'));
+  h2s.forEach(function(h){
+    var m=h.textContent.trim().match(/^(\d+)\.\s*(.*)$/);
+    if(!m)return;
+    h.innerHTML='<span class="hn">'+m[1]+'</span><span>'+m[2]+'</span>';
+  });
+  var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  var top=document.getElementById('top');
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    prog.style.width=(max>0?scrollY/max*100:0)+'%';
+    top.classList.toggle('on',scrollY>700);
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>

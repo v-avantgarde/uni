@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonverbal Elements of Communication</title>
+<style>
+:root{color-scheme:dark;--bg:#1a0d15;--panel:#27141f;--ink:#f3e4ec;--strong:#fff6fa;--muted:#c4a0b3;--line:#533246;--accent:#ff9ccb;--accent-bg:#3a1a2e;--kw:#ffc2df;--pink:255,128,180;--sky:150,205,255;--c-def:255,156,203;--c-key:255,185,140;--c-ex:150,205,255;--c-quote:230,170,255;--c-warn:255,120,130;--c-who:190,165,255}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:32px 16px 100px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#5e2145,#34152a);border:1px solid var(--line);border-radius:28px;padding:34px 32px 28px;margin-bottom:22px}
+h1.title{font-size:2.15rem;line-height:1.2;margin:0 0 26px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--strong)}
+h1.title span{display:inline-block;color:rgb(var(--pink));margin-right:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{background:rgba(255,255,255,.08);border-radius:20px;padding:14px 20px}
+.mb small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:3px}
+.mb span{font-size:1.12rem;font-weight:600;color:var(--strong)}
+
+/* TOC */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 26px}
+.toc b{color:var(--accent);font-size:1.05rem}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:4px 0}
+.toc li::marker{color:rgb(var(--pink));font-weight:700}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:rgb(var(--sky))}
+
+/* HEADINGS */
+h2{font-size:1.7rem;line-height:1.3;margin:66px 0 22px;padding:16px 24px;background:var(--accent-bg);color:var(--accent);border:1px solid rgba(255,156,203,.28);border-radius:22px;font-weight:800}
+h3{font-size:1.28rem;line-height:1.35;margin:38px 0 10px;color:var(--strong);font-weight:700;padding-bottom:6px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)) 45%,transparent) 1}
+h3 small{font-weight:400;color:var(--muted);font-size:.9rem}
+h4{font-size:1.05rem;margin:26px 0 6px;color:rgb(var(--sky));font-weight:700}
+p{margin:10px 0}
+b{font-weight:600;color:var(--strong)}
+.k{color:var(--kw);font-weight:600}
+.s{color:rgb(var(--sky));font-weight:600}
+.p{color:rgb(var(--pink));font-weight:600}
+
+/* LISTS */
+ul{margin:8px 0 12px;padding-left:26px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS (short lists) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips span{--ch:var(--c-def);padding:5px 16px;border-radius:999px;font-size:.96rem;font-weight:600;line-height:1.5;color:rgb(var(--ch));background:rgba(var(--ch),.13);border:1px solid rgba(var(--ch),.45)}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+
+/* BOXES */
+.box{--c:var(--c-def);border-radius:20px;padding:15px 22px 17px;margin:20px 0;background:rgba(var(--c),.10);border:1px solid rgba(var(--c),.32)}
+.box .lab{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:4px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55}
+th{background:#4a2038;color:rgb(var(--sky));text-align:left;padding:11px 16px;font-weight:700}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--kw);width:30%}
+@media (max-width:620px){.toc ol{columns:1}.meta{grid-template-columns:1fr}.hero{padding:24px 20px}h1.title{font-size:1.6rem}h2{font-size:1.4rem}}
+.wide table{min-width:900px}
+.wide td:first-child{width:auto;min-width:210px}
+.part{display:inline-block;margin:58px 0 -34px;padding:5px 18px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a0d15;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)))}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>1 |</span> Nonverbal Elements of Communication</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 1</small><span>Non verbal communication</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Nonverbal communication</a></li>
+    <li><a href="#s2">Types of nonverbal communication</a></li>
+    <li><a href="#s3">Cultural variation</a></li>
+    <li><a href="#s4">Nonverbal communication and gender</a></li>
+    <li><a href="#s5">Tips to improve nonverbal communication</a></li>
+    <li><a href="#s6">Colors as nonverbal communication</a></li>
+    <li><a href="#s7">Colors in advertising</a></li>
+    <li><a href="#s8">Colors in TV series</a></li>
+    <li><a href="#s9">Case study 1: a therapy session</a></li>
+    <li><a href="#s10">Case study 2: colors in real courtrooms</a></li>
+  </ol>
+</div>
+
+<div class="part">Nonverbal language</div>
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Nonverbal communication</h2>
+
+<div class="box def"><b class="lab">Body language</b>Use of physical behavior, movements, posture, gestures and facial expressions to communicate without speaking.
+<ul>
+  <li>often instinctive, not deliberate;</li>
+  <li>everything performed together with words has communicative value, whether the speaker is aware of it or not;</li>
+  <li>if verbal and nonverbal messages do not match (saying yes while shaking the head no) → ambiguity, confusion, lack of sincerity or interest; if they match → trust, understanding, connection.</li>
+</ul></div>
+
+<h3>Functions of body language</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Function</th><th>What it does</th></tr>
+<tr><td>Repeating</td><td>reinforces the verbal message</td></tr>
+<tr><td>Contradicting</td><td>raises doubts about honesty (joyful words with a sad tone; sad topic while smiling)</td></tr>
+<tr><td>Substituting</td><td>replaces words (facial expression or gesture conveys a whole message)</td></tr>
+<tr><td>Complementing</td><td>enhances meaning (manager’s <i>“Well done”</i> + pat on the back)</td></tr>
+<tr><td>Accenting</td><td>emphasizes a specific point</td></tr>
+</table></div>
+
+<div class="box key"><b class="lab">Key takeaway</b>Anything (style, behavior, appearance) can have communicative value; control verbal and nonverbal tools together, especially in academic contexts.</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Types of nonverbal communication</h2>
+
+<ul>
+  <li><span class="s">Facial expressions</span> — express a vast array of emotions without words; show engagement or worry, reinforce what is said; must match the verbal message;</li>
+  <li><span class="s">Body movement and posture</span> — signal feelings, intentions, personality: upright posture and steady stride = confidence, slumped shoulders and hesitant steps = insecurity; crossed arms or hunching = defensive/uncomfortable; sitting, standing, holding the head can show openness, authority, relaxation, submission;</li>
+  <li><span class="s">Gestures</span> — waving, pointing, beckoning, animated hands; add depth and emotion; not universal (the <i>“okay”</i> sign = agreement in many English-speaking countries, rude or vulgar elsewhere);</li>
+  <li><span class="s">Eye contact and gaze</span> — interest, attention, confidence, affection, curiosity, but also hostility and aggression; steady contact = sincerity and engagement, avoiding it = discomfort, disinterest, even deceit; regulates turn-taking; gaze direction shows the speaker’s attentional focus, intentions, emotional state;</li>
+  <li><span class="s">Touch</span> — firm handshake = professionalism and confidence, soft = weak or hesitant; pat on the back = encouragement; tight, prolonged hug = closeness; forceful grip or invasion of space = control or dominance; tied to personal boundaries, so the impact is immediate and emotional;</li>
+  <li><span class="s">Personal space</span> = physical distance kept during conversation; close = intimacy, trust, affection among close people, but intrusive or aggressive between strangers or in formal settings;</li>
+  <li><span class="s">Voice</span> — tone, volume, pitch, pace, inflection change meaning (the same sentence can be sincere, sarcastic, angry, playful, indifferent); raised voice = excitement or urgency, slow quiet tone = seriousness or sadness; also nonverbal vocalizations (sighs, laughter, brief affirmations).</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Combined, these cues form a complex system that often conveys more than spoken language alone; they work in harmony or in contradiction with words. Intonation will be studied in future lessons.</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Cultural variation</h2>
+
+<p>Never assume that what is accepted in one culture is the same in another.</p>
+
+<h3>Examples</h3>
+<ul>
+  <li><span class="s">Counting with fingers</span> — Italy and other countries start/count differently (e.g., the way of showing “three”); the wrong gesture creates ambiguity;</li>
+  <li><span class="s">Greece</span> — the <i>mutsa</i> (fingers spread, pushed outwards) = highly insulting; often mistaken by non-Greeks for a wave or a “five” (give me five, getting attention);</li>
+  <li><span class="s">Bowing</span> — traditional greeting, prevalent in many Asian cultures, rare in the West today (typical in the 19th century); the head nod = shortened version of a bow;</li>
+  <li><span class="s">Japan</span> — more physical distance, less direct eye contact, limited touch → bow favored over handshake; depth and duration of the bow reflect social hierarchy (lower status = deeper and more frequent);</li>
+  <li><span class="s">Eye contact</span> — avoiding it can be respect toward elders or authority; elsewhere it signals lack of interest or impoliteness; direct eye contact reduces perceived distance, avoiding it increases it;</li>
+  <li><span class="s">Facial expressions</span> — happiness, sadness, fear generally recognized worldwide, but displayed differently: broad open smile in many Western cultures, more restrained smile in some Asian cultures (emotional control); anger or frustration minimized in cultures valuing harmony and social cohesion; a display of happiness can be disrespectful in some cultures; people from expressive cultures may misread subtle ones;</li>
+  <li><span class="s">Mediterranean cultures</span> (Italians as the prime example) — close physical proximity, frequent touch, sustained eye contact, louder voice, animated gestures, expressive faces, dynamic intonation; these manage the rhythm and flow of conversation.</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Nonverbal communication and gender</h2>
+
+<div class="box def"><b class="lab">Gendered nonverbal behavior</b>Nonverbal acts are conditioned by social norms and are a tool for performing socially accepted gender roles.</div>
+<div class="box who"><b class="lab">Who · Robin Lakoff</b><i>Language and Woman’s Place</i>: gender norms affect women’s communicative behavior.</div>
+
+<ul>
+  <li>generalizations built on stereotypes, not inherent traits; there is no fixed personality for women or men; things are changing in many societies;</li>
+  <li><span class="s">Facial expressions</span> — women expected to smile more and express feelings (stereotype: sensitive, caring, understanding); men expected not to share emotions (not associated with stereotyped masculinity), even discouraged from expressing them;</li>
+  <li><span class="s">Eye contact</span> — women: consistent, engaging gaze (attentiveness, empathy, horizontal relationships, emotional bonds); men: gaze favors distance and hierarchy, asserts dominance;</li>
+  <li><span class="s">Gestures, movement, touch</span> — women expected to be more multimodal: more gestures, continuous movement, frequent brief touches (support, reassurance, solidarity), read as warm, inviting, horizontal; men socialized to limit them (emotional restraint, independence);</li>
+  <li>these differences reflect cultural scripts about emotional expression, intimacy and roles in interpersonal communication; models differ across cultures.</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Tips to improve nonverbal communication</h2>
+
+<ul>
+  <li><span class="s">Control stress</span> — stress makes you misread others and send mixed or negative signals; emotions (especially negative ones) are contagious; take a step back to calm down;</li>
+  <li><span class="s">Develop emotional awareness</span> — recognize your own emotions, even uncomfortable ones, so that your signals match your words (trust, authenticity, empathy); many people suppress strong emotions (anger, fear, sadness), which still influence behavior;</li>
+  <li><span class="s">Read others</span> — notice inconsistencies between words and body language (possible discomfort, uncertainty, dishonesty);</li>
+  <li>do not judge from one gesture or expression; consider all cues together (tone, posture, eye contact, facial expression);</li>
+  <li>watch gaze direction.</li>
+</ul>
+
+<div class="part">Colors</div>
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Colors as nonverbal communication</h2>
+
+<div class="box def"><b class="lab">Colors</b>Powerful unspoken communication: convey messages, emotions, warnings, social protocols; rooted in human psychology and cultural conditioning; influence moods and decisions subconsciously.
+<ul>
+  <li>interpretation is not universal; clothing is where color choices most clearly signal identity, status, mood, social intent.</li>
+</ul></div>
+
+<h3>Cultural meanings</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Color</th><th>Western</th><th>Other cultures</th></tr>
+<tr><td>Red</td><td>passion, love, anger, urgency (red dress = confident and bold; red tie = power and ambition)</td><td><b>China:</b> good fortune, happiness, prosperity (brides, New Year); <b>parts of Africa:</b> death and mourning; <b>some South American cultures:</b> sacrifice or revolutionary spirit</td></tr>
+<tr><td>White</td><td>purity, innocence, peace (bride’s gown, doctor’s lab coat)</td><td><b>China, Japan, India:</b> mourning, worn at funerals</td></tr>
+<tr><td>Black</td><td>negative connotations (black day, black sheep, black market, black magic) and mourning, but also elegance, sophistication, formality (dark clothes in formal settings; Italian designers’ monochrome collections)</td><td><b>Mexico and Japan:</b> fear (yet everyday wear in rural Mexico, practicality); <b>Egypt:</b> word avoided outside positive contexts (black hair, black eyes); <b>China:</b> strength, authority, honesty, justice (once the only color of the Emperor’s clothes, forbidden to commoners); <b>some African tribes:</b> maturity and wisdom; <b>parts of the Middle East:</b> rebellion or political dissent</td></tr>
+<tr><td>Blue</td><td>trust, stability, calmness (corporate branding, professional attire)</td><td><b>some Middle Eastern cultures:</b> protective color, wards off evil; <b>parts of Latin America:</b> religious figures or national identity</td></tr>
+</table></div>
+
+<div class="box key"><b class="lab">Key takeaway</b>Color choice is a deliberate, culturally conditioned act; to interpret it, look beyond aesthetic preference to the semiotic system of the culture.</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Colors in advertising</h2>
+
+<p>Colors of clothes, setting and, above all, the product itself elicit precise responses from consumers by exploiting their symbolic value.</p>
+
+<h3>Common associations</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Color</th><th>Associations</th></tr>
+<tr><td>Blue</td><td>freshness, night, serenity, relaxation (Nivea)</td></tr>
+<tr><td>Green</td><td>spring, nature, vitality, energy</td></tr>
+<tr><td>Red</td><td>dynamism, energy, love</td></tr>
+<tr><td>Pink</td><td>women (products for women)</td></tr>
+<tr><td>White</td><td>purity, innocence (soap)</td></tr>
+<tr><td>Black</td><td>mystery, sophistication, seduction</td></tr>
+</table></div>
+<ul>
+  <li>lively colors make a product stand out from a darker background;</li>
+  <li><i>before and after</i> model — before: gray, dark; after the product: bright, colorful setting and clothes;</li>
+  <li>setting — interior in black, gray, white; beach advert in blue and red = visual cohesion, sunny summer day.</li>
+</ul>
+
+<h3>Props</h3>
+<ul>
+  <li><span class="s">Functional</span> — the object is part of the scene (doormat advert: green grass, yellow, red and purple flowers, strawberries → relaxing, welcoming, peaceful place);</li>
+  <li><span class="s">Functional and metaphorical</span> — the object is in the scene and carries other meanings (coffee and tea house Brew, Chicago: delicate pink, light yellow, light orange flowers = freshness, delicacy, smoothness of the drink; drink advert: light yellow bottle against intense red = extremely hot land, sun and fire, drink refreshes in extreme environments; whitish lizard with tongue out, <i>“dry white”</i> refers both to the lizard and to the dry drink);</li>
+  <li><span class="s">Metaphorical</span> — the object only creates an association (Crest: light bulb over the head = clever idea, brilliant toothbrush; slogan plays on the phrasal verb <i>to light up</i>, replacing <i>light</i> with <i>white</i>; blue instills trustworthiness).</li>
+</ul>
+<p>Some props become symbolic and conventional (power, love, wealth).</p>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. Colors in TV series</h2>
+
+<ul>
+  <li><i>Psych</i> — Shawn, a showman and meticulous observer, consults on a murder trial; sees the public defender Barry’s tie as ill-fitting and out of date, makes him change into a <b>blue</b> one → conveys confidence and honesty, essential to gain the jurors’ trust; comic effect;</li>
+  <li><i>Bones</i>, episode <i>“The Girl in the Fridge”</i> — forensic anthropologist Dr. Temperance Brennan, an expert witness; a jury consultant (condescending tone) advises her to wear <b>blue</b> (trust, credibility, stability, calm) so the jury sees her as reliable and not cold or overly intellectual; Brennan resists (manipulating her image seems unscientific) but wears a blue shirt at her first testimony → shows the psychological impact of colors in society.</li>
+</ul>
+
+<div class="part">Case studies</div>
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. Case study 1: a therapy session <small style="font-weight:400;color:var(--muted)">(<i>Jenny &amp; Georgia</i>, season 3, Netflix)</small></h2>
+
+<div class="box def"><b class="lab">Distance in therapy</b>Deliberate physical distance that marks boundaries; protects the therapeutic process.
+<ul>
+  <li>reinforces emotional boundaries; safeguards the therapist’s objectivity and emotional neutrality; shows the relationship is professional, not personal (observer and guide, not friend or confidant);</li>
+  <li>not detachment or lack of empathy: physical detachment is the practical manifestation of emotional detachment, allowing clear judgment, structure, psychological safety.</li>
+</ul></div>
+
+<h3>Therapist’s cues</h3>
+<ul>
+  <li><span class="s">Legs crossed</span> — relaxation and informality, softens the setting, invites the patient to lower her defenses;</li>
+  <li><span class="s">Hands gently clasped</span> — attentiveness and empathy, non-judgmental;</li>
+  <li><span class="s">Facial expressions and head movements</span> — understanding, interest and curiosity without words;</li>
+  <li><span class="s">Supportive gaze</span> — encourages the patient to share more;</li>
+  <li><span class="s">Interested questions</span> — verbally encourage her to explore deeper layers of her emotions.</li>
+</ul>
+
+<h3>Patient’s cues</h3>
+<ul>
+  <li><span class="s">Legs crossed messily, arms crossed in a relaxed way</span> — comfort, intimacy and familiarity with the setting;</li>
+  <li><span class="s">Tired, bored, slightly annoyed look</span> (not at the therapist, but at the weight of the topic) → frustration yet determination;</li>
+  <li><span class="s">Arm falls and one hand nervously touches the other</span> — vulnerability, deep involvement, conflict between wanting to heal and the discomfort it brings.</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Reading nonverbal cues reveals feelings, emotional state and intent, especially in emotionally charged settings; every social interaction has its own accepted rules for verbal and nonverbal behavior.</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. Case study 2: colors in real courtrooms</h2>
+
+<h3>The Jodi Arias trial</h3>
+<ul>
+  <li>highly publicized murder case; victim <b>Travis Alexander</b>; <b>Arias</b> claimed self-defense, portraying him as abusive and manipulative;</li>
+  <li><b>Diana Reid</b>, Alexander’s ex-girlfriend, testified for the prosecution to counter this portrayal; measured, straightforward testimony → credibility;</li>
+  <li>Arias wore a light <b>blue</b> shirt (trust, honesty, reliability) while describing her relationship with Alexander;</li>
+  <li>the defense attorney wore <b>white</b>, matching her defendant → visual cohesion and the message <i>“I am innocent, my defendant is innocent”</i> (purity, not deceiving); she wore blue during Arias’s cross-examination;</li>
+  <li>witnesses (including another ex-girlfriend) wore blue → grounded, truthful, believable;</li>
+  <li>other witnesses: conservative, subdued colors — gray (neutrality, professionalism, seriousness; does not distract), black (sophistication, formality), muted navy, dark green; bright or flashy colors avoided as attention-seeking and against the solemnity of the court;</li>
+  <li>contrast between Reid’s calm, credible colors and Arias’s dramatic, attention-grabbing choices reinforced the prosecution’s narrative (composed, reliable witness vs volatile, deceptive defendant).</li>
+</ul>
+
+<h3>British and US courts</h3>
+<ul>
+  <li><span class="s">British judges</span> — red robes (power: the most important people in the courtroom); criminal courts keep tradition: red band across the chest or a red coat, formerly ermine collar (high court judges still wear wigs); the judge’s chair is also red;</li>
+  <li><span class="s">Reason</span> — Anglo-American systems rely on <b>common law</b> (judicial precedent: judges actively shape the law, decisions become precedent for future cases), unlike Italy;</li>
+  <li>US and British lawyers and judges dress very differently even within the same system.</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Colors communicate power, command respect and obedience, and elicit specific reactions in the receiver.</div>
+
+</div>
+</body>
+</html>

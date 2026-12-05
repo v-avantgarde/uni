@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropology and Decolonisation of Conservation – The Concept of Culture</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1814;--panel:#14231c;--ink:#dbe9e1;--strong:#f2faf5;--muted:#8ea89a;--line:#25402f;--mint:#8fd9b8;--mint-bg:#143228;--c-def:128,200,170;--c-key:224,190,120;--c-ex:184,210,130;--c-quote:180,165,225;--c-warn:226,145,145;--c-who:130,190,218}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:32px 16px 100px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#17392d,#15292f);border:1px solid var(--line);border-radius:28px;padding:34px 32px 28px;margin-bottom:22px}
+h1.title{font-size:2.15rem;line-height:1.2;margin:0 0 26px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--strong)}
+h1.title span{display:inline-block;color:var(--mint);margin-right:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{background:rgba(255,255,255,.07);border-radius:20px;padding:14px 20px}
+.mb small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:3px}
+.mb span{font-size:1.12rem;font-weight:600;color:var(--strong)}
+
+/* TOC */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 26px}
+.toc b{color:var(--mint);font-size:1.05rem}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:4px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--mint)}
+
+/* HEADINGS */
+h2{font-size:1.7rem;line-height:1.3;margin:66px 0 22px;padding:16px 24px;background:var(--mint-bg);color:var(--mint);border:1px solid rgba(143,217,184,.22);border-radius:22px;font-weight:800}
+h3{font-size:1.28rem;line-height:1.35;margin:38px 0 10px;color:var(--strong);font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--line)}
+p{margin:10px 0}
+b{font-weight:600;color:var(--strong)}
+
+/* LISTS */
+ul{margin:8px 0 12px;padding-left:26px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:var(--mint)}
+
+/* BOXES */
+.box{--c:var(--c-def);border-radius:20px;padding:15px 22px 17px;margin:20px 0;background:rgba(var(--c),.09);border:1px solid rgba(var(--c),.28)}
+.box .lab{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:4px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* CULTURE IS */
+.is{margin:6px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.is div{padding:5px 0 5px 14px;border-left:3px solid rgba(var(--c-key),.55);font-size:1.08rem;color:var(--strong)}
+.is small{display:block;font-size:.85rem;color:var(--muted)}
+
+/* RISKS */
+.risk{margin:18px 0;padding:4px 0 4px 20px;border-left:4px solid rgba(var(--c-warn),.6)}
+.risk .rt{font-size:1.12rem;font-weight:700;color:rgb(var(--c-warn))}
+.risk ul{margin:4px 0 6px}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55}
+th{background:#1d3a2d;color:var(--mint);text-align:left;padding:11px 16px;font-weight:700}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:rgb(var(--c-key));width:30%}
+td:first-child small{display:block;font-weight:400;color:var(--muted)}
+td ul{margin:0;padding-left:20px}
+td li{margin:4px 0}
+@media (max-width:620px){.toc ol{columns:1}.meta,.is{grid-template-columns:1fr}.hero{padding:24px 20px}h1.title{font-size:1.6rem}h2{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>1 |</span> Anthropology and Decolonisation of Conservation</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Sabrina Tosi Cambini</span></div>
+    <div class="mb"><small>Section 1</small><span>The Concept of Culture</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Tylor and the anthropological concept of culture</a></li>
+    <li><a href="#s2">From pluralism to cultural fundamentalism</a></li>
+    <li><a href="#s3">Etymology and definitions of culture</a></li>
+    <li><a href="#s4">Culture as meaning and flow</a></li>
+    <li><a href="#s5">Essentialism and the "other"</a></li>
+    <li><a href="#s6">Traditional knowledge and epistemicide</a></li>
+    <li><a href="#s7">Culture, knowledge and intangible heritage</a></li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Tylor and the anthropological concept of culture</h2>
+
+<div class="box who"><b class="lab">Who · Edward Burnett Tylor</b>Late 19th-century evolutionary anthropologist; defined "culture" in the anthropological sense in <b>1871</b>.</div>
+
+<div class="box quote"><b class="lab">Tylor, 1871</b><span class="txt">“Culture, or civilisation, in its broad ethnographic sense, is that complex whole which includes knowledge, beliefs, art, morals, law, customs, and any other capabilities and habits acquired by man as a member of society”</span></div>
+
+<div class="box def"><b class="lab">Culture (Tylor)</b>Human ability to produce and transmit (generation to generation) the "complex whole" of material and immaterial elements needed for human life in societies of any form, extent, composition and location.</div>
+
+<h3>Why it was progressive</h3>
+<ul>
+  <li>Seemed <b>progressive and pluralistic</b> in the years of European colonial and economic expansionism</li>
+  <li>Culture = all manifestations of social life produced by humanity</li>
+  <li>Broke with the elitist, "cumulative" view of culture = mere intellectual baggage (ethnocentric); that view split the "cultured" (educated) from the "uneducated"</li>
+  <li>Opposed the <b>racist and ethnocentric paradigms</b> dominating science and philosophy</li>
+  <li>Equal intellectual faculties for all humans (as producers of culture) → dispelled the myth of Western "civilisation" superiority</li>
+  <li>Denounced racist practices against so-called primitive peoples, considered "racially" and intellectually inferior</li>
+</ul>
+
+<h3>What followed</h3>
+<ul>
+  <li>All human beings = possessors of culture</li>
+  <li>20th century: <b>cultural relativism</b> gains ground [see Unit 1]</li>
+  <li>Every society/culture must be known through ethnographic learning (language, social practices, marriage rules, symbolic aspects…) showing its coherence and intelligibility</li>
+</ul>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. From pluralism to cultural fundamentalism</h2>
+
+<h3>The turn since the 1990s</h3>
+<ul>
+  <li>The concept in the plural (<i>cultures</i>) starts to show <b>conservatism and a new racism</b></li>
+  <li>Classifying the world into separate, distinct "cultures" promotes the idea of closed universes, pure and authentic essences</li>
+</ul>
+
+<h3>Two limits</h3>
+<ul>
+  <li><b>Closed enclosures</b>: cultures presented as enclosures where individuals are presumed to live without alternatives</li>
+  <li><b>Defence of "one's own culture"</b>: in the name of "cultural" authenticity, excludes other groups from public life and citizenship (e.g. xenophobic political rhetoric against immigrant groups)</li>
+</ul>
+
+<div class="box def"><b class="lab">Cultural fundamentalism</b>Attitude that defends "one's own culture" and excludes other human groups from public life and citizenship. Here the concept of culture reinforces the racial theory of diversity.</div>
+
+<div class="box key"><b class="lab">Today's anthropological view</b>
+<ul>
+  <li>Cultures are not organic, coherent universes that "clash", assimilate or preserve themselves for authenticity</li>
+  <li>They are <b>historically situated, dynamic processes of identity construction</b>, strongly oriented towards textual rhetoric and political dynamics</li>
+  <li>Culture is no longer a substance or a set of cultural elements</li>
+</ul></div>
+
+<div class="box quote"><b class="lab">Arjun Appadurai (Anglo-Indian anthropologist), 2001 [orig. 1996]</b><span class="txt">“process of naturalisation of a subset of differences that are mobilised to articulate group identity”</span></div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Etymology and definitions of culture</h2>
+
+<h3>Common meaning (too limited)</h3>
+<ul>
+  <li>Formal knowledge, educational background = a "notional" view</li>
+  <li>"He is a cultured person" = knows many things because he studied and read a lot</li>
+</ul>
+
+<h3>Etymology</h3>
+<div class="box def"><b class="lab">Culture = Latin <i>colere</i> = to cultivate</b>
+<ul>
+  <li>Action in relation to the world ("cultivate")</li>
+  <li>+ metaphorical dimension of care, attention, cultivation of the person, training and education</li>
+  <li>Root idea = <b>transformation in relation to one's living environment</b></li>
+</ul></div>
+<ul>
+  <li>Culture pervades a person's whole life from birth, as continuous learning</li>
+  <li>Reason: we live in communities = socio-cultural groups</li>
+</ul>
+
+<div class="box quote"><b class="lab">Tullio Tentori · Cultural Anthropology, Studium, Rome 1966 (first national congress of social sciences in Italy)</b><span class="txt">“the disposition to face reality that is constituted in individuals as members of a historically determined and determined society”</span></div>
+
+<h3>What this means</h3>
+<ul>
+  <li>Culture makes us who we are: people able to move <b>competently</b> in our part of the world</li>
+  <li>We acquire, very often unconsciously: behaviours, habits, ways of thinking, principles, roles, pedagogies, languages, skills, desires, ethics…</li>
+  <li>= incessant result of relationships between individuals in time and space</li>
+  <li>So there is no single culture: diverse, potentially infinite cultures, as many as socio-cultural groups and their interrelationships</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Culture as meaning and flow</h2>
+
+<h3>Visible vs invisible</h3>
+<ul>
+  <li>First definitions (still the most widespread) = material, visible aspects: customs, habits, traditions, artefacts</li>
+  <li>People dress, eat, marry, make objects in a certain way, assumed to pass almost unchanged across generations</li>
+  <li>→ an "authentic" core that defines a culture's boundaries</li>
+</ul>
+
+<div class="box ex"><b class="lab">Professor's analogy</b>
+<ul>
+  <li>Describing each student only by external traits: tall/short, thin/fat, blonde/brunette, long/short dress, heels, wedding ring, jewellery, silent/talking/shouting, alone/in company</li>
+  <li>This says nothing about their history, current situation, desires, attitudes</li>
+  <li>I can intuit something (clothes, posture) but not their inner life</li>
+  <li><b>Same with culture</b>: to understand a behaviour we must understand what lies behind it = the invisible that supports it, <b>its meanings</b></li>
+</ul></div>
+
+<div class="box quote"><b class="lab">Roger Keesing</b><span class="txt">“magic of shared symbols”</span>
+<ul>
+  <li>Symbols and meanings = assumptions and conditions of a group's social life</li>
+  <li>Because they are rarely or never made explicit or analysed, they stay in the background of everyday life</li>
+  <li>Their power lies in that concealment → people forget the construction of what they consider "normal" and "natural"</li>
+</ul></div>
+
+<div class="box ex"><b class="lab">Example · Proxemics</b>Nobody explains exactly how far to stand from someone depending on the relationship (stranger on the bus vs boyfriend), yet we do it perfectly without thinking. It is called <b>proxemics</b> and is incorporated as we grow up.</div>
+
+<h3>Culture as meanings that create people</h3>
+<div class="box def"><b class="lab">Culture (anthropologists; Ulf Hannerz)</b>The meanings people create, which in turn create people as members of society. Collective in this sense.</div>
+
+<div class="box quote"><b class="lab">Michelle Rosaldo</b><span class="txt">“Culture presents itself not so much as a product of artefacts, propositions, rules, schematic programmes or beliefs, but rather as a chain of associations and images that suggest to us what things can reasonably be associated with each other. We come to know this through collective stories that suggest the nature of coherence, probability and meaning within the world of action.”</span></div>
+
+<div class="box def"><b class="lab">Cultural flow (Ulf Hannerz)</b>The expressions of meaning that individuals produce by adapting general forms + the interpretations individuals give of these expressions.</div>
+
+<h3>The cultural process</h3>
+<ul>
+  <li>Continuous interrelation between people's minds and bodies, the environment, and collective forms of constructing and interpreting the world</li>
+  <li>A changing circularity: (1) culture lives in public meaningful forms, usually visible or audible; (2) these forms have meaning only if human minds hold the tools to interpret them</li>
+  <li><b>Flow</b> = incessant relationality: we are informed by the environment and inform it</li>
+  <li>We are always <b>agents of our own formation</b>: we receive from the environment, rework it according to our biological and biographical uniqueness ("incorporate"), and give back the processing = always change</li>
+  <li>Each person brings small, almost imperceptible variations that keep weaving, unravelling and reweaving the cultural fabric</li>
+</ul>
+
+<div class="box who"><b class="lab">Who · Individuals who changed culture</b><b>Gandhi, Martin Luther King, Nelson Mandela</b>: even a single person can change how individuals relate, fight the ideas underlying discrimination and racism, and rebalance power relations between socio-cultural groups.</div>
+
+<ul>
+  <li>The person = producer <b>and</b> product of culture: a <b>bio-cultural being</b></li>
+</ul>
+
+<div class="box key"><b class="lab">The idea of culture that emerges</b>
+<div class="is">
+  <div>Learned</div>
+  <div>Shared</div>
+  <div>Adaptive<small>flexible, changeable, changing over time</small></div>
+  <div>Symbolic</div>
+</div>
+<b>Culture as relationship and social construction, a continuously changing system of meaning</b></div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Essentialism and the "other"</h2>
+
+<div class="box quote"><b class="lab">Arjun Appadurai</b><span class="txt">“Much of the problem with culture has to do with the implication that culture is some kind of object, thing, whether physical or metaphysical”</span></div>
+
+<div class="box def"><b class="lab">Essentialist (way of talking about culture)</b>In political discourse and mass media, cultures appear as monolithic entities, exclusive property of certain groups, stably different and definitively divided from one another.</div>
+
+<h3>The hidden assumptions</h3>
+<p>"Albanian / Moroccan / Italian culture" draws boundaries on ambiguous, often unfounded assumptions:</p>
+<ul>
+  <li>Something physical or metaphysical shared by all of them</li>
+  <li>Clearly identifiable objective characteristics</li>
+  <li>Relatively stable intergenerational transmission</li>
+  <li>Objectively identifiable boundaries</li>
+  <li>→ all highly problematic, sometimes false and ahistorical</li>
+</ul>
+
+<h3>The mosaic image</h3>
+<ul>
+  <li>World = a <b>mosaic</b> of tiles side by side, each with its own shape and colour</li>
+  <li>Hides the whole "world of cultural import-export" (Clifford's well-known expression) that makes up much of contemporary reality</li>
+  <li>Risk: <b>naturalising differences</b> = removing them from their complex historicity, making them given, stable, absolute</li>
+  <li><b>Essentialisation and reification</b> make culture resemble <b>race</b>, the very concept anthropologists adopted culture to oppose (Gino Satta)</li>
+</ul>
+
+<h3>Constructing the other</h3>
+<ul>
+  <li>Culture used as a tool for <b>"constructing the other"</b> = hierarchical distinction and power between "us" and "them"</li>
+  <li>The other is always inside a relationship, generally domination–subordination</li>
+  <li>Boundaries between cultures/"ethnic groups" seen as natural, permanent separation lines → support differentialist positions that ethnicise others and perpetuate the logic of <b>differentiation–inferiorisation</b> (Anna Maria Rivera)</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Traditional knowledge and epistemicide</h2>
+
+<h3>The labels</h3>
+<ul>
+  <li>Traditional, local, indigenous, folk knowledge = knowledge developed in specific socio-cultural groups in direct relation to their living environment</li>
+  <li>Different nuances, same function: to <b>distinguish it from "scientific knowledge"</b> of Western modernity</li>
+</ul>
+
+<h3>Four ways of separating "legitimate" from "marginal" knowledge</h3>
+<ul>
+  <li><b>Chronological</b>: science = present and future; traditional = past, archaic, superstitious</li>
+  <li><b>Spatial / territorial</b>: local knowledge confined to narrow areas; presumed inapplicable in other contexts</li>
+  <li><b>Ethnic attribution</b>: "indigenous" = belonging to "other" populations, distant from the Western model</li>
+  <li><b>Power</b>: popular knowledge subordinate to official, institutional, dominant knowledge</li>
+</ul>
+<p>Distancing in time, space and hierarchy = one of the main ways these knowledges were systematically discredited.</p>
+
+<h3>Epistemicide</h3>
+<div class="box def"><b class="lab">Epistemicide (Boaventura de Sousa Santos, Portuguese sociologist)</b>Intentional and systematic destruction of knowledge developed by non-Western cultures, because it is considered inferior, irrelevant or incompatible with the paradigms of modernity.</div>
+<ul>
+  <li>Product of the universalising claim of Western rationality</li>
+  <li>Not only epistemological exclusion but active erasure of entire knowledge systems</li>
+</ul>
+
+<div class="box key"><b class="lab">Forms of epistemicide</b>
+<ul>
+  <li>Suppression of indigenous languages through linguistic imposition</li>
+  <li>Demolition of local educational, religious or ritual institutions</li>
+  <li>Pathologisation of alternative worldviews (medicalised, folklorised, treated as irrational residues)</li>
+  <li>Appropriation and recodification of local knowledge (e.g. medical, agricultural): removed from context, rearticulated by modern science criteria, losing cultural legitimacy and its link with the communities that produced it</li>
+  <li>Ecological processes (less obvious, equally devastating)</li>
+</ul></div>
+
+<h3>Historical cases</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Case</th><th>What happened</th></tr>
+<tr><td>Colonial conquests</td><td><ul><li>European authorities systematically eliminated indigenous spiritual, educational and therapeutic practices</li><li>Seen as ignorance or witchcraft</li></ul></td></tr>
+<tr><td>South Sudan, 1928<small>Nuer people</small></td><td><ul><li>Colonial authorities attacked and destroyed the <b>Bie Ngundeng sanctuary</b>: a central place of religious and medical knowledge</li><li>Destroyed: artefacts, oral archives, ritual symbols</li><li>Physical and symbolic act: attempt to erase a form of knowledge escaping Western control</li></ul></td></tr>
+<tr><td>Ethiopia<small>and many other former African colonies</small></td><td><ul><li>Imposition of European educational models</li><li>Divide between ancestral knowledge and younger generations educated in alien cultural codes</li><li>School = vehicle of dominant epistemes, destroying the continuity of collective memory</li></ul></td></tr>
+<tr><td>Latin America · Guatemala<small>Q'eqchi' people</small></td><td><ul><li>Indigenous spiritual, therapeutic and agricultural practices repressed in the name of modernisation</li><li>Guatemala: spread of religious fundamentalism + exclusion of bilingual education marginalised Q'eqchi' knowledge</li><li>At risk: land management, health, social cohesion</li></ul></td></tr>
+<tr><td>Argentine Gran Chaco<small>ecological epistemicide</small></td><td><ul><li>Deforestation of indigenous territories</li><li>Loss of biodiversity + dissolution of knowledge horizons rooted in the landscape</li><li>Without the forest, knowledge based on observation, symbolic relationships and lived experience can no longer be transmitted</li></ul></td></tr>
+</table></div>
+
+<div class="box key"><b class="lab">Key idea</b>Knowledge is not only what is learned but also what is lived: destroying an environment often means destroying the knowledge that constitutes it and makes it intelligible.</div>
+
+<h3>Revaluation of indigenous knowledge</h3>
+<ul>
+  <li>Recent decades: growing recognition, especially in environmental sustainability and interdisciplinary ecological sciences</li>
+  <li>Seen as complex, sophisticated, fully legitimate epistemic systems, not residual superstitions</li>
+  <li>Works: <i>Sacred Ecology</i> (Fikret Berkes); <i>Traditional Ecological Knowledge and Natural Resource Management</i> (ed. C.R. Menzies); <i>Linking Social and Ecological Systems</i> (Berkes and Folke)</li>
+</ul>
+
+<h3>The Italian tradition</h3>
+<ul>
+  <li>Long tradition of studying popular knowledge, tied to the birth of Italian anthropology</li>
+</ul>
+<div class="box who"><b class="lab">Who · Ernesto de Martino</b>Central figure; studied the magical and ritual world of southern peasant cultures, not in an exoticising way but as symbolic and ontological resistance to the anguish of life.</div>
+<ul>
+  <li>"Folklore", "tradition", "popular culture" = vast field of demological and anthropological study since the 2nd half of the 19th century</li>
+  <li>Started with an antiquarian and philological phase; evolved post-war</li>
+</ul>
+<div class="box who"><b class="lab">Who · Gramsci</b>Interpreted folklore as the worldview of the subaltern classes, distinct from and opposed to that of the hegemonic elites. His thinking influenced academic research and a broad cultural and political movement promoting the intangible heritage of the working classes (documentation, preservation, revitalisation).</div>
+
+<h3>What is traditional knowledge?</h3>
+<div class="box def"><b class="lab">Traditional knowledge (international organisations)</b>
+<ul>
+  <li>No single universally accepted definition (nor for "official science")</li>
+  <li>Cumulative body of knowledge, practices and representations developed by populations with a long interaction with their natural environments</li>
+  <li>Dynamic systems, open to transformation and innovation</li>
+  <li>Integrate linguistic, spiritual, symbolic and pragmatic elements</li>
+  <li>Basis of local decisions on: food production and preservation; water supply; health care; weather forecasting; habitat construction; sustainable management of human–environment relations</li>
+</ul></div>
+
+<ul>
+  <li>"Traditional" is misleading: wrongly suggests staticity and immobility</li>
+  <li>The knowledge is constantly updated and reinterpreted in relation to social, ecological, cultural transformations</li>
+  <li>Not just a memory of the past but an <b>active tool for present and future challenges</b></li>
+  <li>Its survival and enhancement, against homogenisation and epistemicide, is crucial for plural, inclusive and <b>decolonised</b> knowledge</li>
+</ul>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Culture, traditional knowledge and intangible cultural heritage</h2>
+
+<h3>The tension</h3>
+<ul>
+  <li>Discourse on intangible cultural heritage = full of theoretical and political tensions</li>
+  <li>"Culture" risks being weakened by essentialist readings or turned into cultural or nationalistic marketing</li>
+  <li>Current anthropology: culture is not a closed, stable system but dynamic, relational, historically situated practices, open to change, with internal negotiation</li>
+  <li>So heritage is no longer a symbolic remnant of the past or proof of archaic tradition, but a <b>field of forces, a cultural device, a set of social practices with strong political implications</b></li>
+</ul>
+
+<div class="box quote"><b class="lab">UNESCO, 2003 definition of intangible heritage</b><span class="txt">“constantly recreated by communities and groups in response to their environment, their interaction with nature and their history”; it gives “a sense of identity and continuity”</span></div>
+
+<ul>
+  <li>Heritage does not exist in itself: it lives when recognised and activated by collective subjects who make it a vehicle of meaning</li>
+  <li>A social and performative process: heritage emerges only when someone <b>"makes it heritage"</b></li>
+</ul>
+
+<h3>Authors on heritage</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Author</th><th>Ideas</th></tr>
+<tr><td>Rodney Harrison<small><i>Heritage: Critical Approaches</i> (2013)</small></td><td><ul>
+  <li>Paradigm shift: heritage is not an object to preserve but a <b>social practice, a performative act connected to power relations</b></li>
+  <li>Someone must name it, value it, codify it</li>
+  <li>→ dynamics of inclusion/exclusion: who may speak for culture, who stays on the margins</li>
+  <li>Conflictual and situated; never neutral or universally shared; reflects political, economic and symbolic interests</li></ul></td></tr>
+<tr><td>Barbara Kirshenblatt-Gimblett<small>"metacultural production"</small></td><td><ul>
+  <li>Living cultural practices transformed into elements to exhibit, often for tourist consumption or symbolic export</li>
+  <li>Heritage is not what it is but what it becomes when selected, formalised, staged</li></ul></td></tr>
+<tr><td>Berardino Palumbo<small><i>L'UNESCO e il campanile</i> (2018)</small></td><td><ul>
+  <li>Critical analysis of how recognition is produced, esp. in local Italian contexts</li>
+  <li>Designation is not spontaneous or authentic: result of relations between local communities, national institutions, international bodies (UNESCO)</li>
+  <li>→ <b>strategic localism</b> = culture as tool for legitimacy, resources, visibility</li>
+  <li>A "<b>heritage machine</b>": political and communicative criteria; selects some elements as representative, obscures others</li></ul></td></tr>
+<tr><td>Mario Turci<small>cultural expropriation</small></td><td><ul>
+  <li>Communities lose management of their own heritage, replaced by experts, institutional mediators, cultural operators</li>
+  <li>Tension: lived knowledge vs recognised knowledge; autonomous practices vs representations imposed from above</li>
+  <li><b>Museumisation of traditions</b>: living practices (pottery making, tenor singing, religious rituals) reduced to a "heritage format"</li>
+  <li>Calls for participatory, collaborative forms: communities as active subjects of cultural narration, not mere objects of valorisation</li></ul></td></tr>
+<tr><td>Pietro Clemente<small><i>Culture materiali e immateriali</i> (2010)</small></td><td><ul>
+  <li>Role of collective memory in identity-building</li>
+  <li>Popular culture is not to be rediscovered or restored: situated, layered, continuously reinvented knowledge</li>
+  <li>Not enough to "preserve" a ritual or object: understand the relationships it activates, how it is narrated and transformed, the conflicts running through it</li>
+  <li>Authenticity = not given but constructed in the dialogue between practices and representations</li>
+  <li>Proposes a <b>critical and public anthropology of heritage</b>: dialogical, reflective, inclusive narratives</li></ul></td></tr>
+<tr><td>Laurajane Smith<small>2006</small></td><td><ul>
+  <li><b>Authorised Heritage Discourse</b></li>
+  <li>Recognition practices privilege a single voice (experts and institutions)</li>
+  <li>Marginalise alternative, plural, non-standardised visions</li></ul></td></tr>
+</table></div>
+
+<h3>Risks of heritage designation</h3>
+
+<div class="risk"><div class="rt">1. Crystallised heritage</div>
+<ul>
+  <li>Defused rituals, symbolic crafts, languages as performances</li>
+  <li>Serve tourist narratives or municipal self-promotion</li>
+  <li>Culture is more visible the more adaptable it is to the heritage format (Palumbo: hybrid between claimed authenticity and rhetorical construction)</li>
+</ul></div>
+
+<div class="risk"><div class="rt">2. Cultural expropriation (Turci)</div>
+<ul>
+  <li>Communities deprived of managing their own heritage; replaced by experts and mediators</li>
+</ul></div>
+
+<div class="risk"><div class="rt">3. Assimilation or instrumentalisation of indigenous/traditional knowledge</div>
+<ul>
+  <li>Reinterpreted through external categories, filtered by institutional language</li>
+  <li>Absorbed into development and sustainability discourses without local roots</li>
+  <li>UNESCO promotion often coincided with decontextualisation: indigenous knowledge reduced to a "representative element" rather than a complex system of interaction with the world</li>
+</ul></div>
+
+<h3>Conclusion</h3>
+<div class="box key"><b class="lab">Reflective anthropology</b>
+<ul>
+  <li>Only a <b>reflective anthropology</b> can denounce these asymmetries, unmask the rhetoric of authenticity, restore the political, conflictual, transformative dimension of heritage</li>
+  <li>Intangible heritage is not a catalogue of symbols or a tool for promoting a territory</li>
+  <li>It is a place of tension: worldviews, conflicting memories, desires for recognition, experiences of marginalisation, practices of resistance</li>
+  <li>Anthropology must problematise, listen, facilitate participatory processes, imagine more just, plural, dynamic forms of cultural coexistence</li>
+</ul></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing an Effective Academic Text – Paragraph types</title>
+<style>
+:root{color-scheme:dark;--bg:#17130a;--panel:#231c0e;--ink:#f4ecd8;--strong:#fffbee;--muted:#c2b48e;--line:#51431f;--accent:#ffd24d;--accent-bg:#3a2e0f;--kw:#ffe38a;--pink:255,190,70;--sky:255,150,70;--c-def:255,210,77;--c-key:255,128,112;--c-ex:255,150,70;--c-quote:255,230,150;--c-warn:255,120,120;--c-who:190,220,120}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:32px 16px 100px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#6a4c10,#3a2a0a);border:1px solid var(--line);border-radius:28px;padding:34px 32px 28px;margin-bottom:22px}
+h1.title{font-size:2.15rem;line-height:1.2;margin:0 0 26px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--strong)}
+h1.title span{display:inline-block;color:rgb(var(--pink));margin-right:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{background:rgba(255,255,255,.08);border-radius:20px;padding:14px 20px}
+.mb small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:3px}
+.mb span{font-size:1.12rem;font-weight:600;color:var(--strong)}
+
+/* TOC */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 26px}
+.toc b{color:var(--accent);font-size:1.05rem}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:4px 0}
+.toc li::marker{color:rgb(var(--pink));font-weight:700}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:rgb(var(--sky))}
+
+/* HEADINGS */
+h2{font-size:1.7rem;line-height:1.3;margin:66px 0 22px;padding:16px 24px;background:var(--accent-bg);color:var(--accent);border:1px solid rgba(255,210,77,.28);border-radius:22px;font-weight:800}
+h3{font-size:1.28rem;line-height:1.35;margin:38px 0 10px;color:var(--strong);font-weight:700;padding-bottom:6px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)) 45%,transparent) 1}
+h3 small{font-weight:400;color:var(--muted);font-size:.9rem}
+h4{font-size:1.05rem;margin:26px 0 6px;color:rgb(var(--sky));font-weight:700}
+p{margin:10px 0}
+b{font-weight:600;color:var(--strong)}
+.k{color:var(--kw);font-weight:600}
+.s{color:rgb(var(--sky));font-weight:600}
+.p{color:rgb(var(--pink));font-weight:600}
+
+/* LISTS */
+ul{margin:8px 0 12px;padding-left:26px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS (short lists) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips span{--ch:var(--c-def);padding:5px 16px;border-radius:999px;font-size:.96rem;font-weight:600;line-height:1.5;color:rgb(var(--ch));background:rgba(var(--ch),.13);border:1px solid rgba(var(--ch),.45)}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+
+/* BOXES */
+.box{--c:var(--c-def);border-radius:20px;padding:15px 22px 17px;margin:20px 0;background:rgba(var(--c),.10);border:1px solid rgba(var(--c),.32)}
+.box .lab{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:4px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55}
+th{background:#4d3a0f;color:rgb(var(--sky));text-align:left;padding:11px 16px;font-weight:700}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--kw);width:30%}
+@media (max-width:620px){.toc ol{columns:1}.meta{grid-template-columns:1fr}.hero{padding:24px 20px}h1.title{font-size:1.6rem}h2{font-size:1.4rem}}
+.wide table{min-width:900px}
+.wide td:first-child{width:auto;min-width:210px}
+.part{display:inline-block;margin:58px 0 -34px;padding:5px 18px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#17130a;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)))}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>1 |</span> Writing an Effective Academic Text</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 1</small><span>The paragraph and its various functions</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">The academic paragraph</a></li>
+    <li><a href="#s2">Descriptive paragraph</a></li>
+    <li><a href="#s3">Peer editing</a></li>
+    <li><a href="#s4">Process paragraph</a></li>
+    <li><a href="#s5">Opinion paragraph</a></li>
+    <li><a href="#s6">Comparison and contrast paragraph</a></li>
+    <li><a href="#s7">Problem-solution paragraph</a></li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. The academic paragraph</h2>
+
+<div class="box def"><b class="lab">Paragraph</b>A group of sentences about a single topic; in academic writing, the fundamental unit of thought, a <i>“mini essay within an essay.”</i></div>
+
+<ul>
+  <li>paragraphs signpost structure: they separate each point and show how the points link together;</li>
+  <li>development ≠ length; it means depth, sufficiency and logical progression;</li>
+  <li>good paragraphs = digestible chunks, prevent cognitive overload, advance the thesis; underdeveloped ones look disorganized or unconvincing;</li>
+  <li>length: usually 5–10 sentences; avoid one-liners unless for effect; first line is indented.</li>
+</ul>
+
+<h4>Characteristics</h4>
+<div class="chips"><span>unity (every sentence serves the topic sentence)</span><span>coherence (logical flow, connectives)</span><span>development (idea explained, supported, analyzed in depth)</span></div>
+
+<h3>Structure</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Topic sentence</td><td>usually first (sometimes second); a mini thesis stating the main idea; either an argument to demonstrate (arts, humanities, social sciences) or an observation to interpret (health sciences); echoes the signposting keyword from the introduction; links to the previous paragraph briefly with a signpost word</td></tr>
+<tr><td>Supporting sentences</td><td>evidence (facts, statistics, quotations, findings); elaboration; examples; analysis (why the evidence matters)</td></tr>
+<tr><td>Concluding / transition sentence</td><td>optional but recommended; summarizes, restates the main idea in different words, or leads to the next paragraph; must not introduce a new point</td></tr>
+</table></div>
+
+<div class="box def"><b class="lab">Theme / Rheme (Halliday)</b>Theme = what the reader already knows; rheme = new information. English puts theme first, then rheme; Italian is less rigid.</div>
+
+<h4>Methods of development</h4>
+<div class="chips"><span>definition (a term, its history, distinguishing it from related concepts)</span><span>exemplification/illustration (examples, anecdotes, statistics, case studies)</span><span>cause and effect</span><span>comparison and contrast</span><span>classification/division (categories or components)</span><span>process analysis (steps in sequence)</span></div>
+
+<h4>Ways to support a topic sentence <small style="font-weight:400;color:var(--muted)">(Switzerland example)</small></h4>
+<div class="tbl-wrap"><table>
+<tr><th>Support</th><th>Meaning</th><th>Switzerland</th></tr>
+<tr><td>Details</td><td>specific points about a general statement</td><td>mountains, five borders</td></tr>
+<tr><td>Explanation</td><td>what something means or how it works</td><td>naming the five countries</td></tr>
+<tr><td>Example</td><td>a specific person, place, thing or event</td><td>Bern’s sites</td></tr>
+</table></div>
+
+<div class="box def"><b class="lab">Front-loaded sentences</b>In English the most important information goes first; split very long sentences and link them with signpost words.</div>
+
+<div class="box def"><b class="lab">Writer’s voice</b>The author’s personality through word choice, sentence structure, tone, punctuation.
+<ul>
+  <li>nuanced stance; critical selection of evidence; interpreting evidence; persuasive structure; own words;</li>
+  <li><b>markers</b> — adjectives (significant, potential, instrumental); modals (may, can, could); verbs (seems to, tends to, claims, argues, justifies); adverbs (considerably, systematically, precisely); evaluation phrases (fails to acknowledge, an important flaw);</li>
+  <li>example: financial crisis article, where <i>“worst,” “latest phase,” “culminated,” “flaws”</i> show stance; with the voice removed the text becomes incoherent.</li>
+</ul></div>
+
+<div class="box def"><b class="lab">In-text referencing</b>Credit ideas, distinguish your ideas from others’, avoid plagiarism.
+<ul>
+  <li><b>direct quote:</b> quotation marks + page number: Smith (2010: 221) / (Smith, 2010: 221) / (Smith, 2010, p. 221); several pages = pp.;</li>
+  <li><b>paraphrase:</b> still needs author + year;</li>
+  <li><b>secondary source:</b> Jones (as cited in Smith 2010); use the book you actually read;</li>
+  <li>references give authority and show you have read the literature.</li>
+</ul></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Descriptive paragraph</h2>
+
+<div class="box def"><b class="lab">Descriptive paragraph</b>Focuses on the sensory qualities of a person, place, object, event or idea; goal: <b>show, don’t tell</b>.
+<ul>
+  <li>not <i>“the laboratory was old”</i> but chipped paint, scent of chemicals, hum of machinery, dim dusty light.</li>
+</ul></div>
+
+<h4>Purposes in academic writing</h4>
+<ul>
+  <li>set the scene/context (case studies, ethnography, history);</li>
+  <li>clarify complex concepts (apparatus, geological formation, specimen);</li>
+  <li>create atmosphere or mood (literary analysis, qualitative research);</li>
+  <li>enhance credibility: concrete details show deep understanding;</li>
+  <li>engage readers.</li>
+</ul>
+
+<h4>Key characteristics</h4>
+<ul>
+  <li>sensory details: <span class="chips" style="display:inline-flex;vertical-align:middle;margin:0"><span>sight</span><span>sound</span><span>smell</span><span>taste</span><span>touch</span></span>;</li>
+  <li>specific, concrete language: not <i>“big tree”</i> but garden oak, towering redwood, ancient weeping willow;</li>
+  <li>figurative language (metaphor, simile, personification), used sparingly;</li>
+  <li><b>dominant impression</b> = the single overriding mood or quality all details support;</li>
+  <li>logical order; strategic rhetorical purpose, never merely decorative.</li>
+</ul>
+
+<h4>Structure</h4>
+<ul>
+  <li>topic sentence (subject + dominant impression; example: Lab 3B, <i>“a study in controlled sterility and functional efficiency”</i>);</li>
+  <li>supporting sentences (rich sensory details);</li>
+  <li>concluding sentence (optional; reconnects to the paper’s purpose).</li>
+</ul>
+
+<h4>Ways of ordering details</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Order</th><th>Use</th><th>Example</th></tr>
+<tr><td>Spatial</td><td>left to right, top to bottom, near to far, inside to outside (places, objects)</td><td>lab: wall → workbench → incubators above</td></tr>
+<tr><td>Chronological</td><td>as noticed in time (events, processes)</td><td>the 1887 archive letter</td></tr>
+<tr><td>By importance</td><td>least to most striking, or the reverse</td><td>patient’s symptoms ending in <i>“profound unexplained fatigue”</i></td></tr>
+</table></div>
+
+<h4>Vocabulary</h4>
+<ul>
+  <li>strong verbs instead of adverbs: not <i>“the car went fast”</i> but accelerated, raced;</li>
+  <li>concrete nouns: Victorian mansion, brutalist concrete structure;</li>
+  <li>avoid clichés: not <i>“pretty flower”</i> but velvet petals unfurled;</li>
+  <li>useful categories: shape/size; atmosphere (cozy, warm); emotions (amazed, nostalgic); appearance;</li>
+  <li>prepositions organize space: <i>in front of, behind, next to, underneath, between, to the left of</i>, etc.</li>
+</ul>
+
+<div class="tbl-wrap"><table>
+<tr><th>Describing…</th><th>Answers</th></tr>
+<tr><td>a place</td><td>where; how big; how warm or cold; how it feels and why; what you see; what colors</td></tr>
+<tr><td>a person</td><td>who; what they do; looks; behavior; personality; how they make others feel</td></tr>
+</table></div>
+<ul>
+  <li>personality adjectives: happy, relaxed, nervous, angry; physical: tiny, thin, heavy, strong, weak;</li>
+  <li>examples: Sherwood Forest tourist text; student’s café; old lady (<i>“visible marks of time,” “a life fully lived”</i>).</li>
+</ul>
+
+<div class="box ex"><b class="lab">Show, don’t tell</b><i>“she was scared”</i> = telling; <i>“her hands trembled, her breath caught”</i> = showing.</div>
+
+<h4>Revising</h4>
+<ul>
+  <li>write freely first, then refine for precision, impact, concision and academic tone;</li>
+  <li>eliminate redundancies; replace vague terms; every detail serves the purpose;</li>
+  <li>read aloud; seek feedback.</li>
+</ul>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Peer editing</h2>
+
+<div class="box def"><b class="lab">Peer editing</b>Collaborative process in which students critically review each other’s work, giving constructive feedback. Self-revision is limited by our familiarity with our own text.</div>
+
+<ul>
+  <li><b>two reasons:</b> get a reader’s opinion (add details, reorganize, cut irrelevant material, clarify); read more examples of writing and gain fresh ideas;</li>
+  <li><b>how:</b> first reading for overall purpose (<i>“what is it about?”</i>); second reading, slower, with notes (topic/concluding sentences, unclear parts, unnecessary or missing information, strong parts); ask questions; underline what you comment on;</li>
+  <li>focus on content and organization, not grammar or spelling.</li>
+</ul>
+
+<h4>Be constructive</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Not</th><th>But</th></tr>
+<tr><td><i>“This is a weak topic sentence”</i></td><td><i>“Can you make this topic sentence stronger?”</i></td></tr>
+<tr><td><i>“Your organization is pretty bad”</i></td><td><i>“I think this sentence should come before the next one”</i></td></tr>
+<tr><td colspan="2">praise specifically: <i>“I like your topic sentence because it has a strong main idea”</i></td></tr>
+</table></div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Process paragraph</h2>
+
+<div class="box def"><b class="lab">Process paragraph</b>Explains how something happens, is done or works, through a series of steps in chronological/logical order.</div>
+
+<h4>Types</h4>
+<ul>
+  <li><span class="s">Instructional</span> — how to do something (recipes: verbs like warm, pour, add, mix);</li>
+  <li><span class="s">Informative/explanatory</span> — how a phenomenon or system works, without replication (example: formation of rainbows: refraction → internal reflection → refraction again).</li>
+</ul>
+
+<h4>Functions</h4>
+<ul>
+  <li>clarify methodologies (allows replication and validation); explain complex phenomena (biology, geology, engineering); trace historical development; give instructions (manuals, user guides); break complex processes into digestible stages.</li>
+</ul>
+
+<h4>Linguistic features</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Prepositions of sequence/time</td><td>after, before, during, following, prior to, until (<i>“Prior to data analysis, samples were centrifuged”</i>)</td></tr>
+<tr><td>Adjectives for precision</td><td>initial, subsequent, final; diluted, heated, chilled, agitated</td></tr>
+<tr><td>Transitions</td><td>first, second, next, then, finally, subsequently; afterwards, while, concurrently, simultaneously</td></tr>
+<tr><td>Process verbs</td><td>begin, proceed, follow, initiate, continue, conclude, complete</td></tr>
+</table></div>
+
+<div class="box def"><b class="lab">Passive voice</b>Preferred in scientific, medical and legal genres: stresses the action, omits the agent, sounds impersonal, objective and concise (<i>“The solution was heated to 100 °C”</i>).
+<ul>
+  <li>but passives are harder to decode; the <b>plain English movement</b> demands simple language and active verbs.</li>
+</ul></div>
+
+<div class="box who"><b class="lab">Who · George Orwell, “Politics and the English Language” (1947), six rules</b>
+<ul>
+  <li>never use a metaphor, simile or other figure of speech you are used to seeing in print;</li>
+  <li>never use a long word where a short one will do;</li>
+  <li>if it is possible to cut a word out, always cut it out;</li>
+  <li>never use the passive where you can use the active;</li>
+  <li>never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent;</li>
+  <li>“break any of these rules sooner than say anything outright barbarous.”</li>
+</ul></div>
+
+<h4>Legal text simplified</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Original</th><th>Simplified</th></tr>
+<tr><td>passive: <i>Y was employed by Z</i></td><td>active: <i>Z employed Y</i></td></tr>
+<tr><td>stipulated</td><td>entered / signed</td></tr>
+<tr><td><i>X of the one part and Y of the other</i></td><td>X and Y</td></tr>
+<tr><td><i>whereas</i></td><td>omitted</td></tr>
+<tr><td><i>for a period up to and including</i></td><td>until</td></tr>
+<tr><td><i>in relation to</i></td><td>about / with</td></tr>
+<tr><td><i>desirous of providing</i></td><td>wishes to assist</td></tr>
+<tr><td><i>shall</i></td><td>will</td></tr>
+<tr><td>authorized</td><td>approve</td></tr>
+<tr><td>nominalizations (<i>analysis and preparation</i>)</td><td>verbs (<i>analyzing and preparing</i>)</td></tr>
+</table></div>
+
+<ul>
+  <li>scientific prose is also moving toward active forms; <b>Hyland</b>: weak verb <i>“indicate”</i> vs <i>“show”</i> (greater certainty); authors use active + <i>we</i> for their own procedures, passive for standard procedures or earlier research.</li>
+</ul>
+
+<h4>Developing a process paragraph</h4>
+<ul>
+  <li>define the process in the topic sentence (e.g., photosynthesis);</li>
+  <li>break it into steps, omitting none;</li>
+  <li>keep strict logical order (example: the learners’ experiment paragraph, scrambled until reordered);</li>
+  <li>use clear transitions;</li>
+  <li>give enough detail for each step;</li>
+  <li>optional conclusion: outcome or significance.</li>
+</ul>
+<p><b>Examples:</b> qPCR method (science, informative); City Beautiful → functionalism (humanities, historical development).</p>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Opinion paragraph</h2>
+
+<div class="box def"><b class="lab">Opinion paragraph</b>Presents a specific viewpoint with initial reasoning, to persuade the reader.</div>
+
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Fact</td><td>information that can be proved true (<i>the film was three hours long</i>)</td></tr>
+<tr><td>Opinion</td><td>a belief about a subject (<i>the film was boring</i>)</td></tr>
+</table></div>
+<p>Writers use facts to support opinions.</p>
+
+<div class="box def"><b class="lab">Letter to the editor</b>A written way of talking to a newspaper/magazine.
+<ul>
+  <li>found in the first section or editorial page; for/against an issue or informative; emotions and/or facts; rarely longer than 300 words;</li>
+  <li><b>purposes:</b> reach a large audience, influence public opinion, educate, influence policymakers, publicize a group’s work and attract volunteers; a series of letters keeps an issue alive;</li>
+  <li><b>writing it:</b> grab attention with a topic sentence; give evidence for praise or criticism; state what should be done; be specific; keep it brief (otherwise ask about a guest column); sign with full name, address, phone, email (no anonymous letters); publications avoid rants.</li>
+</ul></div>
+
+<h4>Functions</h4>
+<div class="chips"><span>state a clear stance</span><span>give initial justification</span><span>open further discussion</span><span>show critical thinking</span></div>
+
+<h4>Structure</h4>
+<ul>
+  <li>topic sentence (opinion, acts as thesis; <i>“undeniably superior”</i>);</li>
+  <li>supporting sentences (distinct reasons);</li>
+  <li>explanation/examples/data;</li>
+  <li>concluding sentence (restates the opinion in different words).</li>
+</ul>
+
+<h4>Linguistic features</h4>
+<ul>
+  <li><span class="s">Modals</span> show strength of opinion — should, must, could, would, may, might, can, will; <i>“I think / in my opinion”</i> is fine in speech but unnecessary in writing and sounds less sure;</li>
+  <li><span class="s">Evaluative language</span> — positive (beneficial, essential, crucial, vital, superior); negative (detrimental, ineffective, problematic, harmful, inefficient);</li>
+  <li><span class="s">Transitions</span> — reasons (firstly, moreover, in addition); examples (for instance, such as); conclusions (therefore, thus, in summary, as a result);</li>
+  <li><span class="s">Cause/effect connectors</span> — <i>because/since</i> introduce the cause, <i>so/therefore</i> the effect; comma after the first clause when <i>because/since</i> begin the sentence; comma before <i>so</i>; <i>“Therefore”</i> after a full stop + comma;</li>
+  <li><span class="s">Strong verbs</span> (advocates, demonstrates, highlights, emphasizes); <i>I/we</i> only in less formal opinion pieces.</li>
+</ul>
+
+<div class="box def"><b class="lab">Denotation vs connotation</b>Denotation = the reference of a word to the real world (prototype meaning, e.g., <i>dog</i>); connotation = additional, implied meaning depending on context.
+<ul>
+  <li><b>Taylor:</b> <i>rat</i> = disease, evil, dirtiness, or scientific advance;</li>
+  <li><b>Hoey:</b> awareness of connotation is part of communicative competence;</li>
+  <li><b>Partington</b> (<i>Patterns and Meanings</i>): connotation expresses class/regional origin, age, sex and speaker relationships (<i>“absolutely awful”</i> = upper class); <b>Leech:</b> <i>woman</i> once associated with frail, irrational, gentle, passionate; speaker’s evaluation (<i>I am firm, you are stubborn, he’s pig-headed</i>).</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Collocation (term coined by Firth)</b>Words that usually go together.
+<ul>
+  <li>textual definition: co-occurrence within a short space; psychological: a word acquires associations from its neighbors;</li>
+  <li>general collocations (more usual) vs technical/personal (restricted); fixed (proverbs, idioms, irreversible binomials such as <i>bread and butter</i>) vs unrestricted (Carter);</li>
+  <li>knowing usual/unusual collocations = native competence (Hoey); unusual ones create effect (Dylan Thomas, <i>“all the sun long,”</i> against <i>“all day long”</i>; Partington).</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Semantic prosody (Sinclair)</b>Favorable/unfavorable evaluation conveyed by an item’s collocations.
+<ul>
+  <li><i>cause</i> = unfavorable (accident, damage); <i>provide</i> = favorable (help, care); <i>happen</i> = varies;</li>
+  <li>used by propagandists, politicians, advertisers to hide agendas (Louw).</li>
+</ul></div>
+
+<h4>Ideological use of grammar</h4>
+<ul>
+  <li><span class="s">Passivization</span> — USA attacked Iran → Iran attacked by USA → Iran attacked (responsibility concealed);</li>
+  <li><span class="s">Nominalization</span> = verbs/adjectives realized as nouns (allege → allegation; develop → development); omits participants, tense and modality (<i>“allegations have been made”</i>);</li>
+  <li><span class="s">Transitivity (Halliday)</span> — intransitive = effects only on the subject; transitive = effects on other entities; choices express a point of view.</li>
+</ul>
+
+<h4>Developing it</h4>
+<ul>
+  <li>state the opinion clearly and early;</li>
+  <li>give logical, distinct reasons;</li>
+  <li>expand with facts, statistics, expert testimony, anecdotes;</li>
+  <li>stay focused; use transitions;</li>
+  <li>example: four-day work week (Iceland and UK pilots; positive connotations: innovative, beneficial, compelling).</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Comparison and contrast paragraph</h2>
+
+<div class="box def"><b class="lab">To compare / to contrast</b>To compare = discuss how two people, places or things are similar; to contrast = discuss how they are different.
+<ul>
+  <li><b>compare:</b> teachers and students both spend a lot of time preparing for classes; <b>contrast:</b> a bicycle, unlike a car, doesn’t pollute;</li>
+  <li>gives deeper insight, not obvious statements.</li>
+</ul></div>
+
+<h4>Features</h4>
+<ul>
+  <li>focus on either similarities or differences, stated early;</li>
+  <li>the two subjects need a meaningful, stated connection (two types of apples, not apples and unrelated items);</li>
+  <li>topic neither too broad nor too narrow;</li>
+  <li>connectives and transitions.</li>
+</ul>
+
+<h3>Structure</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Topic sentence</td><td>clarifies the focus (similarities/differences); sets boundaries (only relevant details); acts as a roadmap and hints at the organization; may use a transition to connect to the previous paragraph</td></tr>
+<tr><td>Supporting sentences</td><td>describe features aligned or different (plants make their own food by photosynthesis, animals eat); concrete examples, facts, statistics (green apples tart/baking, red apples sweet/raw); authoritative sources; sensory details; logical organization and transitions; focus on meaningful aspects</td></tr>
+<tr><td>Concluding sentence</td><td>restates the main idea in different words (advantages → benefits); signals closure (<i>in conclusion, thus; similarly, conversely</i>); links back to the topic sentence; no new information (it would confuse the reader, break coherence and weaken closure); may add a final observation, prediction or recommendation</td></tr>
+</table></div>
+
+<h3>Organization</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>How</th><th>Suits</th></tr>
+<tr><td>Point by point (alternating)</td><td>A and B discussed side by side on each point</td><td>shorter paragraphs, many similarities/differences</td></tr>
+<tr><td>Subject by subject (block)</td><td>all points on A, then all on B; the transition signals the shift to B</td><td>longer paragraphs</td></tr>
+</table></div>
+<p>Examples adapted from <i>Academic Writing</i> (Zemach &amp; Rumisek); remote work (point by point); social media (block).</p>
+
+<h4>Language</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Similarity</th><th>Difference</th></tr>
+<tr><td>likewise, similarly, in the same way, moreover</td><td>however, in contrast, conversely, nevertheless, in opposition to, distinct from</td></tr>
+</table></div>
+<ul>
+  <li>comparatives and superlatives (bigger, as important as);</li>
+  <li>parallelism (matching structures for A and B), but vary sentence types;</li>
+  <li>juxtaposition; examples and evidence.</li>
+</ul>
+
+<div class="box def"><b class="lab">Advantages vs disadvantages</b>One topic = separate paragraphs for advantages (positive points) and disadvantages (negative points); two topics = point by point or block.</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Problem-solution paragraph</h2>
+
+<div class="box def"><b class="lab">Problem-solution paragraph</b>Presents a problem, then proposes and justifies one or more solutions.
+<ul>
+  <li>used in argumentative and persuasive writing, reports and proposals; often takes two paragraphs (problem, then solution).</li>
+</ul></div>
+
+<h3>Structure</h3>
+<ul>
+  <li><span class="s">topic sentence</span> naming the problem (context, significance, background, scope; example: social media bullying);</li>
+  <li><span class="s">elaboration</span> of the problem (details, examples, causes, effects);</li>
+  <li><span class="s">transition</span> to the solution (the topic sentence of the solution paragraph);</li>
+  <li><span class="s">presenting</span> the solution (single or multiple, in detail);</li>
+  <li><span class="s">justifying</span> it (how it works, why effective, benefits);</li>
+  <li><span class="s">concluding remark</span> (optional: summary, call to action, broader implication).</li>
+</ul>
+
+<h3>Language</h3>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>Problem</th><th>Solution</th></tr>
+<tr><td>Vocabulary</td><td>challenge, dilemma, obstacle, crisis, concern, detrimental, alarming, widespread, escalating</td><td>solution, approach, strategy, alleviation, innovation, sustainable, beneficial</td></tr>
+<tr><td>Verbs</td><td></td><td>develop, create, promote, support, encourage, address, resolve, mitigate, fix</td></tr>
+<tr><td>Phrases</td><td><i>“one of the most significant challenges facing…”</i>, <i>“the core issue is…”</i>, <i>“it is increasingly evident that…”</i></td><td><i>“one viable solution involves…”</i>, <i>“a promising approach is…”</i>, <i>“the key to resolving this lies in…”</i></td></tr>
+<tr><td>Tense</td><td>present tense for ongoing problems, past for how it developed</td><td>future and modals (can, could, will)</td></tr>
+</table></div>
+<ul>
+  <li>clear, direct, objective tone; avoid rants; adjectives like <i>dramatic</i>, <i>serious</i> still carry evaluation.</li>
+</ul>
+
+<h4>Transition</h4>
+<ul>
+  <li><span class="s">Words</span> — to address this, therefore, thus, consequently, however, nevertheless, despite this;</li>
+  <li><span class="s">Transitional sentences</span> — <i>“Given the severity of the issue, immediate steps must be taken”</i>;</li>
+  <li><span class="s">Modals</span> — should, could;</li>
+  <li><span class="s">First conditional</span> (present + will/can/could/should) — comma when the <i>if</i> clause comes first, none when it comes second: <i>“Unless action is taken, the issue will persist.”</i></li>
+</ul>
+
+<h4>Morphosyntax</h4>
+<ul>
+  <li>complex noun phrases: read from right to left (<i>pressing affordable housing crisis</i> = crisis of housing, affordable, pressing);</li>
+  <li>problem verbs show deterioration (suffers from, lacks); solution verbs show action (address, mitigate);</li>
+  <li>problem adjectives/adverbs show severity (significantly detrimental, increasingly urgent); solution ones show effectiveness (highly effective, strategically planned);</li>
+  <li>connectives: furthermore, moreover, specifically, as a result; cause/effect: because, since, due to, this leads to;</li>
+  <li>active voice preferred for solutions (<i>“We must implement…”</i> > <i>“…must be implemented”</i>); conditional for the consequences of inaction.</li>
+</ul>
+
+<div class="box ex"><b class="lab">Example · affordable housing</b>Problem (lack of affordable housing, rapid population growth, stagnant wages) → solution (subsidies/tax breaks, rent control, community land trusts), introduced by <i>firstly/secondly/finally</i>.</div>
+
+<div class="box key"><b class="lab">Key takeaway</b>Every paragraph type follows topic sentence → support → concluding sentence; what changes is the content (description, steps, opinion, A/B, problem/solution) and the language that signals it.</div>
+
+</div>
+</body>
+</html>

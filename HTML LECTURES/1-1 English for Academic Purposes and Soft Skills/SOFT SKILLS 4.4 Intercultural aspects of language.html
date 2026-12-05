@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing Useful Soft Skills – Intercultural encounters and the ethnography of speaking</title>
+<style>
+:root{color-scheme:dark;--bg:#1b0e10;--panel:#291618;--ink:#f6e8e4;--strong:#fff8f5;--muted:#cba59f;--line:#573233;--accent:#ff8c7c;--accent-bg:#3e1b1e;--kw:#ffb9ae;--pink:255,122,110;--sky:255,186,122;--c-def:255,125,115;--c-key:255,200,110;--c-ex:255,186,122;--c-quote:255,165,175;--c-warn:240,95,105;--c-who:232,196,150}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:32px 16px 100px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#6e2528,#3b1518);border:1px solid var(--line);border-radius:28px;padding:34px 32px 28px;margin-bottom:22px}
+h1.title{font-size:2.15rem;line-height:1.2;margin:0 0 26px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--strong)}
+h1.title span{display:inline-block;margin-right:6px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{background:rgba(255,255,255,.08);border-radius:20px;padding:14px 20px}
+.mb small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:3px}
+.mb span{font-size:1.12rem;font-weight:600;color:var(--strong)}
+
+/* TOC */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 26px}
+.toc b{color:var(--accent);font-size:1.05rem}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:4px 0}
+.toc li::marker{color:rgb(var(--pink));font-weight:700}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:rgb(var(--sky))}
+
+/* HEADINGS */
+h2{font-size:1.7rem;line-height:1.3;margin:66px 0 22px;padding:16px 24px;background:linear-gradient(90deg,#431c20,#3d2417);color:var(--accent);border:1px solid rgba(255,140,124,.28);border-radius:22px;font-weight:800}
+h3{font-size:1.28rem;line-height:1.35;margin:38px 0 10px;color:var(--strong);font-weight:700;padding-bottom:6px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)) 45%,transparent) 1}
+h3 small{font-weight:400;color:var(--muted);font-size:.9rem}
+h4{font-size:1.05rem;margin:26px 0 6px;color:rgb(var(--sky));font-weight:700}
+p{margin:10px 0}
+b{font-weight:600;color:var(--strong)}
+.k{color:var(--kw);font-weight:600}
+.s{color:rgb(var(--sky));font-weight:600}
+.p{color:rgb(var(--pink));font-weight:600}
+
+/* LISTS */
+ul{margin:8px 0 12px;padding-left:26px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS (short lists) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips span{--ch:var(--c-def);padding:5px 16px;border-radius:999px;font-size:.96rem;font-weight:600;line-height:1.5;color:rgb(var(--ch));background:rgba(var(--ch),.13);border:1px solid rgba(var(--ch),.45)}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+
+/* BOXES */
+.box{--c:var(--c-def);border-radius:20px;padding:15px 22px 17px;margin:20px 0;background:linear-gradient(135deg,rgba(var(--c),.17),rgba(var(--c),.04));border:1px solid rgba(var(--c),.34);border-left:4px solid rgb(var(--c))}
+.box .lab{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:4px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55}
+th{background:linear-gradient(90deg,#57232b,#573220);color:rgb(var(--sky));text-align:left;padding:11px 16px;font-weight:700}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--kw);width:30%}
+@media (max-width:620px){.toc ol{columns:1}.meta{grid-template-columns:1fr}.hero{padding:24px 20px}h1.title{font-size:1.6rem}h2{font-size:1.4rem}}
+.wide table{min-width:900px}
+.wide td:first-child{width:auto;min-width:210px}
+.part{display:inline-block;margin:58px 0 -34px;padding:5px 18px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1b0e10;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)))}
+
+.gt{background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mb{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.04))}
+/* numbered step flow */
+ol.steps{list-style:none;counter-reset:st;padding:0;margin:14px 0}
+ol.steps>li{counter-increment:st;position:relative;margin:10px 0;padding:12px 18px 12px 66px;border-radius:18px;background:linear-gradient(135deg,rgba(var(--pink),.10),rgba(var(--sky),.03));border:1px solid var(--line)}
+ol.steps>li::before{content:counter(st);position:absolute;left:15px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#1b0e10;background:linear-gradient(135deg,rgb(var(--pink)),rgb(var(--sky)))}
+ol.steps ul{margin:4px 0 0;padding-left:20px}
+ol.steps b.t{color:var(--strong);font-size:1.05rem}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.card{border-radius:18px;padding:14px 18px 15px;background:linear-gradient(150deg,rgba(var(--pink),.15),rgba(var(--sky),.06));border:1px solid rgba(var(--pink),.3)}
+.card:nth-child(even){background:linear-gradient(150deg,rgba(var(--sky),.15),rgba(var(--pink),.05));border-color:rgba(var(--sky),.32)}
+.card .big{display:block;font-size:2.1rem;line-height:1.1;font-weight:800;margin-bottom:2px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .t{display:block;font-weight:700;color:var(--strong);margin-bottom:4px}
+.card p{margin:0;font-size:.95rem;line-height:1.55}
+
+/* Cornell page diagram */
+.cornell{display:grid;grid-template-columns:1fr 2.2fr;grid-template-rows:auto auto;gap:8px;margin:16px 0}
+.cornell div{border-radius:16px;padding:12px 16px;border:1px solid rgba(var(--sky),.35);background:linear-gradient(150deg,rgba(var(--sky),.14),rgba(var(--pink),.05));font-size:.95rem;line-height:1.5}
+.cornell div b{display:block;color:rgb(var(--sky));font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.cornell .cue{border-color:rgba(var(--pink),.4);background:linear-gradient(150deg,rgba(var(--pink),.16),rgba(var(--sky),.05))}
+.cornell .cue b{color:rgb(var(--pink))}
+.cornell .sum{grid-column:1/3;border-color:rgba(255,200,110,.4)}
+.cornell .sum b{color:rgb(255,200,110)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>1 |</span> Developing Useful Soft Skills</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 4</small><span>Intercultural encounters and the ethnography of speaking</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Cultural differences in intercultural encounters</a></li>
+    <li><a href="#s2">Interactional sociolinguistics</a></li>
+    <li><a href="#s3">Ethnography of speaking</a></li>
+    <li><a href="#s4">Hymes’ SPEAKING model</a></li>
+    <li><a href="#s5">Transcribing speech</a></li>
+    <li><a href="#s6">Example: <i>Bones</i></a></li>
+  </ol>
+</div>
+
+<div class="part">Intercultural encounters</div>
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Cultural differences in intercultural encounters</h2>
+
+<p>Relevant for speakers interacting with other cultures and for cultural mediators (interpreters, translators of all texts, including literary ones).</p>
+<ul>
+  <li>prosodic and paralinguistic features can be read as signals of anger or sincerity; a voice feature stereotyped as positive in one culture may strike an outsider very differently;</li>
+  <li>nonverbal language and kinetic aspects can even determine the advancement (or failure) of a career (<b>Hatim and Mason</b>);</li>
+  <li><b>Grice’s maxims</b> are posited as universal but do not operate identically across cultures (nor does the tolerance for their violation);</li>
+  <li><b>irony</b> may not work, or may have other functions, in another culture (e.g. different orientation to truth).</li>
+</ul>
+
+<div class="box ex"><b class="lab">Hatim and Mason</b>In English one can begin a counter-argument by citing the interlocutor’s thesis before refuting it; in Arab cultures this can be read as a loss of power, since it grants space in the turn to the receiver’s point of view.</div>
+
+<h3>Even with a lingua franca (English)</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Item</th><th>Cultural variation</th></tr>
+<tr><td><i>Yes</i></td><td>Japanese: the meaning is clear / understood (as often in Italy); English: approval</td></tr>
+<tr><td><i>No</i></td><td>Japanese: extremely strong negation; Brazilian: spontaneous expression of a feeling</td></tr>
+<tr><td>Replying to a compliment</td><td>no urgency in French; expected in America</td></tr>
+<tr><td>Thanking the bus driver for stopping</td><td>not done in Italy; common in Great Britain, so omitting it is judged negatively → fuels negative stereotypes</td></tr>
+</table></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Interactional sociolinguistics</h2>
+
+<div class="box def"><b class="lab">Interactional sociolinguistics</b>Examines how people use language and explains differences by relating them to non-linguistic factors (class, nationality, gender…). Builds on sociolinguistics (Labov studied how New Yorkers pronounce, linking variation to social differences) but also studies the organization of spoken interaction (e.g. turn-taking).
+<ul>
+  <li>premise: communication between cultures is not limited to superficial linguistic elements, it depends on the assumptions speakers hold about the kind of communicative event and what is appropriate;</li>
+  <li>the same forms (including intonation and uptalk = rising inflections) can serve different purposes for different groups of speakers.</li>
+</ul></div>
+
+<div class="box ex"><b class="lab">Maltz and Borker · gender</b>Minimal responses (<i>yes</i>, <i>mhm</i>) and backchannel noises (nods, shrugs): women use and read them as <i>“I’m listening, go on”</i>; men as agreement.</div>
+
+<ul>
+  <li>it also studies non-linguistic behavior: gaze; prosody (intonation); paralinguistic features (hesitation, pauses, volume contrasts) → not represented in writing, not explicitly taught, yet essential: failing to decode these <b>contextualization cues</b> (e.g. an ironic tone) loses part of the meaning.</li>
+</ul>
+
+<h3>Speech acts and politeness across cultures</h3>
+<ul>
+  <li>relevant frameworks: face and politeness (<b>Brown and Levinson</b>); speech acts (Austin, Searle); <b>Scollon and Scollon</b>: the British tend to be indirect to protect positive and negative face; Italians use imperatives more often (high involvement culture);</li>
+  <li>an Italian transferring Italian imperatives into English causes a breakdown: the British perceive the imperative as a coercive act threatening their face → the <b>degree of face threat is a cultural variable</b>; the same speech act does not carry the same meaning in every culture (business meetings, classroom discussions);</li>
+  <li><b>requests for help or favors</b> need cushioning strategies (depending on social roles, delicacy of the request, context, urgency) to respect Leech’s tact maxim; in workplaces consultants recommend conventional politeness with fixed formulas;</li>
+  <li>distance and power relations influence how requests are produced and interpreted → choose mitigators such as <i>please</i> and modals (<i>could</i>, <i>might</i>);</li>
+  <li>a harmonious management of an encounter is culture-bound (Porin); different ideas of harmony lead to unexpected judgements of the other’s behavior (turn-taking, mitigators, conflictual styles).</li>
+</ul>
+
+<div class="tbl-wrap"><table>
+<tr><th>Culture type</th><th>Handling criticism</th></tr>
+<tr><td>High-context</td><td>avoid negative responses to avoid loss of face; criticism of behavior = criticism of the person’s identity</td></tr>
+<tr><td>Low-context (British, German)</td><td>criticism rarely seen as an attack on the person; they do not avoid it but attenuate and mitigate it: criticize the action, not the person</td></tr>
+</table></div>
+
+<div class="part">Ethnography of speaking</div>
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Ethnography of speaking</h2>
+
+<div class="box def"><b class="lab">Ethnography of speaking</b>Like conversation analysis, it studies language as used in real contexts by real speakers; through careful observation it identifies the components of a speech event.
+<ul>
+  <li>essential for cultures very different from ours, but also useful for closer ones (British and Italian) and for <b>subcultures</b> within one national culture: punk culture in 1970s British society; Italian football fans in the 2000s; a hairdresser’s community; young people at a party.</li>
+</ul></div>
+
+<ul>
+  <li><b>method: participant observation</b> = regular, ongoing contact between observer and community; some participation in its life; natural setting;</li>
+  <li><b>aim:</b> not only collecting data but understanding a way of life and of language use <i>as group members themselves understand it</i>;</li>
+  <li>discourse data must be treated as discourse as well as data; talk as a culturally embedded activity; the goal is a sophisticated analysis of what people are doing and what they think they are doing when they speak;</li>
+  <li>applicable to any exchange (church meetings, casual talk in a pub, arguments on the football field), and to self-defined communities within a national language.</li>
+</ul>
+
+<h3>Three units</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Unit</th><th>Meaning</th></tr>
+<tr><td>Speech situation</td><td>the social context; verbal and nonverbal attitudes and behaviors, which differ by community</td></tr>
+<tr><td>Speech event</td><td>activities that exist only in and through language (argument, gossip); requires linguistic competence</td></tr>
+<tr><td>Speech act</td><td>greeting, apologizing…; also requires linguistic competence</td></tr>
+</table></div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Hymes’ SPEAKING model <small>(1974)</small></h2>
+
+<p>Each speech act is determined by the elements of the model.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Component</th><th>Meaning and examples</th></tr>
+<tr><td>Setting</td><td>the spatial and temporal coordinates of the linguistic event</td></tr>
+<tr><td>Scene</td><td>the cultural view of the event, a particular vision of the world; same setting, different scene: <i>“I’ll see you at dinner time”</i> → dinner is 7:30–8 pm or later in Italy, perhaps 6 pm in Britain</td></tr>
+<tr><td>Participants</td><td>those involved in the event, with a role; Hymes distinguishes the speaker/sender from the receiver (addressee/audience): we compliment a baby too young to understand in order to compliment the parents</td></tr>
+<tr><td>Ends (purposes)</td><td><b>conscious</b>, acknowledged by interlocutors, decoding is essential (<i>“Do you know the time?”</i> → the aim is to learn the time; answering only <i>“yes”</i> is pragmatically inadequate, as is Sheldon’s ketchup answer); <b>unconscious</b>, regulate the personal relationship (e.g. choice of register)</td></tr>
+<tr><td>Act sequence</td><td>suppositions formed from what was said and how; pro-forms (<i>yes</i>, <i>no</i>) take meaning from the previous turn (<i>“Are you coming to the cinema?”</i> <i>“No.”</i> = I’m not coming); regulates the order of acts, creates cohesion and coherence; turn allocation belongs here</td></tr>
+<tr><td>Key</td><td>the tone: expressions can be evaluated, commented on or denied by speakers as they utter them (irony, sarcasm, gestures, paralinguistic elements)</td></tr>
+<tr><td>Norms</td><td>explicit or implicit rules governing a community’s linguistic behavior (encoding and decoding speech acts); gap between declared norms and norms actually applied; includes the unconscious presupposition that the speaker follows Grice’s cooperative principle (<i>“What time is it?”</i> <i>“It must be half past three”</i> → he could not be more precise, otherwise he would have been)</td></tr>
+<tr><td>Genre</td><td>unit of discourse with specific form and content: literary genres and textual typologies, spoken and written, including mundane ones (jokes, gossip, shopping lists)</td></tr>
+</table></div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Transcribing speech</h2>
+
+<div class="box def"><b class="lab">Transcript (Duranti)</b>A technique for fixing on paper or screen fleeting events, utterances and gestures for detailed analysis.
+<ul>
+  <li>inherently incomplete; to be continuously revised, since new analyses and insights may emerge;</li>
+  <li>some transcripts represent only talk, others integrate talk and gestures.</li>
+</ul></div>
+<div class="box def"><b class="lab">Annotated transcript</b>Written text in which the transcriber represents the talk and adds contextual information relevant to its meaning in that situation and culture.</div>
+
+<ul>
+  <li>many conventions; the more detailed the transcript, the more precise the analysis: overlaps, interruptions, pauses, sometimes nonverbal behavior;</li>
+  <li>then the ethnographer analyzes the relation between the linguistic features of the text and the socio-cultural characteristics of the community.</li>
+</ul>
+
+<div class="box ex"><b class="lab">Cameron · a Pentecostal church meeting</b>She gives a key to her transcription conventions and a (partial) transcript; identifies the sequences and the speech acts in each, using the SPEAKING model. Events such as prayer, preaching, testifying make up the speech situation (the religious meeting) → shows relations between how language is used and what participants do with it.</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Example: <i>Bones</i></h2>
+
+<p>Fiction is marked by fictionality but is accessible to everyone and can illustrate the categories; learning how a community uses language helps you be accepted by it.</p>
+<ul>
+  <li>Booth tells Brennan they are going to the Jersey Shore to meet the <b>Guidos</b>; Brennan is thrilled: <b>direct observation</b>, a fundamental requirement of the ethnography of speaking (<i>“I have been studying their culture, language, and customs”</i>; dance rituals, tattoos, speech patterns, secret lexicons, ornate costumes as markers);</li>
+  <li>on arrival she applies the SPEAKING model and drops her usual very formal, scientific, precise style for a completely informal one; she also adopts the community’s nonverbal behavior (typical handshake and embrace);</li>
+  <li>her purpose is not aligned with the community’s (as an FBI partner she wants to catch the killer of Richie DeVee, a Guido), yet minimizing the gap lets her be accepted and obtain information that solves the case.</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Studying linguistic and non-linguistic behavior is essential to interact with members of other communities, in the intercultural situations you will meet in your future careers, inside and outside university.</div>
+
+</div>
+</body>
+</html>

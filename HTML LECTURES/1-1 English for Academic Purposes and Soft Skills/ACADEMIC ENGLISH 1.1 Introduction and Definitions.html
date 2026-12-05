@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic English and Soft Skills – Introduction and definitions</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0818;
+  --panel:#171027;
+  --panel-2:#211638;
+  --ink:#ece4fa;
+  --strong:#fff;
+  --muted:#ad9fc9;
+  --line:rgba(255,255,255,.12);
+  --pink:255,138,200;
+  --violet:176,148,255;
+  --sky:124,196,255;
+  --c-def:176,148,255;
+  --c-key:255,138,200;
+  --c-ex:124,196,255;
+  --c-quote:215,170,255;
+  --c-warn:255,130,165;
+  --c-who:150,170,255;
+  --kw:#e3c4ff;
+  --accent:#c5a5ff;
+  --accent-bg:rgba(84,48,135,.28);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;color:var(--ink);min-height:100vh;
+  font:17px/1.72 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(950px 620px at 9% -8%,rgba(168,85,247,.32),transparent 63%),
+    radial-gradient(850px 600px at 100% 5%,rgba(244,114,182,.23),transparent 61%),
+    radial-gradient(800px 650px at 50% 108%,rgba(96,165,250,.16),transparent 62%),
+    linear-gradient(180deg,#0d0818 0%,#100a1d 55%,#0d0818 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:940px;margin:0 auto;padding:34px 20px 110px}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(var(--pink),.34);color:#fff}
+
+/* HERO */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:36px;padding:42px 38px 34px;margin-bottom:22px;
+  border:1px solid rgba(255,255,255,.15);
+  background:linear-gradient(132deg,rgba(94,40,160,.68),rgba(36,16,72,.84) 54%,rgba(120,36,110,.48));
+  box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 42px rgba(168,85,247,.10),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px);animation:glowDrift 13s ease-in-out infinite alternate}
+.hero::before{right:-105px;top:-145px;width:390px;height:390px;background:radial-gradient(circle,rgba(255,138,200,.38),rgba(176,148,255,.12) 42%,transparent 70%)}
+.hero::after{left:-125px;bottom:-205px;width:390px;height:390px;background:radial-gradient(circle,rgba(124,196,255,.26),rgba(176,148,255,.08) 45%,transparent 70%);animation-delay:-5s}
+@keyframes glowDrift{from{transform:translate3d(0,0,0) scale(.96);opacity:.72}to{transform:translate3d(18px,-12px,0) scale(1.06);opacity:1}}
+h1.title{
+  position:relative;margin:0 0 28px;color:var(--strong);
+  font-size:clamp(1.75rem,4vw,2.65rem);line-height:1.16;font-weight:900;
+  letter-spacing:.018em;text-transform:uppercase;text-wrap:balance;
+  text-shadow:0 4px 26px rgba(0,0,0,.24);
+}
+h1.title span{
+  display:inline-block;margin-right:8px;
+  background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 55%,rgb(var(--sky)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 15px rgba(255,138,200,.32));
+}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{
+  position:relative;overflow:hidden;border-radius:20px;padding:15px 20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.mb small{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:4px;font-weight:800}
+.mb span{font-size:1.08rem;font-weight:650;color:var(--strong);line-height:1.35}
+
+/* CONTENTS */
+.toc{
+  position:relative;overflow:hidden;border-radius:24px;padding:20px 26px 18px;
+  background:linear-gradient(145deg,rgba(37,23,61,.88),rgba(22,14,39,.88));
+  border:1px solid var(--line);box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.toc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 52%,rgb(var(--sky)))}
+.toc b{display:inline-block;color:var(--strong);font-size:1.08rem;letter-spacing:.03em}
+.toc ol{margin:10px 0 2px;padding-left:23px;columns:2;column-gap:34px}
+.toc li{margin:5px 0;break-inside:avoid;padding-left:3px}
+.toc li::marker{color:rgb(var(--pink));font-weight:800}
+.toc a{color:var(--ink);text-decoration:none;transition:color .2s,text-shadow .2s}
+.toc a:hover{color:rgb(var(--sky));text-shadow:0 0 14px rgba(var(--sky),.3)}
+
+/* SECTION HEADINGS */
+h2{
+  position:relative;isolation:isolate;overflow:hidden;
+  font-size:1.62rem;line-height:1.28;margin:64px 0 22px;padding:17px 24px 17px 28px;
+  color:var(--strong);font-weight:850;border-radius:22px;
+  border:1px solid rgba(var(--violet),.32);
+  background:linear-gradient(110deg,rgba(91,52,146,.58),rgba(44,27,73,.78) 58%,rgba(75,35,88,.48));
+  box-shadow:0 12px 34px rgba(0,0,0,.18),0 0 28px rgba(var(--violet),.07),inset 0 1px 0 rgba(255,255,255,.07);
+  scroll-margin-top:24px;
+}
+h2::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,rgb(var(--pink)),rgb(var(--violet)),rgb(var(--sky)));box-shadow:0 0 18px rgba(var(--pink),.35)}
+h2::after{content:"";position:absolute;z-index:-1;right:-60px;top:-90px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pink),.16),transparent 68%)}
+h3{position:relative;font-size:1.28rem;line-height:1.35;margin:38px 0 10px;padding:0 0 9px;color:var(--strong);font-weight:750;border:0}
+h3::after{content:"";display:block;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 46%,rgb(var(--sky)) 72%,transparent)}
+h3 small{font-weight:400;color:var(--muted);font-size:.88rem}
+h4{font-size:1.04rem;margin:27px 0 7px;color:rgb(var(--sky));font-weight:750;text-shadow:0 0 16px rgba(var(--sky),.12)}
+p{margin:11px 0}
+b{font-weight:650;color:var(--strong)}
+.k{color:var(--kw);font-weight:650}
+.s{color:rgb(var(--sky));font-weight:650}
+.p{color:rgb(var(--pink));font-weight:650}
+
+/* LISTS */
+ul{margin:8px 0 14px;padding-left:27px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:11px 0 17px}
+.chips span{
+  --ch:var(--violet);padding:6px 15px;border-radius:999px;font-size:.93rem;font-weight:650;line-height:1.48;
+  color:rgb(var(--ch));background:linear-gradient(145deg,rgba(var(--ch),.16),rgba(var(--ch),.055));
+  border:1px solid rgba(var(--ch),.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 4px 15px rgba(var(--ch),.045);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+.chips span:hover{transform:translateY(-2px);border-color:rgba(var(--ch),.62);box-shadow:0 7px 20px rgba(var(--ch),.12)}
+
+/* DEFINITION / EXAMPLE / QUOTE PANELS */
+.box{
+  --c:var(--c-def);position:relative;isolation:isolate;overflow:hidden;
+  border-radius:21px;padding:16px 22px 18px;margin:20px 0;
+  background:linear-gradient(145deg,rgba(var(--c),.145),rgba(255,255,255,.025) 72%);
+  border:1px solid rgba(var(--c),.34);
+  box-shadow:0 10px 28px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.box::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,rgb(var(--c)),rgba(var(--c),.16));box-shadow:0 0 18px rgba(var(--c),.3)}
+.box::after{content:"";position:absolute;z-index:-1;right:-65px;top:-95px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(var(--c),.12),transparent 68%);pointer-events:none}
+.box .lab{display:block;margin:0 0 7px;font-size:.76rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:5px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{
+  overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,.13);margin:19px 0;
+  background:rgba(24,15,42,.86);box-shadow:0 14px 35px rgba(0,0,0,.18),0 0 24px rgba(var(--violet),.045);
+}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.94rem;line-height:1.58}
+th{background:linear-gradient(100deg,rgba(105,65,161,.88),rgba(67,45,112,.92) 58%,rgba(91,47,105,.88));color:rgb(var(--sky));text-align:left;padding:12px 16px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.1)}
+td{padding:12px 16px;border-top:1px solid rgba(255,255,255,.075);vertical-align:top}
+td:first-child{font-weight:750;color:var(--kw);width:30%}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(var(--violet),.075)}
+
+/* ACCESSIBILITY + SMALL SCREENS */
+a:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:5px}
+@media (max-width:700px){
+  .wrap{padding:22px 13px 76px}
+  .hero{padding:29px 22px 24px;border-radius:28px}
+  h1.title{font-size:clamp(1.55rem,7vw,2.1rem);margin-bottom:22px}
+  .meta{grid-template-columns:1fr;gap:10px}
+  .mb{padding:13px 16px}
+  .toc{padding:18px 20px}
+  .toc ol{columns:1;column-gap:0}
+  h2{font-size:1.36rem;padding:15px 18px 15px 22px;margin-top:52px}
+  h3{font-size:1.18rem}
+  .box{padding:14px 17px 16px}
+  .tbl-wrap{border-radius:15px}
+  table{font-size:.9rem}
+  th,td{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>1 |</span> Introduction to Academic English and Soft Skills</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 1</small><span>Introduction and definitions</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Academic English</a></li>
+    <li><a href="#s2">Main features of academic English</a></li>
+    <li><a href="#s3">Soft skills</a></li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Academic English</h2>
+
+<div class="box def"><b class="lab">Academic English (= EAP, English for Academic Purposes)</b>Language of formal educational settings: specific vocabulary, complex grammar, formal tone, discourse conventions different from everyday English.</div>
+
+<h3>Used in</h3>
+<div class="chips"><span>universities</span><span>academic journals</span><span>lectures, seminars</span><span>scholarly presentations</span><span>documentaries</span><span>TED Talks</span></div>
+
+<h3>Purpose</h3>
+<ul>
+  <li>communicate ideas effectively; engage with scholarly texts; take part in academic discourse</li>
+</ul>
+
+<h3>Academic production</h3>
+<ul>
+  <li>written (essays, articles, theses, dissertations); oral (presentations, class discussions, lectures)</li>
+</ul>
+
+<h3>General vs academic English <small style="font-weight:400;color:var(--muted)">(same meaning, different language)</small></h3>
+<div class="box ex"><b class="lab">Example</b>
+<b>General:</b> <i>“I think social media makes people spend too much time on the phone.”</i><br>
+<b>Academic:</b> <i>“Excessive engagement with social media platforms has been shown to significantly increase user screen time.”</i></div>
+
+<div class="tbl-wrap"><table>
+<tr><th></th><th>General English</th><th>Academic English</th></tr>
+<tr><td>Structure</td><td>short, straightforward</td><td>complex</td></tr>
+<tr><td>Tone</td><td>casual, conversational</td><td>formal</td></tr>
+<tr><td>Words</td><td>everyday</td><td>precise, technical</td></tr>
+<tr><td>Style</td><td>personal opinion (“I”)</td><td>no personal pronouns: neutral, objective</td></tr>
+</table></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Main features of academic English</h2>
+
+<div class="box key"><b class="lab">Goal</b>To inform, explain or argue a point based on evidence and analysis; not to entertain or appeal to emotions.</div>
+
+<ul>
+  <li><span class="k">Formal tone</span> = no slang, contractions, casual expressions; builds credibility, authority, professionalism.</li>
+  <li><span class="k">Vocabulary</span> = discipline-specific terms + general academic words.</li>
+  <li><span class="k">Grammar</span> = passive voice; precise verb tenses; advanced punctuation.</li>
+  <li><span class="k">Objectivity</span> = no personal opinions; facts, evidence, research, examples.</li>
+  <li><span class="k">Linear structure</span> = clear logical sequence; one central argument supported by every part; no digressions or repetitions.</li>
+  <li><span class="k">Text structure</span> = introduction; body paragraphs; conclusion.</li>
+  <li><span class="k">Coherence</span> = logical flow of ideas within a text.</li>
+  <li><span class="k">Cohesion</span> = linguistic devices (conjunctions, reference words) linking sentences and paragraphs into a whole.</li>
+  <li><span class="k">Critical thinking</span> = analysis; comparison; evaluation of viewpoints; highlighting strengths, weaknesses and gaps in research.</li>
+  <li><span class="k">Citations and references</span> = give credit to sources.</li>
+</ul>
+
+<p>📖 Style adapts to purpose and audience.</p>
+
+<h3>Modalities required</h3>
+<div class="chips"><span>oral</span><span>written</span><span>auditory</span><span>visual</span></div>
+
+<h3>Rhetorical conventions</h3>
+<ul>
+  <li>essays (develop a clear argument);</li>
+  <li>argumentative discussions (consider multiple perspectives before concluding).</li>
+</ul>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Soft skills</h2>
+
+<div class="box def"><b class="lab">Soft skills (Oxford Dictionary)</b>Personal attributes enabling someone to interact effectively and harmoniously with other people.
+<ul>
+  <li>also called people skills / interpersonal skills;</li>
+  <li>non-technical; not job-specific, critical across industries and roles.</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Hard skills</b>Specific, teachable, measurable abilities, often technical (coding, accounting, operating machinery).
+<ul>
+  <li>acquired through formal education/training;</li>
+  <li>assessed by tests, certifications, practical demonstrations.</li>
+</ul></div>
+
+<div class="tbl-wrap"><table>
+<tr><th></th><th>Hard skills</th><th>Soft skills</th></tr>
+<tr><td>Nature</td><td>specific, technical</td><td>personal attributes, interpersonal abilities</td></tr>
+<tr><td>Measurement</td><td>easy to quantify</td><td>abstract, hard to measure</td></tr>
+<tr><td>Acquired by</td><td>formal education, training</td><td>practice, reflection, real-world interaction</td></tr>
+<tr><td>Over time</td><td>may become obsolete with technology</td><td>stay relevant across times and roles</td></tr>
+</table></div>
+
+<p>📖 Hard skills get you <b>hired</b>; soft skills determine <b>success</b> and career advancement.</p>
+
+<h3>Types of soft skills</h3>
+<ul>
+  <li><span class="s">Communication</span> — foundation of interaction; conveying thoughts, information, emotions clearly and respectfully; spoken, written, nonverbal (body language, active listening);</li>
+  <li><span class="s">Teamwork</span> — cooperation and mutual support towards common goals; valuing diverse perspectives; resolving conflicts constructively;</li>
+  <li><span class="s">Leadership</span> — inspiring others, giving direction, making decisions, motivating; applies to all levels, not only managers;</li>
+  <li><span class="s">Problem solving</span> — assessing complex situations; identifying underlying issues; developing logical, effective solutions;</li>
+  <li><span class="s">Critical thinking</span> — analysing data; evaluating options; judging on evidence rather than assumptions;</li>
+  <li><span class="s">Time management</span> — prioritising; setting realistic deadlines; avoiding procrastination; reduces stress;</li>
+  <li><span class="s">Adaptability</span> — adjusting to change; learning new tools; staying flexible in uncertainty;</li>
+  <li><span class="s">Emotional intelligence</span> — self-awareness; self-regulation; empathy; social skills;</li>
+  <li><span class="s">Creativity</span> — innovation; thinking outside the box; original ideas;</li>
+  <li><span class="s">Work ethic</span>;</li>
+  <li><span class="s">Stress management</span>.</li>
+</ul>
+
+<h3>Why study academic English together with soft skills</h3>
+<ul>
+  <li>Learning a foreign language exercises several soft skills at once;</li>
+  <li>Communication, teamwork, collaboration, problem solving are useful inside and outside university;</li>
+  <li>Learning by doing: theory + practical activities;</li>
+  <li>Group work trains teamwork (e.g. pre-debate: collect data, brainstorm, prepare arguments together);</li>
+  <li>Communicating in complex academic contexts boosts self-confidence, leadership, proactivity;</li>
+  <li>Debate — building strong arguments and reasoning logically → improves problem solving and confidence.</li>
+</ul>
+
+</div>
+</body>
+</html>
