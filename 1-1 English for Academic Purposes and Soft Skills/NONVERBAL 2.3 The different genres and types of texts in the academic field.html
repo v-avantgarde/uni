@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonverbal Elements of Communication – Genres, text types, abstracts and connectives</title>
+<style>
+:root{color-scheme:dark;--bg:#1a0d15;--panel:#27141f;--ink:#f3e4ec;--strong:#fff6fa;--muted:#c4a0b3;--line:#533246;--accent:#ff9ccb;--accent-bg:#3a1a2e;--kw:#ffc2df;--pink:255,128,180;--sky:150,205,255;--c-def:255,156,203;--c-key:255,185,140;--c-ex:150,205,255;--c-quote:230,170,255;--c-warn:255,120,130;--c-who:190,165,255}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:32px 16px 100px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#5e2145,#34152a);border:1px solid var(--line);border-radius:28px;padding:34px 32px 28px;margin-bottom:22px}
+h1.title{font-size:2.15rem;line-height:1.2;margin:0 0 26px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--strong)}
+h1.title span{display:inline-block;color:rgb(var(--pink));margin-right:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{background:rgba(255,255,255,.08);border-radius:20px;padding:14px 20px}
+.mb small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:3px}
+.mb span{font-size:1.12rem;font-weight:600;color:var(--strong)}
+
+/* TOC */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 26px}
+.toc b{color:var(--accent);font-size:1.05rem}
+.toc ol{margin:10px 0 2px;padding-left:22px;columns:2;column-gap:30px}
+.toc li{margin:4px 0}
+.toc li::marker{color:rgb(var(--pink));font-weight:700}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:rgb(var(--sky))}
+
+/* HEADINGS */
+h2{font-size:1.7rem;line-height:1.3;margin:66px 0 22px;padding:16px 24px;background:var(--accent-bg);color:var(--accent);border:1px solid rgba(255,156,203,.28);border-radius:22px;font-weight:800}
+h3{font-size:1.28rem;line-height:1.35;margin:38px 0 10px;color:var(--strong);font-weight:700;padding-bottom:6px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)) 45%,transparent) 1}
+h3 small{font-weight:400;color:var(--muted);font-size:.9rem}
+h4{font-size:1.05rem;margin:26px 0 6px;color:rgb(var(--sky));font-weight:700}
+p{margin:10px 0}
+b{font-weight:600;color:var(--strong)}
+.k{color:var(--kw);font-weight:600}
+.s{color:rgb(var(--sky));font-weight:600}
+.p{color:rgb(var(--pink));font-weight:600}
+
+/* LISTS */
+ul{margin:8px 0 12px;padding-left:26px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS (short lists) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chips span{--ch:var(--c-def);padding:5px 16px;border-radius:999px;font-size:.96rem;font-weight:600;line-height:1.5;color:rgb(var(--ch));background:rgba(var(--ch),.13);border:1px solid rgba(var(--ch),.45)}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+
+/* BOXES */
+.box{--c:var(--c-def);border-radius:20px;padding:15px 22px 17px;margin:20px 0;background:rgba(var(--c),.10);border:1px solid rgba(var(--c),.32)}
+.box .lab{display:block;margin:0 0 6px;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:4px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);margin:18px 0;background:var(--panel)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55}
+th{background:#4a2038;color:rgb(var(--sky));text-align:left;padding:11px 16px;font-weight:700}
+td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--kw);width:30%}
+@media (max-width:620px){.toc ol{columns:1}.meta{grid-template-columns:1fr}.hero{padding:24px 20px}h1.title{font-size:1.6rem}h2{font-size:1.4rem}}
+.wide table{min-width:900px}
+.wide td:first-child{width:auto;min-width:210px}
+.part{display:inline-block;margin:58px 0 -34px;padding:5px 18px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a0d15;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)))}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>3 |</span> Nonverbal Elements of Communication</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 3</small><span>The different genres and types of texts in the academic field</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Swales and the discourse community</a></li>
+    <li><a href="#s2">Sabatini’s taxonomy (1990)</a></li>
+    <li><a href="#s3">Bhatia: genre mixing</a></li>
+    <li><a href="#s4">Legal language as a genre</a></li>
+    <li><a href="#s5">Literary genres</a></li>
+    <li><a href="#s6">Film, TV, video games, music</a></li>
+    <li><a href="#s7">Definitions: genre vs textual type</a></li>
+    <li><a href="#s8">Academic textual types</a></li>
+    <li><a href="#s9">The abstract</a></li>
+    <li><a href="#s10">Connectives and cohesion</a></li>
+  </ol>
+</div>
+
+<div class="part">Genres in the academic field</div>
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Swales and the discourse community</h2>
+
+<div class="box def"><b class="lab">Genre (John Swales, <i>Genre Analysis: English in Academic and Research Settings</i>; field: ESP)</b>Class of communicative events whose members share some set of communicative purposes, recognized by the expert members of the parent discourse community.
+<ul>
+  <li>the purposes are the rationale of the genre: they shape its schematic structure and constrain content and style;</li>
+  <li>genre is not just a classification of texts (novel, poem).</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Discourse community</b>Group of individuals who share common goals; communicate through specific genres; use particular lexis and discourse elements; have a threshold level of expertise; have mechanisms for feedback.
+<ul>
+  <li>genres are socially constructed and sustained by these communities to achieve their objectives;</li>
+  <li><i>domain-specific languages</i> = functional varieties used in specific domains (civil, professional, institutional life), conventionally tied to topics and disciplines.</li>
+</ul></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Sabatini’s taxonomy (1990)</h2>
+
+<div class="box who"><b class="lab">Who · Francesco Sabatini</b><i>Comunicazione e usi della lingua</i>: conditions for a text to be a text of a given genre.</div>
+<div class="chips"><span>unity (one underlying topic)</span><span>completeness (how the topic is treated)</span><span>coherence (parts congruent)</span><span>cohesion</span></div>
+
+<h3>Texts by degree of constraint (binding)</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Degree</th><th>Text type</th><th>Function and examples</th></tr>
+<tr><td rowspan="3">Highly binding</td><td>scientific texts</td><td>cognitive function, assertions judged true/false: formalized descriptions, definitions</td></tr>
+<tr><td>normative texts</td><td>prescriptive function: laws, decrees, regulations, administrative documents, contracts</td></tr>
+<tr><td>technical-operational texts</td><td>instrumental regulatory function, receiver follows instructions: appliance instructions, game rules</td></tr>
+<tr><td rowspan="2">Moderately binding</td><td>expository texts</td><td>explanatory-argumentative function: treaties, manuals, encyclopedias, critical essays, forensic memoirs, political speeches</td></tr>
+<tr><td>informative texts</td><td>make information generally available, popularizing: journalistic texts, correspondence with family and friends</td></tr>
+<tr><td>Mildly or not binding</td><td>art and literary texts</td><td>expressive function: artworks, advertising at the crossroads of poetry, narrative and visual arts, novels, poems, proverbs, liturgical and prayer texts</td></tr>
+</table></div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Bhatia: genre mixing</h2>
+
+<div class="box who"><b class="lab">Who · Vijay Bhatia</b><i>Analysing Genre: Language Use in Professional Settings</i>; builds on Swales: genres are dynamic, not static; they are highly structured and conventionalized, but expert members exploit the constraints to achieve private intentions within socially recognized purposes.</div>
+
+<div class="box def"><b class="lab">Genre mixing (hybridization)</b>A text combines features of several genres because its communicative purpose is not singular.</div>
+
+<h4>Bhatia’s process-oriented analysis</h4>
+<ul>
+  <li>place the text in its situational and institutional context; analyze communicative purposes; identify move structure; examine linguistic features; use thick descriptions and specialist informants (expert members of the community).</li>
+</ul>
+
+<h4>Examples</h4>
+<ul>
+  <li><span class="s">Research article</span> — purpose: report new findings, establish novelty and significance, persuade peers; formal tone, <b>hedging</b> (<i>may, might, suggest</i>: “suggest” is less open to attack than “demonstrates”), specific terminology and citation practices;</li>
+  <li><span class="s">Job application (cover) letter</span> — purpose: persuade the employer, secure an interview; mixes promotional/advertising genre (sells skills), narrative (selective career story from the CV), formal correspondence (address, salutation, polite closing), subtly an academic report (problem-solved, impact achieved);</li>
+  <li><span class="s">Legal contract</span> — purpose: establish binding agreements, define rights and obligations, minimize ambiguity; archaic precise language (<i>hereby, therefore, shall, whereas</i>), complex sentences, enumeration of clauses; mixes instructional (how to fulfil obligations), explanatory (definitions), persuasive (clauses influencing interpretation in a dispute), and digital interface design conventions.</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Legal language as a genre</h2>
+
+<div class="box def"><b class="lab">Legal language (Rodzowski)</b>Umbrella term for a universe of different written and spoken texts concerned with legal matters, both descriptive and prescriptive.</div>
+<div class="box def"><b class="lab">Language of the law</b>Prescriptive legal discourse only (it posits obligations: <i>must</i>).</div>
+
+<h4>Danet’s macrocategories</h4>
+<ul>
+  <li><span class="s">written</span> — cases, judgments, legislation, contracts, agreements, law reports, academic texts on legal matters;</li>
+  <li><span class="s">spoken prepared</span> — verdicts, depositions, oaths (spoken but born in writing, with written features);</li>
+  <li><span class="s">spoken spontaneous</span> — counsel–witness examination, judge–lawyer communication, lawyer–client consultation.</li>
+</ul>
+
+<h4>Features</h4>
+<ul>
+  <li>criticized for obscurity; created for specialists, it excludes non-specialists;</li>
+  <li>seemingly contradictory functions: general applicability vs applicability to specific cases; stability over time vs adaptability to new circumstances;</li>
+  <li>provisions must cover every conceivable contingency (Bhatia) → complex grammar, repetition, overinformativeness;</li>
+  <li>often neglects conciseness and (in speech, e.g., courtrooms) clarity.</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Swales: genre = shared communicative purposes of a discourse community; Bhatia: genres are flexible, experts mix and exploit them.</div>
+
+<div class="part">Genres across media</div>
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Literary genres</h2>
+
+<p>Fiction vs non-fiction.</p>
+
+<h3>Fiction</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Genre</th><th>Features and examples</th></tr>
+<tr><td>Fantasy</td><td>magical elements, mythical creatures, imagined worlds (<i>The Lord of the Rings</i>, <i>Harry Potter</i>)</td></tr>
+<tr><td>Science fiction</td><td>futuristic concepts, technology, space; elements possible within scientific laws (unlike fantasy, which draws on mythology and folklore)</td></tr>
+<tr><td>Mystery</td><td>Agatha Christie, Conan Doyle</td></tr>
+<tr><td>Thriller</td><td>excitement, anxiety: <i>The Girl on the Train</i></td></tr>
+<tr><td>Horror</td><td>fear, dread: Stephen King’s <i>It</i></td></tr>
+<tr><td>Romance</td><td><i>Pride and Prejudice</i></td></tr>
+<tr><td>Historical fiction</td><td><i>Wolf Hall</i>, <i>The Pillars of the Earth</i></td></tr>
+<tr><td>Literary fiction</td><td>character, themes, experimental structure: <i>Mrs Dalloway</i>, <i>One Hundred Years of Solitude</i></td></tr>
+</table></div>
+
+<h4>Science fiction subgenres</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Subgenre</th><th>Features and examples</th></tr>
+<tr><td>Hard sci-fi</td><td>scientific accuracy (<i>The Martian</i>)</td></tr>
+<tr><td>Soft sci-fi</td><td>social sciences (<i>The Left Hand of Darkness</i>, <i>Dune</i>)</td></tr>
+<tr><td>Space opera</td><td><i>Star Wars</i></td></tr>
+<tr><td>Cyberpunk</td><td>dystopian near future, high tech low life (<i>Neuromancer</i>, <i>Blade Runner</i>)</td></tr>
+<tr><td>Biopunk</td><td>biotechnology (<i>The Windup Girl</i>)</td></tr>
+<tr><td>Steampunk</td><td>Victorian steam technology (<i>The Difference Engine</i>)</td></tr>
+<tr><td>Dystopian</td><td><i>1984</i>, <i>Brave New World</i>, <i>The Handmaid’s Tale</i></td></tr>
+<tr><td>(Post-)apocalyptic</td><td><i>The Road</i>, <i>Station Eleven</i></td></tr>
+<tr><td>Time travel</td><td><i>The Time Machine</i>, <i>Kindred</i></td></tr>
+<tr><td>Alternate history</td><td><i>The Man in the High Castle</i></td></tr>
+<tr><td>Military sci-fi</td><td><i>Starship Troopers</i></td></tr>
+<tr><td>First contact</td><td><i>Contact</i></td></tr>
+<tr><td>Climate fiction</td><td><i>Parable of the Sower</i></td></tr>
+<tr><td>Afrofuturism</td><td>African diaspora culture + technology: <i>Kindred</i>, <i>Black Panther</i></td></tr>
+<tr><td>Space western</td><td></td></tr>
+</table></div>
+
+<h4>Fantasy subgenres</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Subgenre</th><th>Features and examples</th></tr>
+<tr><td>High/epic fantasy</td><td>fully imagined secondary world, good vs evil (<i>Lord of the Rings</i>)</td></tr>
+<tr><td>Low fantasy</td><td>magic in our world (<i>Harry Potter</i>)</td></tr>
+<tr><td>Urban fantasy</td><td>contemporary city (<i>Dresden Files</i>)</td></tr>
+<tr><td>Dark fantasy</td><td>horror elements</td></tr>
+<tr><td>Grimdark</td><td>nihilism, moral ambiguity</td></tr>
+<tr><td>Sword and sorcery</td><td><i>Conan</i></td></tr>
+<tr><td>Historical fantasy</td><td><i>Jonathan Strange &amp; Mr Norrell</i></td></tr>
+<tr><td>Mythic fantasy and fairy-tale retellings</td><td><i>The Bear and the Nightingale</i></td></tr>
+<tr><td>Portal fantasy</td><td><i>Narnia</i>, <i>Alice in Wonderland</i></td></tr>
+<tr><td>Magical realism</td><td><i>One Hundred Years of Solitude</i>, Rushdie</td></tr>
+<tr><td>Romantic fantasy</td><td><i>Fourth Wing</i></td></tr>
+<tr><td>LitRPG</td><td><i>Ready Player One</i></td></tr>
+<tr><td>Others</td><td>gaslamp fantasy; cozy fantasy</td></tr>
+<tr><td>Hybrids</td><td>science fantasy (<i>Star Wars</i>: the Force + technology); dying Earth (Jack Vance)</td></tr>
+</table></div>
+
+<h3>Non-fiction</h3>
+<ul>
+  <li><span class="s">biography/autobiography</span> (Michelle Obama’s <i>Becoming</i>);</li>
+  <li><span class="s">memoir</span> (specific period or theme: <i>Angela’s Ashes</i>);</li>
+  <li><span class="s">self-help</span> (<i>How to Win Friends and Influence People</i>, <i>Atomic Habits</i>).</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Film, TV, video games, music</h2>
+
+<h3>Film</h3>
+<div class="chips"><span>action (<i>Mad Max</i>, <i>John Wick</i>)</span><span>comedy (<i>When Harry Met Sally</i>)</span><span>drama (<i>Parasite</i>)</span><span>horror (<i>Get Out</i>)</span><span>science fiction (<i>Blade Runner</i>)</span><span>fantasy</span><span>thriller (<i>The Silence of the Lambs</i>)</span><span>western (<i>The Good, the Bad and the Ugly</i>)</span><span>musical (<i>West Side Story</i>, <i>La La Land</i>)</span><span>documentary (<i>My Octopus Teacher</i>)</span></div>
+
+<h3>Television <small>(long-form, episodic)</small></h3>
+<div class="tbl-wrap"><table>
+<tr><th>Genre</th><th>Features and examples</th></tr>
+<tr><td>Sitcom</td><td><i>Friends</i>, <i>The Office</i>; laugh track</td></tr>
+<tr><td>Drama series</td><td><i>Breaking Bad</i></td></tr>
+<tr><td>Procedural drama</td><td>investigation: <i>CSI</i>, <i>Law &amp; Order</i></td></tr>
+<tr><td>Sci-fi/fantasy series</td><td><i>Stranger Things</i></td></tr>
+<tr><td>Reality TV</td><td>unscripted</td></tr>
+<tr><td>Animated series</td><td><i>The Simpsons</i> = animated sitcom; <i>Avatar</i> = fantasy</td></tr>
+<tr><td>Limited series/miniseries</td><td><i>The Queen’s Gambit</i>, <i>Chernobyl</i></td></tr>
+</table></div>
+
+<h3>Video games <small>(unique for interactivity; genres reflect gameplay mechanics)</small></h3>
+<div class="tbl-wrap"><table>
+<tr><th>Genre</th><th>Features and examples</th></tr>
+<tr><td>Action</td><td>action-adventure: <i>Zelda</i>; first-person shooter: <i>Doom Eternal</i>, <i>Call of Duty</i>; third-person shooter: <i>Fortnite</i></td></tr>
+<tr><td>Role-playing</td><td><i>The Witcher 3</i>, <i>Elden Ring</i></td></tr>
+<tr><td>Strategy</td><td>real-time: <i>StarCraft</i>; turn-based: <i>Civilization</i></td></tr>
+<tr><td>Simulation</td><td><i>The Sims</i>, <i>Flight Simulator</i></td></tr>
+<tr><td>Puzzle</td><td><i>Portal 2</i>, <i>Tetris</i></td></tr>
+<tr><td>Horror</td><td><i>Silent Hill</i></td></tr>
+<tr><td>Sports</td><td></td></tr>
+<tr><td>Platformer</td><td><i>Super Mario</i></td></tr>
+</table></div>
+
+<div class="box def"><b class="lab">Serious games</b>Edutainment (education + entertainment) in cultural heritage, medicine, arts; learn-by-doing; entertainment mechanics + specific content.</div>
+
+<h3>Music <small>(categorized by instrumentation, rhythm, harmony, lyrical themes, cultural context)</small></h3>
+<div class="chips"><span>pop (Taylor Swift)</span><span>rock (classic, alternative, hard rock)</span><span>metal (heavy, thrash, death)</span><span>electronic dance music (house, techno, trance)</span><span>R&amp;B (Beyoncé)</span><span>country</span><span>classical (Beethoven, Mozart, Bach)</span></div>
+
+<div class="box def"><b class="lab">Hip hop</b>Broader culture and lifestyle born in the Bronx in the 1970s (African-American and Latino youth); core elements: DJing (breakbeats, scratches), rapping (MCing), breakdancing, graffiti art, knowledge (fifth element: social consciousness); influences fashion, language, film, business, politics.</div>
+<div class="box def"><b class="lab">Rap</b>Rhythmic, rhyming vocal delivery within hip hop; <i>“rap is something you do, hip hop is something you live”</i>; not all hip hop is rap (instrumental hip hop).</div>
+
+<h4>Jazz <small style="font-weight:400;color:var(--muted)">(improvisation, syncopation; roots in African-American communities)</small></h4>
+<div class="tbl-wrap"><table>
+<tr><th>Style</th><th>Features and names</th></tr>
+<tr><td>Early jazz / Dixieland</td><td>collective improvisation, polyphonic; Louis Armstrong, King Oliver</td></tr>
+<tr><td>Swing and big band</td><td>danceable, written arrangements; Duke Ellington</td></tr>
+<tr><td>Bebop</td><td>1940s, reaction against swing, for listening not dancing; Charlie Parker, Dizzy Gillespie, Thelonious Monk</td></tr>
+<tr><td>Cool jazz</td><td>1940s–50s, relaxed, West Coast; Miles Davis, Gerry Mulligan</td></tr>
+<tr><td>Others</td><td>hard bop, modal, free/avant-garde, fusion, Latin, bossa nova, smooth, soul, acid, gypsy, electronic jazz</td></tr>
+</table></div>
+
+<div class="box key"><b class="lab">Key takeaway</b>Genres are fluid categories that evolve and intersect; one work can mix several (science-fiction horror, romantic comedy).</div>
+
+<div class="part">Genre vs textual type</div>
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Definitions</h2>
+
+<div class="box def"><b class="lab">Genre</b>Defined by external criteria: social purpose, communicative function, context.
+<ul>
+  <li>socially situated; goal-oriented (inform, persuade, entertain, instruct); conventionalized but flexible;</li>
+  <li>examples: novel, poem, play, recipe, newspaper report, job application letter, personal email, weather forecast, advertisement, romantic comedy.</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Textual type (text type)</b>Defined by internal linguistic characteristics and rhetorical organization, irrespective of social purpose; the dominant discourse function or underlying organizational pattern.
+<ul>
+  <li>linguistically based (grammar, vocabulary, sentence structure, coherence devices); privileges rhetorical function; limited number of categories; <b>transgeneric</b> (one type appears in many genres; one genre contains several types).</li>
+</ul></div>
+
+<h3>Textual types</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Type</th><th>Function</th><th>Linguistic features</th></tr>
+<tr><td>Narrative</td><td>tells a story, sequence of events in time (novels, epics)</td><td>past tense, temporal adverbs (<i>then, meanwhile, suddenly</i>), action verbs</td></tr>
+<tr><td>Descriptive</td><td>features and attributes of a person, place, thing or concept</td><td>adjectives, adverbs of manner/place, spatial prepositions, present tense</td></tr>
+<tr><td>Expository / explanatory</td><td>explains or informs objectively</td><td>formal vocabulary, logical connectors (<i>therefore, moreover, consequently</i>), definitions, classification</td></tr>
+<tr><td>Argumentative / persuasive</td><td>convinces; claims, evidence, counterarguments</td><td>opinion verbs, modals (<i>should, must</i>), rhetorical questions, connectives (<i>however, consequently</i>)</td></tr>
+<tr><td>Instructive / procedural</td><td>instructions or commands</td><td>imperative verbs, chronological markers (<i>first, secondly, next</i>), numbered lists</td></tr>
+</table></div>
+
+<h4>Overlap</h4>
+<ul>
+  <li>research article (genre) = mainly expository-argumentative, plus descriptive (setup, participants), narrative (case study, history of a theory), instructive (methods);</li>
+  <li>recipe = instructive + descriptive; novel = narrative + descriptive + argumentative (monologue, dialogue).</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Genre = the <i>what</i> (text in its social context and purpose); textual type = the <i>how</i> (dominant rhetorical mode, linguistic organization).</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. Academic textual types</h2>
+
+<p>Academic texts follow conventions for clarity, precision, objectivity, rigorous presentation; types differ in communicative intent, audience, structure.</p>
+
+<div class="tbl-wrap wide"><table>
+<tr><th>Type</th><th>Purpose</th><th>Audience</th><th>Structure and key traits</th></tr>
+<tr><td>Research (journal) article</td><td>report original research or analysis, add new knowledge</td><td>peers</td><td>introduction (background, problem, literature, question/hypothesis, objectives), methodology (design, participants, materials, procedure, analysis; replicable), results (objective, tables, figures, no interpretation), discussion (interpretation, implications, limitations, future research), conclusion, abstract + keywords (usually at the beginning in the West), references; key traits: objectivity, empirical evidence, clear methodology, original contribution, peer review (<i>Nature</i>, <i>Science</i>)</td></tr>
+<tr><td>Review article (literature review)</td><td>synthesizes and critically evaluates existing research, identifies gaps, controversies, future directions; no new data</td><td>researchers, graduate students</td><td>introduction (scope), body (thematic, chronological or methodological), synthesis/discussion, conclusion, extensive references</td></tr>
+<tr><td>Thesis / dissertation</td><td>dissertation (bachelor’s) or thesis (master’s, doctoral): substantial original research to earn a degree; shows mastery and independent inquiry</td><td>committee, supervisors, examiners, future researchers</td><td>extended article format: title page, abstract, acknowledgments, table of contents, lists of figures/tables, introduction, literature review chapter, methodology, results, discussion, conclusion, references, appendices (questionnaires, raw data, transcripts); longer than an article</td></tr>
+<tr><td>Conference paper (proceedings)</td><td>often preliminary findings or ongoing research, to share work and get feedback before journal publication</td><td>conference attendees</td><td>condensed article structure; shorter (talk of 10–20 minutes); often peer-reviewed; presented orally or as a poster, then printed in the proceedings</td></tr>
+<tr><td>Book chapter</td><td>contributes to an edited collection or specialized book</td><td>scholars and advanced students (useful for theses)</td><td>self-contained (own introduction, body, conclusion, references) within the book’s theme; often invited by editors; usually peer-reviewed (single or double blind)</td></tr>
+<tr><td>Essay / term paper</td><td>student coursework: demonstrates understanding of course material, critical thinking, research skills (not new research)</td><td>instructors, peers</td><td>introduction with thesis statement, body paragraphs, conclusion restating the thesis in new words, references; guided by assignment prompts; synthesizes existing information (e.g., themes in <i>Hamlet</i>, economic impact of the EU)</td></tr>
+</table></div>
+
+<div class="part">Abstracts</div>
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. The abstract</h2>
+
+<div class="box def"><b class="lab">Abstract (Latin <i>abstractum</i>)</b>Shortened version of a longer text; a concise summary of the key ideas of a publication (article, thesis, review, conference session): goals, approaches, findings, conclusions.</div>
+<ul>
+  <li>entrance point to a scholarly work; helps scholars keep up with the volume of publications;</li>
+  <li>written last (after the text and data), read first;</li>
+  <li>crucial for indexing and selection: lets readers assess relevance quickly and decide whether to read the whole text (with the title);</li>
+  <li>often written by non-native authors, so it can contain more mistakes than the article; journals ask for the abstract first (reviewed by the board), then the full text (peer-reviewed), so authors often wait before paying a translator; translators, as cultural mediators, should ask for the abstract too;</li>
+  <li>must be clear, well structured, attractive; enables communication among scientists across languages.</li>
+</ul>
+
+<h3>Types (Bocca et al.)</h3>
+<div class="box def"><b class="lab">Descriptive abstract</b>No findings or conclusions, no judgment; purpose, scope, methods; keywords; acts like a table of contents in paragraph form; short (about 50–100 words); common in the humanities, literature reviews, short articles.</div>
+<div class="box def"><b class="lab">Informative abstract</b>Purpose, methods, scope plus results, conclusions, recommendations; rarely more than 10% of the article, normally limited to 300 words; common in scientific, technical, social science fields (research papers, theses, dissertations, technical reports).</div>
+
+<h4>Other types</h4>
+<ul>
+  <li><span class="s">highlight abstracts</span> — draw attention to a novel aspect, very short, a teaser;</li>
+  <li><span class="s">structured abstracts</span> — informative, with headings (objective, methods, results, conclusion); typical of medical and clinical papers;</li>
+  <li><span class="s">graphical abstracts</span> — a single visual summary of the main findings;</li>
+  <li><span class="s">conference abstracts</span> — concise, informative, strict word limits, to decide suitability for the conference;</li>
+  <li><span class="s">executive summaries</span> — much longer (several pages), in business/government reports, with background analysis and recommendations; the abstract is a subset.</li>
+</ul>
+
+<div class="box def"><b class="lab">Keywords</b>Important terms from the paper, acting like tags to aid searchability, indexing and visibility; identify main topics and methodologies; usage fairly standardized.</div>
+
+<h3>Structure <small>(IMRaD in miniature)</small></h3>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>Content and notes for translators</th></tr>
+<tr><td>Introduction</td><td>background context (translators: handle references and quotations carefully)</td></tr>
+<tr><td>Materials</td><td>correct spelling of technical and proprietary terms</td></tr>
+<tr><td>Methods</td><td>step-by-step procedures; acronyms, units, abbreviations must be explained; consistency (replicability)</td></tr>
+<tr><td>Findings / results</td><td>objective; figures, statistics; interview speech rendered exactly even if ungrammatical</td></tr>
+<tr><td>Discussion</td><td>evaluates and interprets; hypothesis compared with data; standard hedging expressions; limitations (strengthen the argument by showing objectivity and honesty)</td></tr>
+<tr><td>Conclusion</td><td>not always present; overview of hypothesis, findings, conclusions, suggestions</td></tr>
+</table></div>
+
+<h3>Language of abstracts</h3>
+<ul>
+  <li>formal, concise (no fillers, redundancies), clear (jargon only if standard or explained), objective (no evaluation: not <i>this excellent study</i>; no colloquialisms, contractions, first person except the inclusive <i>we</i> in some fields; passive often preferred);</li>
+  <li><b>descriptive abstracts</b> — present simple (stating purpose, scope: <i>This paper discusses…</i>, <i>The study explores…</i>); past simple less common; verbs that signal content (discusses, explores, examines, describes, investigates, outlines); general terms; no results vocabulary;</li>
+  <li><b>informative abstracts</b> — past simple for actions, methods, results (<i>Data were collected from 200 participants</i>); present simple for general statements, conclusions, implications (<i>These findings suggest…</i>); present perfect for background (<i>Previous studies have shown…</i>); action verbs (analyzed, measured, compared, developed); results vocabulary (revealed, demonstrated, showed, indicated, significant correlation, effect, impact, increase, decrease); methodology terms; conclusion/implication verbs (suggest, imply, lead to, contribute to, support, highlight).</li>
+</ul>
+
+<div class="box ex"><b class="lab">Example · EU climate policy</b>
+<ul>
+  <li><b>descriptive</b> — <i>This paper examines the historical evolution…</i> (present tense, no findings);</li>
+  <li><b>informative</b> — <i>This study investigated carbon pricing in three EU states 2010–2020… Findings showed… These results suggest…</i> (past for method and results, present for conclusion).</li>
+</ul></div>
+
+<div class="part">Connectives</div>
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. Connectives and cohesion</h2>
+
+<div class="box def"><b class="lab">Connectives</b>Words or phrases that link clauses, sentences or paragraphs and establish a logical relationship between them; signposts for the reader; <i>“the glue”</i> creating cohesion and coherence.
+<ul>
+  <li>Halliday and Hasan: cohesive devices = reference, ellipsis, substitution, conjunction;</li>
+  <li>the same two ideas linked by <i>however / although / because / particularly / in particular / despite this</i> change subtly in meaning.</li>
+</ul></div>
+
+<h4>Grammatical categories</h4>
+<div class="chips"><span>conjunctions (<i>and, but, or, so, because</i>)</span><span>conjunctive adverbs (<i>however, therefore, moreover, consequently</i>)</span><span>prepositional phrases (<i>in addition to, as a result of, despite</i>)</span><span>transitional phrases (<i>for example, in conclusion, on the one hand… on the other hand</i>)</span></div>
+
+<h4>Halliday and Hasan’s conjunction types</h4>
+<div class="chips"><span>additive (moreover, in addition, furthermore)</span><span>adversative (however, but, nevertheless, nonetheless)</span><span>causal (so, consequently, hence, thus, as a consequence)</span><span>temporal (first, previously, finally)</span></div>
+<ul>
+  <li><span class="s">conjunctive adjuncts</span> — simple adverbs (<i>but, then, so, next</i>); compound adverbs in <i>ly</i> (<i>accordingly, subsequently, consequently</i>) or others (<i>therefore, furthermore, nevertheless, besides, anyway, finally</i>); prepositional expressions (<i>as a result of that, instead of that, in addition to that</i>); they usually begin a sentence, link to what precedes, guide the reader’s expectation (<i>however</i> announces a contradiction).</li>
+</ul>
+
+<h4>Why they matter</h4>
+<ul>
+  <li>cohesion and coherence (<i>He studied hard. He failed the exam.</i> vs <i>…, but he failed…</i>);</li>
+  <li>clarify relationships (<i>It was raining, so we stayed inside</i>);</li>
+  <li>develop argumentation (<i>The data supports the hypothesis; however, further research is needed</i>: acknowledges a limitation);</li>
+  <li>improve readability, reduce cognitive load; add nuance and sophistication; essential in speech too.</li>
+</ul>
+
+<h3>Types by function</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Function</th><th>Connectives</th></tr>
+<tr><td>Addition</td><td>and, also, moreover, furthermore, in addition, besides, as well as, additionally (same direction)</td></tr>
+<tr><td>Contrast / adversative</td><td>but, however, nevertheless, on the other hand, in contrast, although, even though, despite, while, whereas (reverse or modify a statement)</td></tr>
+<tr><td>Cause and effect</td><td>because, since, as, so, therefore, consequently, as a result, thus, hence, for this reason</td></tr>
+<tr><td>Time / sequence</td><td>then, next, after, before, while, meanwhile, subsequently, finally, initially, eventually</td></tr>
+<tr><td>Comparison / similarity</td><td>similarly, likewise, in the same way, just as, as if, equally, correspondingly, compared with</td></tr>
+<tr><td>Example / illustration</td><td>for example, for instance, such as, specifically, to illustrate, as shown by</td></tr>
+<tr><td>Emphasis</td><td>it is important to note, a primary concern is, a central issue is, it should be noted, most noteworthy, a significant factor is</td></tr>
+<tr><td>Summary / conclusion</td><td>in conclusion, finally, ultimately, in summary, as a result, last of all, in the end, to sum up, to summarize, all in all</td></tr>
+</table></div>
+
+<h4>Avoid overuse</h4>
+<ul>
+  <li>do not use too many; vary their position; not every sentence needs one (mechanical, formulaic); remove them and check whether the ideas still hold; avoid repeating <i>however</i> and <i>furthermore</i>;</li>
+  <li>never start a sentence with <i>and</i> or <i>but</i>; use <i>in addition</i>, <i>moreover</i>, <i>however</i> instead.</li>
+</ul>
+
+<div class="box key"><b class="lab">Key takeaway</b>Connectives are “invisible architects” of clear communication: they turn fragmented ideas into a logical, persuasive message.</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Migration – Unit 3, Section 1 </title>
+<style>
+:root{color-scheme:dark;--bg:#060b1b;--ink:#e4ebff;--strong:#fff;--muted:#93a4cc;--line:rgba(255,255,255,.12);
+--blue:110,168,255;--sky:143,216,255;--cyan:70,214,240;--indigo:128,140,255;--violet:184,166,255}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 10% -6%,rgba(56,110,255,.34),transparent 62%),radial-gradient(800px 520px at 98% 2%,rgba(70,214,240,.18),transparent 60%),radial-gradient(760px 600px at 50% 112%,rgba(128,140,255,.16),transparent 60%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:30px 16px 110px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:10px}
+.gt{background:linear-gradient(90deg,rgb(var(--sky)),rgb(var(--blue)) 55%,rgb(var(--indigo)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,rgb(var(--cyan)),rgb(var(--blue)),rgb(var(--indigo)));box-shadow:0 0 14px rgba(var(--blue),.7)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:40px 36px 34px;margin-bottom:22px;border:1px solid var(--line);
+background:linear-gradient(135deg,rgba(40,84,200,.58),rgba(12,24,70,.82) 55%,rgba(60,66,190,.45))}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--cyan),.34),transparent 68%)}
+.hero::after{content:"";position:absolute;left:-70px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(var(--indigo),.3),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+h1.title{margin:0 0 26px;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:900;letter-spacing:.015em;color:var(--strong)}
+h1.title .num{display:inline-block;margin-right:.22em;filter:drop-shadow(0 0 16px rgba(var(--sky),.45))}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-block;border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:600;color:var(--strong);
+background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+
+/* CONTENTS */
+.toc{border-radius:30px;padding:20px 20px 18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%)}
+.toc>b{display:block;margin:0 6px 12px;font-size:1.05rem;font-weight:800;color:rgb(var(--sky))}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:c}
+.toc li{margin:0;counter-increment:c}
+.toc a{display:flex;align-items:center;gap:12px;height:100%;padding:9px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid transparent;line-height:1.35;font-size:.96rem;transition:.2s}
+.toc a::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:.82rem;font-weight:800;background:rgba(var(--blue),.25);color:rgb(var(--sky));transition:.2s}
+.toc a:hover{background:rgba(var(--blue),.2);border-color:rgba(var(--blue),.55);transform:translateX(4px)}
+.toc a:hover::before{background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));color:#06102a}
+
+/* SECTION RAIL */
+.rail{position:sticky;top:10px;z-index:30;margin:16px 0 4px;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:22px;background:rgba(10,18,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;min-width:34px;height:34px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-size:.86rem;font-weight:800;color:var(--muted);transition:.2s}
+.rail a:hover{color:var(--strong);background:rgba(var(--blue),.25)}
+.rail a.on{color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 6px 18px rgba(var(--blue),.35)}
+.rail .lbl{flex:none;margin:0 8px 0 6px;font-size:.84rem;font-weight:700;color:var(--muted)}
+
+/* HEADINGS */
+h2{display:flex;align-items:center;gap:16px;scroll-margin-top:76px;font-size:1.38rem;line-height:1.3;margin:54px 0 18px;padding:13px 20px 13px 14px;color:var(--strong);font-weight:800;border-radius:26px;
+background:linear-gradient(120deg,rgba(var(--blue),.3),rgba(var(--indigo),.1) 72%);border:1px solid rgba(var(--blue),.4);box-shadow:0 12px 34px rgba(var(--blue),.12)}
+h2 .hn{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)) 60%,rgb(var(--indigo)));box-shadow:0 8px 22px rgba(var(--blue),.4)}
+h3{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin:32px 0 10px;color:var(--strong);font-weight:700}
+h3::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:linear-gradient(135deg,rgb(var(--cyan)),rgb(var(--indigo)));box-shadow:0 0 12px rgba(var(--cyan),.6)}
+h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sky),.45),transparent)}
+p{margin:10px 0}
+ul{margin:8px 0 12px;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:rgb(var(--sky))}
+b{font-weight:700;color:#f2f6ff}
+
+/* BOXES */
+.box{--m:var(--blue);position:relative;overflow:hidden;border-radius:24px;padding:20px 22px 18px;margin:20px 0;line-height:1.6;border:1px solid rgba(var(--m),.45);
+background:linear-gradient(165deg,rgba(var(--m),.2),rgba(var(--m),.04) 62%);transition:box-shadow .25s,transform .25s}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.1))}
+.box:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(var(--m),.18)}
+.box .lab{display:block;width:fit-content;margin:0 0 10px;padding:3px 13px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#06102a;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.7))}
+.def{--m:110,168,255}
+.key{--m:70,214,240}
+.ex{--m:128,140,255}
+.quote{--m:184,166,255;font-style:italic} .quote .lab{font-style:normal}
+.warn{--m:168,128,255}
+.who{--m:120,200,255}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.stat{--a:var(--sky);--b:var(--blue);border-radius:22px;padding:16px 12px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);transition:.25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(var(--b),.6);box-shadow:0 14px 34px rgba(var(--b),.2)}
+.stat.g{--a:var(--cyan);--b:var(--sky)} .stat.a{--a:var(--sky);--b:var(--indigo)} .stat.p{--a:var(--violet);--b:var(--indigo)} .stat.r{--a:var(--violet);--b:var(--blue)}
+.stat .n{font-size:1.7rem;font-weight:800;line-height:1.15;background:linear-gradient(90deg,rgb(var(--a)),rgb(var(--b)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);margin:18px 0;background:rgba(255,255,255,.03)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;line-height:1.5}
+th{background:linear-gradient(90deg,rgb(var(--blue)),rgb(var(--indigo)) 65%,rgb(var(--sky)));color:#06102a;text-align:left;padding:11px 14px;font-weight:800}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;transition:background .2s}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+tr:hover td{background:rgba(var(--blue),.13)}
+td:first-child{font-weight:700;color:rgb(var(--sky));max-width:240px}
+@media (max-width:620px){td:first-child{white-space:normal}}
+
+/* TIMELINE (if used) */
+.tl{border-left:3px solid rgba(var(--blue),.35);margin:16px 0 16px 10px;padding-left:20px;font-size:.96rem}
+.tl div{margin:10px 0;position:relative;background:rgba(255,255,255,.045);border-radius:16px;padding:9px 14px;transition:.2s}
+.tl div:hover{background:rgba(var(--blue),.16);transform:translateX(4px)}
+.tl div::before{content:"";position:absolute;left:-29px;top:14px;width:13px;height:13px;border-radius:50%;background:rgb(var(--sky));border:3px solid var(--bg)}
+.tl b{color:rgb(var(--sky));margin-right:4px}
+
+/* PAGER */
+.pager{display:grid;grid-template-columns:1fr 1.6fr;gap:14px;margin-top:64px}
+.pg{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:20px 24px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transition:transform .25s,box-shadow .25s,border-color .25s}
+.pg small{font-size:.82rem;color:var(--muted);font-weight:600}
+.pg b{font-size:1.2rem;font-weight:800;color:var(--strong)}
+.pg span{font-size:.95rem;color:rgb(var(--sky))}
+.pg:hover{transform:translateY(-3px);border-color:rgba(var(--blue),.6);box-shadow:0 16px 40px rgba(var(--blue),.22)}
+.pg.next{align-items:flex-end;text-align:right;border-color:rgba(var(--blue),.5);background:linear-gradient(135deg,rgba(60,110,255,.5),rgba(70,214,240,.2))}
+.pg.next small{color:#cfe0ff}
+.pg.next::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--sky),.28),transparent 68%);pointer-events:none}
+.pg.next::before{content:"›";position:absolute;left:22px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.5);transition:.25s}
+.pg.next:hover::before{left:30px;color:#fff}
+.top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:800;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.top.on{opacity:1;pointer-events:auto}
+
+@media (max-width:700px){.hero{padding:28px 20px 24px}.toc ol{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pg.next{align-items:flex-start;text-align:left}.pg.next::before{display:none}h2{font-size:1.2rem;gap:12px}h2 .hn{width:40px;height:40px}.rail .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1 class="title"><span class="num gt">1 |</span> SOCIOLOGY OF DEVELOPMENT AND MIGRATION (Unit 3)</h1>
+<div class="meta"><span class="chip">Professor: Simone Baglioni</span><span class="chip">Section 1: Introduction to the course </span></div>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">Definition and numbers</a></li>
+<li><a href="#s2">Who migrates and where</a></li>
+<li><a href="#s3">Migration as a system; categories</a></li>
+<li><a href="#s4">Global patterns: corridors and new trends</a></li>
+<li><a href="#s5">Drivers: macro, micro, meso</a></li>
+<li><a href="#s6">Historical perspective and transitions</a></li>
+<li><a href="#s7">Impacts on origin countries</a></li>
+<li><a href="#s8">Impacts on destination countries</a></li>
+<li><a href="#s9">Migration governance</a></li>
+<li><a href="#s10">Conclusion</a></li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1">1. Definition and numbers</h2>
+<ul>
+<li>Migration today: scale, direction and complexity shaped by globalization, inequality, conflict and climate change.</li>
+</ul>
+<div class="box def"><b class="lab">MIGRANT (IOM = the UN agency dealing with international migration)</b>Any person who is moving or has moved across an international border or within a state, away from his or her habitual place of residence, regardless of the person's legal status, whether the movement is voluntary or involuntary, what the causes of the movement are, or what the length of stay is.</div>
+<ul>
+<li>Intentionally broad: covers refugees (political violence, personal threats, environmental damage), students, workers; temporary or permanent.</li>
+<li>Limit: legal and social categories differ by country. <b>Example:</b> in Italy the children of foreign citizens are often still classified as foreigners, even if born and raised there. Migrant status depends as much on law and policy as on geography.</li>
+</ul>
+<div class="stats">
+<div class="stat"><div class="n">~280M</div><div class="l">people living outside their country of birth</div></div>
+<div class="stat a"><div class="n">3.6%</div><div class="l">of the world population</div></div>
+<div class="stat g"><div class="n">2.8% → ~3.5%</div><div class="l">share of migrants, 1995 → today: almost stable</div></div>
+</div>
+<div class="box key"><b class="lab">KEY IDEA</b>Most people do not migrate: migration is visible but remains the exception, not the rule. The share has barely changed, yet media and political debates present it as much larger (perception vs. figures: discussed later).</div>
+<ul>
+<li>Gender: equal distribution. Age: most migrants are young, active, in study or work.</li>
+</ul>
+<div class="box def"><b class="lab">MIGRATION IS SELECTIVE</b>It requires resources (cognitive, relational, economic, health): migrants are people in the "unfolding or flourishing part of their life".</div>
+
+<!-- 2 -->
+<h2 id="s2">2. Who migrates and where</h2>
+<ul>
+<li>Unequal distribution among countries: historically large immigrant shares in North America (Canada, US); more recent receiving countries such as the Middle East.</li>
+<li><b>People tend to move within their region</b> (macro area): many Africans within Africa, many Asians within Asia. Reason: migrating needs resources; people go first to familiar countries reachable at an affordable cost.</li>
+<li>Same for refugees and asylum seekers: most stay in the region, escaping to neighboring countries; so the countries hosting the most refugees are in the Global South (the topic dominates media in the Global North).</li>
+</ul>
+<div class="box ex"><b class="lab">TOP COUNTRIES OF ORIGIN</b>India, Mexico, Russia, China, Syria. Different patterns and reasons behind each (a 25–30-year-old Indian moving to the Global North vs. Syrians): understanding this complexity helps see migrants' different needs and expectations, and build the environment where they can contribute fully.</div>
+<ul>
+<li>South–south migration is almost as common as south–north.</li>
+<li>About half of international migrants are women: women are closing the gap (previously more men); men and women follow different patterns.</li>
+<li>Young people: more migrate for study and early-career work (tertiary education requires cognitive, relational and economic resources: selectivity again).</li>
+</ul>
+
+<!-- 3 -->
+<h2 id="s3">3. Migration as a system; categories</h2>
+<div class="box def"><b class="lab">MIGRATION = A SYSTEM OF RELATIONSHIPS</b>Connects countries of origin, destination and transit, and multiple actors: individuals, families, employers, recruiters, governments, international organizations. Interactions at local level (where people leave and live) and national level (law, economic decisions).</div>
+<div class="tbl-wrap"><table>
+<tr><th>Category</th><th>Notes</th></tr>
+<tr><td>Labor migration</td><td>Broad: different skill levels and time horizons</td></tr>
+<tr><td>Family migration</td><td>Reunification: joining relatives who are abroad or have migrated</td></tr>
+<tr><td>Education</td><td>Students (temporary)</td></tr>
+<tr><td>Forced migration</td><td>Escape for refuge: political violence, war, natural disasters, limited freedom; refugees (ad hoc lecture)</td></tr>
+</table></div>
+<ul>
+<li>Temporary forms: seasonal workers, students; permanent forms exist too.</li>
+<li><b>EU first residence permits, 2023:</b> most for employment (large majority of migrants come to Europe to seek work); second: family reunification; third: education; then other reasons (including refuge).</li>
+<li>Asylum seekers in the EU fell with COVID (limited travel, not less fear of persecution or war), now back to higher levels.</li>
+<li>Hybrid status between forced migration and other categories: <b>victims of trafficking</b>: people who escape or move for better living conditions and end up trapped in exploitation networks, slavery or quasi-slavery (ad hoc lecture).</li>
+</ul>
+
+<!-- 4 -->
+<h2 id="s4">4. Global patterns: corridors and new trends</h2>
+<p><b>Three patterns:</b> stocks; corridors; diversification of destinations.</p>
+<ul>
+<li><b>Stocks:</b> the total number of migrants rose steadily in recent decades (population growth, globalization, education, persistent conflicts).</li>
+<li><b>Corridors</b> (top 20 corridors involving European countries) show why people move:</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Corridor</th><th>Explanation</th></tr>
+<tr><td>Russia–Ukraine (both directions), Russia–Kazakhstan (2019, the largest)</td><td>Shared history; common community across borders for political, cultural, economic reasons (the war stopped this)</td></tr>
+<tr><td>Algeria–France, Morocco–France, UK–Australia</td><td>Colonial history; dependency relationships</td></tr>
+<tr><td>Turkey–Germany</td><td>Post-war reconstruction and industrial development of Germany needed massive workforce, mainly from Turkey</td></tr>
+</table></div>
+<div class="box key"><b class="lab">KEY IDEA</b>Migration does not happen from one day to the next and not in a vacuum: it follows political, social, economic and cultural histories that create a path. Colonialism is often neglected in public debates (ad hoc lecture).</div>
+<h3>Diversification</h3>
+<ul>
+<li>Traditional destinations (US, Western Europe) + new ones: Asia, the Gulf, Africa, Latin America; demand in construction, care work, agriculture, services.</li>
+<li>More women migrating independently, for work and study: care services, health sector, seasonal agricultural jobs, food production, leisure industry, tourism.</li>
+<li>International students: fast-growing group; education as pathway (knowledge, skills, relational capital) to global labor markets.</li>
+<li><b>Displacement is increasingly protracted</b>, blurring the lines between humanitarian crisis and development challenges (e.g., war in Ukraine).</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Migration is neither a flaw or threat, nor a panacea; it is a complex, structured, rational phenomenon that should be managed and governed to fulfill its potential for human and local community development.</div>
+
+<!-- 5 -->
+<h2 id="s5">5. Drivers: macro, micro, meso</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Level</th><th>Focus</th></tr>
+<tr><td>Macro</td><td>Large structural forces</td></tr>
+<tr><td>Meso</td><td>In between: networks, relationships, ties; institutions</td></tr>
+<tr><td>Micro</td><td>Individuals and households</td></tr>
+</table></div>
+<h3>Macro level</h3>
+<div class="box def"><b class="lab">PUSH AND PULL FACTORS</b>Push = factors encouraging people to leave (poverty, war, environmental disasters, demographic pressure). Pull = factors in destination countries that attract (labor market needs).</div>
+<ul>
+<li>Other macro drivers: colonial histories; global trade and economic interdependence; globalization (three to four decades of integration; now a "de-globalizing" world).</li>
+<li><b>Demography:</b> population growth in the Global South pushes the young and entrepreneurial to leave; aging in receiving countries (Europe, many Global North countries) leaves space for newcomers in labor market, care, health. Opposite demographic trends South vs. North predict mobility from South to North.</li>
+<li><b>Labor demand:</b> employment is the first reason to move; some economies depend on migrants for essential but undervalued jobs.</li>
+</ul>
+<div class="box def"><b class="lab">DUAL (SEGMENTED) LABOR MARKET (Piore, early 70s)</b>Labor markets in developed economies split into segments: locals take jobs that are more attractive (salary, social prestige); other jobs, less attractive to locals, are filled by migrants.</div>
+<ul>
+<li><b>Saskia Sassen</b> (sociologist): global cities (London, New York, Dubai) attract both high-skilled workers and migrants. Same dualization: high-skilled jobs (media, finance) for the highly educated, local or global elite; service jobs that support them are created with precarious status and lower pay. Global poles of innovation and finance = macro explanation.</li>
+</ul>
+<h3>Micro level</h3>
+<ul>
+<li>Families use mobility as a <b>coping strategy</b>: a collective solution to improve future chances, a bet that someone moving will increase economic (and other) resources.</li>
+<li>Rational choice: calculation of risks and potential benefits; the family or community assesses carefully whom to send, so migration is selective.</li>
+</ul>
+<h3>Meso level</h3>
+<ul>
+<li><b>Migrant networks:</b> connections, information, relational capital (sociological term) turned into tangible returns (info, support, a good job); they reduce the cost and risk of migration by sharing information and support.</li>
+<li><b>Remittances:</b> money (and social and political ideas) sent back through networks and family ties.</li>
+<li>Integration of economies, goods, services and capital flows used as instruments for mobility; but rights to use these flows are unequally distributed.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6">6. Historical perspective and transitions</h2>
+<h3>19th and early 20th century: Europe to America</h3>
+<ul>
+<li>Macro, meso and micro factors intertwine already here.</li>
+<li><b>Demographic growth in Europe:</b> emigration relieved pressure on local societies and labor markets. Demographers: cycles of demographic growth turn into emigration cycles 25 years later (25 = average age of emigrants).</li>
+<li>Early industrialization and mechanization of agriculture reduced rural jobs while population grew; better and cheaper travel; demand for workers in the Americas (cities and economies).</li>
+<li>Receptive attitude: open, welcoming societies; newcomers could settle and become citizens. Different from the Global North today.</li>
+</ul>
+<div class="stats">
+<div class="stat g"><div class="n">Africa</div><div class="l">fastest population growth, UN data 2009–2019</div></div>
+<div class="stat a"><div class="n">3–4×</div><div class="l">Latin America and Caribbean growth vs. Europe</div></div>
+<div class="stat"><div class="n">Europe</div><div class="l">aging; growth limited, partly due to migrants</div></div>
+</div>
+<ul>
+<li>Demography = already a major driver of migration; important for reading policies.</li>
+<li><b>From the mid-1950s: change of paradigm.</b> Economies, markets and capital kept integrating, but people crossed borders much less easily than capital and commodities: more restrictive legal frameworks and societies less willing or able to include newcomers.</li>
+</ul>
+<div class="box def"><b class="lab">MIGRATION TRANSITION</b>As countries develop, emigration often rises first, not falls: development gives more people the resources and aspirations to move (selectivity again). Needs time and better economic development before emigration ends.</div>
+<ul>
+<li>Migration is not only economic: people also seek freedom (to be what they are, to express themselves); linked to social development, civil liberties, political dimension. One can live in a prosperous country without political freedoms; this migration is less tied to economic change.</li>
+</ul>
+
+<!-- 7 -->
+<h2 id="s7">7. Impacts on origin countries</h2>
+<div class="stats">
+<div class="stat g"><div class="n">$600bn+</div><div class="l">sent home by migrants per year</div></div>
+</div>
+<ul>
+<li><b>Remittances:</b> households use them for education, healthcare, housing (buying a house), starting a business. Nationally: stabilize economies, reduce poverty.</li>
+<li>Risks: dependency on relatives' money; distorted exchange rates if not matched by genuine domestic growth.</li>
+<li><b>Skills:</b> debate between brain drain, brain circulation and brain gain. Skilled emigrants (doctors, nurses, engineers, architects) strain public services; public investment in their education is lost.</li>
+<li>Counterpoint: migration can increase willingness to study (brain gain); knowledge circulates through diasporas (networks of people of the same culture and country linked to origin communities) or through return.</li>
+<li><b>Social effects of remittances:</b> can empower women who manage family finances; children get better schooling (cost: separation from parents when schooling in other cities); rising living standards but also inequality.</li>
+<li><b>State and governance:</b> diasporas can strengthen democracy and civic engagement (overseas voting, activism); many states have diaspora ministries to keep links and attract investment.</li>
+</ul>
+
+<!-- 8 -->
+<h2 id="s8">8. Impacts on destination countries</h2>
+<ul>
+<li><b>Labor markets and productivity:</b> migrants fill gaps at both ends of the skill spectrum (healthcare to agriculture); complement local workers; increase productivity and consumer choice. Local wage effects usually small; competition for some groups (previous migrants, workers with lower skills).</li>
+<li><b>Innovation and entrepreneurship:</b> migrant entrepreneurs and inventors drive innovation and connect global markets. <b>Example:</b> most innovative leaders in Silicon Valley have a migration background.</li>
+<li><b>Demography and care economy:</b> in aging societies migrants support care and health. COVID: migrant workers essential in health and in services (online purchases, food delivery). Regulation needed to prevent exploitation and ensure fair mobility.</li>
+<li><b>Fiscal and public services:</b> young migrants (productive, healthy) can be net contributors to public finances; they use welfare services less and contribute through work and taxation.</li>
+<li><b>Social cohesion and identity:</b> inclusion depends on mutual willingness of migrants and host community. Key: language proficiency (host society offers opportunities to learn); policies against discrimination (communities afraid of the unknown).</li>
+<li>Public attitudes lag behind reality: perceptions of migration are more negative than the facts.</li>
+</ul>
+
+<!-- 9 -->
+<h2 id="s9">9. Migration governance</h2>
+<div class="box key"><b class="lab">KEY IDEA</b>Global migration governance is fragmented: many institutions and actors.</div>
+<div class="tbl-wrap"><table>
+<tr><th>Framework</th><th>Content</th></tr>
+<tr><td>1951 Refugee Convention + 1967 Protocol (Geneva Convention)</td><td>International regime regulating asylum (people forced to leave)</td></tr>
+<tr><td>Global Compact for Safe, Orderly and Regular Migration</td><td>UN-sponsored; global principles on migration and its governance</td></tr>
+<tr><td>UN Sustainable Development Goals</td><td>Target 10.7: safe migration; target 10.c: reduce remittance costs</td></tr>
+<tr><td>National and regional level</td><td>Visa regimes (no visa, no mobility; categories decide admission or rejection); labor market policies (determine quality of participation in employment); recognition of qualifications (international, EU, national); diaspora engagement (organized groups engage with institutions to promote inclusion, labor market participation, education, anti-discrimination); inclusion and integration policies at community or country level = the baseline of governance</td></tr>
+</table></div>
+<div class="box warn"><b class="lab">CHALLENGE: COHERENCE</b>Balancing economic needs with humanitarian protection, social inclusion and public trust in newcomers and in the state infrastructure funded by taxation. Tension between the need to support people in need and open borders to those escaping violence and persecution vs. the belief that arrivals jeopardize public resources (schools, hospitals). Not yet fully addressed in many countries.</div>
+
+<!-- 10 -->
+<h2 id="s10">10. Conclusion</h2>
+<ul>
+<li>International migration = a structural feature of an interconnected world, not a temporary phenomenon or crisis.</li>
+<li>It reflects inequalities (economic, social, political, gender-based), legitimate aspirations to improve life, and demographic realities that are often neglected.</li>
+<li>Managed fairly and intelligently, fact-based and without prejudice, it can benefit migrants, countries of origin and countries of destination.</li>
+</ul>
+<div class="box key"><b class="lab">TAKEAWAY</b>Think critically about migration: not as a threat but as a human process that mirrors our global history and shapes our shared future.</div>
+
+
+<nav class="pager" aria-label="Lecture navigation">
+<a class="pg home" href="../../index.html"><small>Back to</small><b>Lecture index</b></a>
+<a class="pg next" href="SOCIOLOGY%203.2%20%28B%29%20Migration%20and%20Development.html"><small>Next in Unit 3</small><b>Go to Section 2</b><span>Migration and Development</span></a>
+</nav>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+</div>
+<script>
+(function(){
+  var h2s=[].slice.call(document.querySelectorAll('h2[id]'));
+  h2s.forEach(function(h){
+    var m=h.textContent.trim().match(/^(\d+)\.\s*(.*)$/);
+    if(!m)return;
+    h.innerHTML='<span class="hn">'+m[1]+'</span><span>'+m[2]+'</span>';
+  });
+  var toc=document.querySelector('.toc');
+  var rail=document.createElement('nav');
+  rail.className='rail';rail.setAttribute('aria-label','Sections');
+  rail.innerHTML='<span class="lbl">Sections</span>'+h2s.map(function(h,i){
+    return '<a href="#'+h.id+'" data-id="'+h.id+'" title="'+h.textContent.replace(/^\d+/,'').trim().replace(/"/g,'&quot;')+'">'+(i+1)+'</a>';
+  }).join('');
+  if(toc)toc.insertAdjacentElement('afterend',rail);
+  var links=[].slice.call(rail.querySelectorAll('a'));
+  var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  var top=document.getElementById('top');
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    prog.style.width=(max>0?scrollY/max*100:0)+'%';
+    top.classList.toggle('on',scrollY>700);
+    var cur=null;
+    h2s.forEach(function(h){if(h.getBoundingClientRect().top<innerHeight*0.35)cur=h.id});
+    links.forEach(function(a){
+      var on=a.dataset.id===cur;
+      a.classList.toggle('on',on);
+      if(on){var r=rail.getBoundingClientRect(),b=a.getBoundingClientRect();
+        if(b.left<r.left||b.right>r.right)rail.scrollLeft+=b.left-r.left-r.width/2;}
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>

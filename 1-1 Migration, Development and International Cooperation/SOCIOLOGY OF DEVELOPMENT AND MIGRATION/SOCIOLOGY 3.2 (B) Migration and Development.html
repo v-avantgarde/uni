@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration and Development – Unit 3, Section 2</title>
+<style>
+:root{color-scheme:dark;--bg:#060b1b;--ink:#e4ebff;--strong:#fff;--muted:#93a4cc;--line:rgba(255,255,255,.12);
+--blue:110,168,255;--sky:143,216,255;--cyan:70,214,240;--indigo:128,140,255;--violet:184,166,255}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 10% -6%,rgba(56,110,255,.34),transparent 62%),radial-gradient(800px 520px at 98% 2%,rgba(70,214,240,.18),transparent 60%),radial-gradient(760px 600px at 50% 112%,rgba(128,140,255,.16),transparent 60%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:30px 16px 110px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:10px}
+.gt{background:linear-gradient(90deg,rgb(var(--sky)),rgb(var(--blue)) 55%,rgb(var(--indigo)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,rgb(var(--cyan)),rgb(var(--blue)),rgb(var(--indigo)));box-shadow:0 0 14px rgba(var(--blue),.7)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:40px 36px 34px;margin-bottom:22px;border:1px solid var(--line);
+background:linear-gradient(135deg,rgba(40,84,200,.58),rgba(12,24,70,.82) 55%,rgba(60,66,190,.45))}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--cyan),.34),transparent 68%)}
+.hero::after{content:"";position:absolute;left:-70px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(var(--indigo),.3),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+h1.title{margin:0 0 26px;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:900;letter-spacing:.015em;color:var(--strong)}
+h1.title .num{display:inline-block;margin-right:.22em;filter:drop-shadow(0 0 16px rgba(var(--sky),.45))}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-block;border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:600;color:var(--strong);
+background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+
+/* CONTENTS */
+.toc{border-radius:30px;padding:20px 20px 18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%)}
+.toc>b{display:block;margin:0 6px 12px;font-size:1.05rem;font-weight:800;color:rgb(var(--sky))}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:c}
+.toc li{margin:0;counter-increment:c}
+.toc a{display:flex;align-items:center;gap:12px;height:100%;padding:9px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid transparent;line-height:1.35;font-size:.96rem;transition:.2s}
+.toc a::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:.82rem;font-weight:800;background:rgba(var(--blue),.25);color:rgb(var(--sky));transition:.2s}
+.toc a:hover{background:rgba(var(--blue),.2);border-color:rgba(var(--blue),.55);transform:translateX(4px)}
+.toc a:hover::before{background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));color:#06102a}
+
+/* SECTION RAIL */
+.rail{position:sticky;top:10px;z-index:30;margin:16px 0 4px;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:22px;background:rgba(10,18,44,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;min-width:34px;height:34px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-size:.86rem;font-weight:800;color:var(--muted);transition:.2s}
+.rail a:hover{color:var(--strong);background:rgba(var(--blue),.25)}
+.rail a.on{color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 6px 18px rgba(var(--blue),.35)}
+.rail .lbl{flex:none;margin:0 8px 0 6px;font-size:.84rem;font-weight:700;color:var(--muted)}
+
+/* HEADINGS */
+h2{display:flex;align-items:center;gap:16px;scroll-margin-top:76px;font-size:1.38rem;line-height:1.3;margin:54px 0 18px;padding:13px 20px 13px 14px;color:var(--strong);font-weight:800;border-radius:26px;
+background:linear-gradient(120deg,rgba(var(--blue),.3),rgba(var(--indigo),.1) 72%);border:1px solid rgba(var(--blue),.4);box-shadow:0 12px 34px rgba(var(--blue),.12)}
+h2 .hn{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)) 60%,rgb(var(--indigo)));box-shadow:0 8px 22px rgba(var(--blue),.4)}
+h3{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin:32px 0 10px;color:var(--strong);font-weight:700}
+h3::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:linear-gradient(135deg,rgb(var(--cyan)),rgb(var(--indigo)));box-shadow:0 0 12px rgba(var(--cyan),.6)}
+h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sky),.45),transparent)}
+p{margin:10px 0}
+ul{margin:8px 0 12px;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:rgb(var(--sky))}
+b{font-weight:700;color:#f2f6ff}
+
+/* BOXES */
+.box{--m:var(--blue);position:relative;overflow:hidden;border-radius:24px;padding:20px 22px 18px;margin:20px 0;line-height:1.6;border:1px solid rgba(var(--m),.45);
+background:linear-gradient(165deg,rgba(var(--m),.2),rgba(var(--m),.04) 62%);transition:box-shadow .25s,transform .25s}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.1))}
+.box:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(var(--m),.18)}
+.box .lab{display:block;width:fit-content;margin:0 0 10px;padding:3px 13px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#06102a;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.7))}
+.def{--m:110,168,255}
+.key{--m:70,214,240}
+.ex{--m:128,140,255}
+.quote{--m:184,166,255;font-style:italic} .quote .lab{font-style:normal}
+.warn{--m:168,128,255}
+.who{--m:120,200,255}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.stat{--a:var(--sky);--b:var(--blue);border-radius:22px;padding:16px 12px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);transition:.25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(var(--b),.6);box-shadow:0 14px 34px rgba(var(--b),.2)}
+.stat.g{--a:var(--cyan);--b:var(--sky)} .stat.a{--a:var(--sky);--b:var(--indigo)} .stat.p{--a:var(--violet);--b:var(--indigo)} .stat.r{--a:var(--violet);--b:var(--blue)}
+.stat .n{font-size:1.7rem;font-weight:800;line-height:1.15;background:linear-gradient(90deg,rgb(var(--a)),rgb(var(--b)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);margin:18px 0;background:rgba(255,255,255,.03)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;line-height:1.5}
+th{background:linear-gradient(90deg,rgb(var(--blue)),rgb(var(--indigo)) 65%,rgb(var(--sky)));color:#06102a;text-align:left;padding:11px 14px;font-weight:800}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;transition:background .2s}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+tr:hover td{background:rgba(var(--blue),.13)}
+td:first-child{font-weight:700;color:rgb(var(--sky));max-width:240px}
+@media (max-width:620px){td:first-child{white-space:normal}}
+
+/* TIMELINE (if used) */
+.tl{border-left:3px solid rgba(var(--blue),.35);margin:16px 0 16px 10px;padding-left:20px;font-size:.96rem}
+.tl div{margin:10px 0;position:relative;background:rgba(255,255,255,.045);border-radius:16px;padding:9px 14px;transition:.2s}
+.tl div:hover{background:rgba(var(--blue),.16);transform:translateX(4px)}
+.tl div::before{content:"";position:absolute;left:-29px;top:14px;width:13px;height:13px;border-radius:50%;background:rgb(var(--sky));border:3px solid var(--bg)}
+.tl b{color:rgb(var(--sky));margin-right:4px}
+
+/* PAGER */
+.pager{display:grid;grid-template-columns:1.35fr .8fr 1.5fr;gap:14px;margin-top:64px}
+.pg{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:20px 24px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transition:transform .25s,box-shadow .25s,border-color .25s}
+.pg small{font-size:.82rem;color:var(--muted);font-weight:600}
+.pg b{font-size:1.2rem;font-weight:800;color:var(--strong)}
+.pg span{font-size:.95rem;color:rgb(var(--sky))}
+.pg:hover{transform:translateY(-3px);border-color:rgba(var(--blue),.6);box-shadow:0 16px 40px rgba(var(--blue),.22)}
+.pg.prev::before{content:"‹";position:absolute;right:20px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.3);transition:.25s}
+.pg.prev:hover::before{right:28px;color:#fff}
+.pg.next{align-items:flex-end;text-align:right;border-color:rgba(var(--blue),.5);background:linear-gradient(135deg,rgba(60,110,255,.5),rgba(70,214,240,.2))}
+.pg.next small{color:#cfe0ff}
+.pg.next::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--sky),.28),transparent 68%);pointer-events:none}
+.pg.next::before{content:"›";position:absolute;left:22px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.5);transition:.25s}
+.pg.next:hover::before{left:30px;color:#fff}
+.top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:800;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.top.on{opacity:1;pointer-events:auto}
+
+@media (max-width:700px){.hero{padding:28px 20px 24px}.toc ol{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pg.prev::before{display:none}.pg.next{align-items:flex-start;text-align:left}.pg.next::before{display:none}h2{font-size:1.2rem;gap:12px}h2 .hn{width:40px;height:40px}.rail .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1 class="title"><span class="num gt">2 |</span> SOCIOLOGY OF DEVELOPMENT AND MIGRATION (Unit 3)</h1>
+<div class="meta"><span class="chip">Professor: Simone Baglioni</span><span class="chip">Section 2: Migration and Development</span></div>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">Key terms and three lenses</a></li>
+<li><a href="#s2">Economic dimension: remittances</a></li>
+<li><a href="#s3">Labor markets, skills, brain drain</a></li>
+<li><a href="#s4">Social development</a></li>
+<li><a href="#s5">Political development</a></li>
+<li><a href="#s6">Case studies</a></li>
+<li><a href="#s7">Synthesis</a></li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1">1. Key terms and three lenses</h2>
+<ul>
+<li>Development is not only economic: also social and political aspects.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Migrant</td><td>Umbrella term (in this class): anyone who moves across international borders and stays outside for at least a year</td></tr>
+<tr><td>Refugee</td><td>Someone who crossed an international border because of a well-founded fear of persecution or serious harm and is recognized as in need of protection</td></tr>
+<tr><td>Asylum seeker</td><td>Someone seeking refuge who is waiting for the claim to be decided</td></tr>
+<tr><td>Diaspora</td><td>People and communities living outside their country of origin who keep connections with it (emotional, cultural, economic, political ties)</td></tr>
+<tr><td>Development</td><td>Not only GDP per capita or economic growth: also health, education, gender equality, human rights, political participation, reduction of poverty and inequality</td></tr>
+</table></div>
+<ul>
+<li>Migrants take part in labor markets; send money home; bring ideas and skills and transfer them back (revised); vote; join and fund civil society organizations; create jobs and become entrepreneurs; protest; redefine neighborhoods; take part in schools, universities, workplaces. So migration can be a <b>driver of development</b>.</li>
+</ul>
+<div class="box key"><b class="lab">THREE LENSES / CHANNELS</b>
+<b>1) People:</b> labor capacities, skills, entrepreneurial willingness, care work.<br>
+<b>2) Ideas and norms:</b> ways of thinking about gender, family, politics, the state, expectations of institutions, rights.<br>
+<b>3) Money:</b> remittances, investments, businesses crossing borders.<br><br>
+These three channels connect migration with economic, social and political development.</div>
+
+<!-- 2 -->
+<h2 id="s2">2. Economic dimension: remittances</h2>
+<div class="box def"><b class="lab">PERSONAL REMITTANCES (World Bank)</b>Money that households send or receive across borders, plus wages of people working abroad. Also goods sent to family and friends in the country of origin.</div>
+<div class="stats">
+<div class="stat g"><div class="n">~US$656bn</div><div class="l">remittances to low- and middle-income countries, 2023</div></div>
+<div class="stat a"><div class="n">&gt; FDI and aid</div><div class="l">larger than foreign direct investment and official development assistance</div></div>
+</div>
+<div class="box ex"><b class="lab">EXAMPLE (lecturer's illustration)</b>An adult child works abroad in construction or care and sends US$200–300 a month: it can double or triple a low-income household's disposable income. US$200 a month from millions of migrants = US$200 million a month, US$2.4 billion a year: thousands of schools, clinics, farm machines, food and electricity for millions of people.</div>
+<h3>What families do with remittances</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Use</th><th>Development effect</th></tr>
+<tr><td>Basic consumption (food, clothes, rent, bills, healthcare)</td><td>The first and main use; not trivial: better nutrition and health make long-term prospects realistic and allow planning ahead, with potential for economic development of communities</td></tr>
+<tr><td>Education (school fees, materials, uniforms, better schools, universities)</td><td>Raises the average educational level of whole communities; economic development is linked to educational levels</td></tr>
+<tr><td>Business (small shops, a taxi license, enterprises, farms)</td><td>Returnees bring capital and experience; knowledge of running a business becomes knowledge capital in the country of origin</td></tr>
+<tr><td>Houses and land</td><td>One of the most common uses once basic needs are met; connects the migrant to home, gives better infrastructure and status; changes the local construction sector and land prices</td></tr>
+</table></div>
+<h3>Caveats</h3>
+<ul>
+<li><b>Unequal distribution:</b> by definition only households with migrants receive them (community remittances to villages are the exception). Migrants have resources (economic, educational, entrepreneurial, social capital), so recipients are often already better off: remittances reduce poverty for recipients but can increase inequality between households with and without migrants.</li>
+<li><b>Dependence:</b> what if the relative loses the job, falls ill, or new immigration policies make sending money costlier or work harder? The family becomes more vulnerable. Also at national level: some small low-income countries depend heavily on remittances (GDP share, see cases).</li>
+<li><b>Price increases:</b> houses built with remittances push up land prices and rents, making it harder for non-recipients to live there.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Remittances reduce poverty, smooth consumption and help investment in human capital, but the broader impact depends on the financial system, on opportunities for productive investment that lift also non-recipients, and on how governments respond.</div>
+
+<!-- 3 -->
+<h2 id="s3">3. Labor markets, skills, brain drain</h2>
+<h3>Receiving countries</h3>
+<ul>
+<li>Migrants fill jobs hard to staff locally: seasonal agriculture, domestic work, cleaning, elderly care, construction; also highly specialized jobs in technology and healthcare. Aging high-income countries have shortages (healthcare, technology).</li>
+<li>Economists: migrants as <b>substitutes</b> (compete for the same jobs) or <b>complements</b> (natives work in other occupations).</li>
+<li>Evidence: impact on natives' wages and employment is usually small, often positive for some groups, especially when migrants complement local skills; some competition and wage pressure on low-skilled natives, especially in the short term.</li>
+</ul>
+<h3>Sending countries</h3>
+<ul>
+<li>Working-age adults leave: labor supply falls; shortages in some sectors (agriculture, services); higher wages for those who stay. Remittances can finance new activities (small factory, shop, better farming technology) and create jobs.</li>
+</ul>
+<div class="box def"><b class="lab">BRAIN DRAIN</b>Emigration of highly educated or highly skilled workers (nurses, doctors, engineers, professors, IT specialists, teachers) whose skills are scarce at home; the country may struggle to provide public services or build strategic sectors.</div>
+<ul>
+<li><b>Example:</b> health sector. Low-income countries train nurses and doctors who emigrate for better wages and conditions, leaving hospitals and clinics understaffed. International codes of practice regulate recruitment from countries with severe health-worker shortages; pull factors remain strong.</li>
+</ul>
+<div class="box def"><b class="lab">BRAIN CIRCULATION</b>Skilled migrants do not simply disappear: they send remittances, visit, share knowledge with colleagues, belong to professional networks; some return with skills and <b>social capital</b> (connections that facilitate professional development). Their presence abroad helps younger professionals find training and jobs (someone to host them or inform them).</div>
+<ul>
+<li>India and China actively harness skilled diasporas, e.g., in tech: incentives to return, support for diaspora networks, joint ventures and investments. Similar strategies are discussed in African countries.</li>
+<li>Not always negative. A very small country with few trained doctors that lose many of them without incentives to return or stay engaged = very negative short-term impact on the health system. A positive cycle (skills upgrading and circulation instead of losses) needs: expanded training; fair recruitment agreements with destination countries; support for the diaspora to invest and share knowledge.</li>
+</ul>
+<h3>Structural change</h3>
+<ul>
+<li>Migration interacts with urbanization, the shift from agriculture to industry and services, and integration in global value chains and production networks.</li>
+<li>Rural-urban and international migration go hand in hand (village, city, then abroad). Remittances to rural areas fund agricultural mechanization, which reduces labor demand and creates more pressure to move; migrants in cities create demand for goods and services, which generates jobs for new migrants.</li>
+</ul>
+
+<!-- 4 -->
+<h2 id="s4">4. Social development</h2>
+<div class="box def"><b class="lab">SOCIAL REMITTANCES (Peggy Levitt)</b>The ideas, behaviors, identities and social capital that flow from migrant-receiving societies back to migrant-sending communities.</div>
+<ul>
+<li>Migrants talk at home not only about wages but about how couples share housework, how schools and hospitals work, civil society and volunteering, protest, how women are treated at work, how LGBTQ people are part of society. Gradually shifts expectations and norms in origin communities.</li>
+</ul>
+<h3>Gender and family</h3>
+<ul>
+<li>Traditionally men migrated and left wives and children behind: women become de facto heads of household (manage everyday life, budgets, authorities, how remittances are spent, small businesses). More economic and decision-making power, but a heavy burden of unpaid care work and emotional stress.</li>
+<li><b>Feminization</b> of some flows: women now equally present in global migration; many in care and domestic work. Working for a private household = the most important employment sector for migrants in high-income countries.</li>
+</ul>
+<div class="box def"><b class="lab">GLOBAL CARE CHAIN</b>Care work redistributed across borders. <b>Example:</b> a woman from the Philippines cares for an elderly person in Italy while someone else back in the Philippines looks after her children. Raises questions about the rights and well-being of migrant care workers and about power and agency at global level.</div>
+<h3>Children left behind</h3>
+<ul>
+<li>Positive: remittances pay schooling, nutrition, healthcare. Negative: one or both parents absent for long periods; outcomes vary: some children become more independent and resilient, others have emotional or behavioral problems.</li>
+<li>Depends on: care available at home; quality of communication with the parent abroad; stability of the migration project; community support in destination and origin.</li>
+</ul>
+<h3>Public arenas and receiving societies</h3>
+<ul>
+<li>Ideas sent back: daughters as well as sons should go to school and university; less tolerance of bribes and poor treatment in bureaucracies; participation in community organizations, unions, NGOs.</li>
+<li>Flows go both ways (also shape receiving countries). Migrants may romanticize their own culture or face racism and exploitation abroad, which reinforces defensive attitudes; some practices brought back may be seen as threatening by families at home.</li>
+<li>Receiving societies: neighborhoods, schools, workplaces become more ethnically, linguistically, religiously mixed: cultural innovation (food, music, languages, ways of thinking), but also tensions and conflict, especially with economic insecurity or political manipulation.</li>
+</ul>
+<div class="stats">
+<div class="stat r"><div class="n">~2/3</div><div class="l">of Europeans overestimate the share of non-EU nationals (Eurobarometer)</div></div>
+<div class="stat a"><div class="n">5 : 1</div><div class="l">people think there are about five migrants for every real one (Ipsos)</div></div>
+</div>
+<ul>
+<li>Misperceptions feed fears and political attitudes out of proportion with reality: keep figures and complexity in mind.</li>
+</ul>
+
+<!-- 5 -->
+<h2 id="s5">5. Political development</h2>
+<div class="box def"><b class="lab">POLITICAL REMITTANCES</b>The ways in which migrants transfer political ideas, values, norms and behaviors across borders. <b>Example:</b> someone from an authoritarian or semi-authoritarian country moves to a democracy (competitive elections, vibrant civil society, free media, culture of petitioning and protest) and adopts new views of what is acceptable from politicians and which rights to expect; ideas travel through calls, visits, donations to political campaigns.</div>
+<h3>Remittances and democracy in origin countries</h3>
+<ul>
+<li>Less dependence on clientelistic networks and state patronage: a household supported by a relative abroad is freer to back the opposition or demand better governance than one living on a politician's or party's money.</li>
+<li>Studies of autocratic regimes between the 1970s and 2000s: higher remittances = higher probability of democratic transition in certain party-based dictatorships, partly because remittances undermined the regime's ability to buy support.</li>
+<li>Remittances and diasporas fund opposition movements and civil society: independent media, NGOs, protest campaigns, opposition parties.</li>
+<li><b>Opposite effect:</b> if remittances let households exit from the state (private schools, security, healthcare), they may disengage and push less for public services and reforms. The political effects are context-dependent.</li>
+</ul>
+<h3>External voting and diaspora engagement</h3>
+<ul>
+<li>Many countries let citizens abroad vote in national elections, sometimes for special <b>diaspora constituencies</b> (representatives elected to represent migrant communities based abroad). <b>Italy does so.</b></li>
+<li>Diaspora ministries and conferences; diaspora members invited to invest or advise on policy.</li>
+<li>Gives migrants a voice but creates tension with residents, who feel that people who do not live with the consequences of policy should not influence it. Open question: right and opportunity to keep deciding the fate of a country you left but whose citizenship you hold?</li>
+</ul>
+<h3>Receiving countries</h3>
+<ul>
+<li>Migration = a major political issue (jobs, welfare, culture, security). In Europe and North America anti-immigration parties gained support and mainstream parties moved to tougher rhetoric and policies.</li>
+<li>Many Europeans think migration levels are too high and badly managed. Eurobarometer: about 2/3 overestimate the share of non-EU nationals, only about a third feel well informed about migration and integration. Another survey: large shares wrongly think most migrants are irregular, although irregular migrants are a minority. Politically powerful whatever their accuracy.</li>
+<li>Policies: stricter visa regimes, offshoring of asylum procedures, cuts to social benefits. They reduce migrants' ability to send remittances, visit home and exercise political rights, so they affect migrants' positive effect on origin countries.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Migration and development are entangled with political conflict. In origin countries migration and remittances can open political space or let some citizens opt out; in destination countries they can feed polarization and new parties, but also movements for inclusion and anti-racism.</div>
+
+<!-- 6 -->
+<h2 id="s6">6. Case studies</h2>
+<div class="stats">
+<div class="stat g"><div class="n">US$63.3bn</div><div class="l">Mexico, 2023 (record); ~US$64.7bn in 2024</div></div>
+<div class="stat a"><div class="n">US$38.34bn</div><div class="l">Philippines, 2024 (record, +3% on 2023)</div></div>
+<div class="stat"><div class="n">27%</div><div class="l">Nepal, share of GDP, 2023</div></div>
+<div class="stat r"><div class="n">~38%</div><div class="l">Tajikistan, share of GDP, 2023</div></div>
+</div>
+<h3>Mexico–United States corridor</h3>
+<ul>
+<li>One of the world's largest recipients of remittances; larger than many export earnings, several percentage points of GDP.</li>
+<li>Positive: reduces poverty for millions of households; finances education, healthcare, consumption, especially in poorer regions.</li>
+<li>Negative: structural dependence on opportunities in the US: changes in US immigration policy (Trump presidency), US labor markets, exchange rates hit Mexican families and the balance of payments. Reflects structural problems in Mexico's labor market and social protection system.</li>
+</ul>
+<h3>Philippines</h3>
+<ul>
+<li>Large overseas workforce: domestic and care work, nursing, seafaring, services. Remittances = roughly 8% of GDP and about 7% of gross national income (central bank data).</li>
+<li>Migration woven into household strategies and national planning: education, employment and migration planned as a package (nursing degree, work in the Gulf or Europe, send money to siblings and parents). The state manages labor emigration: training programs, bilateral agreements, support services.</li>
+<li>Double-edged. Positive: reduces poverty, provides foreign exchange, empowers women with their own income. Negative: exposure to shocks in destination countries; departure of skilled workers (nurses) strains public services; global care chains raise questions about children and elderly left behind.</li>
+</ul>
+<h3>Small remittance-dependent countries: Nepal and Tajikistan</h3>
+<ul>
+<li>Among the highest ratios in the world: economies "almost powered by migration". Finance consumption and investment, stabilize the balance of payments.</li>
+<li>Dependency on a few destinations (Russia, Gulf States) and on low-skilled, sometimes precarious jobs. Geopolitical tension (Russia's aggression against Ukraine, sanctions), recessions, policy changes reducing jobs abroad. Also shortage of young, skilled workers, with effects on the sustainability of the country of origin.</li>
+</ul>
+<div class="box key"><b class="lab">KEY IDEA</b>Migration is embedded in development trajectories, with ambivalent effects: a coping strategy for households or outcome of entrepreneurial spirit, and at the same time a structural constraint; also an opportunity to build a more inclusive economy at home.</div>
+
+<!-- 7 -->
+<h2 id="s7">7. Synthesis</h2>
+<ul>
+<li><b>Scale and perception:</b> hundreds of millions of migrants, over 100 million forcibly displaced; yet about 3.7% of the world population is an international migrant: most people never migrate. Migration is disproportionately visible in politics and media; publics are led to overestimate numbers, sometimes for political purposes, and see migration as less controlled than it is.</li>
+<li><b>Channels:</b> people, ideas, money. Remittances to low- and middle-income countries exceed FDI and, in some countries, aid; social and political remittances reshape family life and political engagement.</li>
+</ul>
+<div class="box ex"><b class="lab">MIGRATION SUPPORTS DEVELOPMENT WHEN</b>migrants' rights are protected; remittances are invested productively and not lost to high fees or corruption; origin countries avoid excessive brain drain; destination countries manage diversity in ways that reduce discrimination and xenophobia.</div>
+<div class="box warn"><b class="lab">MIGRATION UNDERMINES DEVELOPMENT WHEN</b>health and education systems are hollowed out by emigration; remittances fuel inequality and unsustainable consumption; political backlash in destination countries leads to rights violations and international tension.</div>
+<div class="box key"><b class="lab">TAKEAWAY</b>Migration is a powerful force: depending on how it is governed and on the opportunities offered by context and communities, it can build more inclusive societies or deepen existing inequalities and conflicts. Governance is really important.</div>
+
+
+<nav class="pager" aria-label="Lecture navigation">
+<a class="pg prev" href="SOCIOLOGY%203.1%20%28B%29%20Introduction%20to%20the%20course.html"><small>Back to the previous section</small><b>Section 1</b><span>Introduction to the course</span></a>
+<a class="pg home" href="../../index.html"><small>Back to</small><b>Lecture index</b></a>
+<a class="pg next" href="SOCIOLOGY%203.3%20%28B%29%20Remittances.html"><small>Next section</small><b>Go to Section 3</b><span>Remittances</span></a>
+</nav>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+</div>
+<script>
+(function(){
+  var h2s=[].slice.call(document.querySelectorAll('h2[id]'));
+  h2s.forEach(function(h){
+    var m=h.textContent.trim().match(/^(\d+)\.\s*(.*)$/);
+    if(!m)return;
+    h.innerHTML='<span class="hn">'+m[1]+'</span><span>'+m[2]+'</span>';
+  });
+  var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  var top=document.getElementById('top');
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    prog.style.width=(max>0?scrollY/max*100:0)+'%';
+    top.classList.toggle('on',scrollY>700);
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>

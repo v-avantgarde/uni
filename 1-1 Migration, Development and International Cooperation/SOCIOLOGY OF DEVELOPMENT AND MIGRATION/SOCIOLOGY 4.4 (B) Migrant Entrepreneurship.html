@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrant Entrepreneurship – Unit 4, Section 4</title>
+<style>
+:root{color-scheme:dark;--bg:#050918;--ink:#e4ebff;--strong:#fff;--muted:#8999c0;--line:rgba(255,255,255,.12);
+--blue:88,140,238;--sky:118,190,240;--cyan:56,192,226;--indigo:108,120,240;--violet:160,148,238}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 10% -6%,rgba(40,92,232,.34),transparent 62%),radial-gradient(800px 520px at 98% 2%,rgba(56,192,226,.18),transparent 60%),radial-gradient(760px 600px at 50% 112%,rgba(108,120,240,.16),transparent 60%);background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:30px 16px 110px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:10px}
+.gt{background:linear-gradient(90deg,rgb(var(--sky)),rgb(var(--blue)) 55%,rgb(var(--indigo)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,rgb(var(--cyan)),rgb(var(--blue)),rgb(var(--indigo)));box-shadow:0 0 14px rgba(var(--blue),.7)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:40px 36px 34px;margin-bottom:22px;border:1px solid var(--line);
+background:linear-gradient(135deg,rgba(32,70,180,.6),rgba(9,19,60,.85) 55%,rgba(50,56,172,.46))}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(var(--cyan),.34),transparent 68%)}
+.hero::after{content:"";position:absolute;left:-70px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(var(--indigo),.3),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+h1.title{margin:0 0 26px;font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.15;font-weight:900;letter-spacing:.015em;color:var(--strong)}
+h1.title .num{display:inline-block;margin-right:.22em;filter:drop-shadow(0 0 16px rgba(var(--sky),.45))}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-block;border-radius:999px;padding:6px 16px;font-size:.92rem;font-weight:600;color:var(--strong);
+background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+
+/* CONTENTS */
+.toc{border-radius:30px;padding:20px 20px 18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%)}
+.toc>b{display:block;margin:0 6px 12px;font-size:1.05rem;font-weight:800;color:rgb(var(--sky))}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;counter-reset:c}
+.toc li{margin:0;counter-increment:c}
+.toc a{display:flex;align-items:center;gap:12px;height:100%;padding:9px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid transparent;line-height:1.35;font-size:.96rem;transition:.2s}
+.toc a::before{content:counter(c);flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:.82rem;font-weight:800;background:rgba(var(--blue),.25);color:rgb(var(--sky));transition:.2s}
+.toc a:hover{background:rgba(var(--blue),.2);border-color:rgba(var(--blue),.55);transform:translateX(4px)}
+.toc a:hover::before{background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));color:#06102a}
+
+/* HEADINGS */
+h2{display:flex;align-items:center;gap:16px;scroll-margin-top:20px;font-size:1.38rem;line-height:1.3;margin:54px 0 18px;padding:13px 20px 13px 14px;color:var(--strong);font-weight:800;border-radius:26px;
+background:linear-gradient(120deg,rgba(var(--blue),.3),rgba(var(--indigo),.1) 72%);border:1px solid rgba(var(--blue),.4);box-shadow:0 12px 34px rgba(var(--blue),.12)}
+h2 .hn{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:1.2rem;font-weight:900;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)) 60%,rgb(var(--indigo)));box-shadow:0 8px 22px rgba(var(--blue),.4)}
+h3{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin:32px 0 10px;color:var(--strong);font-weight:700}
+h3::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:linear-gradient(135deg,rgb(var(--cyan)),rgb(var(--indigo)));box-shadow:0 0 12px rgba(var(--cyan),.6)}
+h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sky),.45),transparent)}
+p{margin:10px 0}
+ul{margin:8px 0 12px;padding-left:24px}
+li{margin:6px 0}
+li::marker{color:rgb(var(--sky))}
+b{font-weight:700;color:#f2f6ff}
+
+/* BOXES */
+.box{--m:var(--blue);position:relative;overflow:hidden;border-radius:24px;padding:20px 22px 18px;margin:20px 0;line-height:1.6;border:1px solid rgba(var(--m),.45);
+background:linear-gradient(165deg,rgba(var(--m),.2),rgba(var(--m),.04) 62%);transition:box-shadow .25s,transform .25s}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.1))}
+.box:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(var(--m),.18)}
+.box .lab{display:block;width:fit-content;margin:0 0 10px;padding:3px 13px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:#06102a;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.7))}
+.def{--m:88,140,238}
+.key{--m:56,192,226}
+.ex{--m:108,120,240}
+.quote{--m:160,148,238;font-style:italic} .quote .lab{font-style:normal}
+.warn{--m:146,110,238}
+.who{--m:100,178,238}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.stat{--a:var(--sky);--b:var(--blue);border-radius:22px;padding:16px 12px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);transition:.25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(var(--b),.6);box-shadow:0 14px 34px rgba(var(--b),.2)}
+.stat.g{--a:var(--cyan);--b:var(--sky)} .stat.a{--a:var(--sky);--b:var(--indigo)} .stat.p{--a:var(--violet);--b:var(--indigo)} .stat.r{--a:var(--violet);--b:var(--blue)}
+.stat .n{font-size:1.7rem;font-weight:800;line-height:1.15;background:linear-gradient(90deg,rgb(var(--a)),rgb(var(--b)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.35}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line);margin:18px 0;background:rgba(255,255,255,.03)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem;line-height:1.5}
+th{background:linear-gradient(90deg,rgb(var(--blue)),rgb(var(--indigo)) 65%,rgb(var(--sky)));color:#06102a;text-align:left;padding:11px 14px;font-weight:800}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;transition:background .2s}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+tr:hover td{background:rgba(var(--blue),.13)}
+td:first-child{font-weight:700;color:rgb(var(--sky));max-width:240px}
+@media (max-width:620px){td:first-child{white-space:normal}}
+
+/* TIMELINE (if used) */
+.tl{border-left:3px solid rgba(var(--blue),.35);margin:16px 0 16px 10px;padding-left:20px;font-size:.96rem}
+.tl div{margin:10px 0;position:relative;background:rgba(255,255,255,.045);border-radius:16px;padding:9px 14px;transition:.2s}
+.tl div:hover{background:rgba(var(--blue),.16);transform:translateX(4px)}
+.tl div::before{content:"";position:absolute;left:-29px;top:14px;width:13px;height:13px;border-radius:50%;background:rgb(var(--sky));border:3px solid var(--bg)}
+.tl b{color:rgb(var(--sky));margin-right:4px}
+
+/* PAGER */
+.pager{display:grid;grid-template-columns:1.35fr .8fr 1.5fr;gap:14px;margin-top:64px}
+.pg{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:20px 24px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));transition:transform .25s,box-shadow .25s,border-color .25s}
+.pg small{font-size:.82rem;color:var(--muted);font-weight:600}
+.pg b{font-size:1.2rem;font-weight:800;color:var(--strong)}
+.pg span{font-size:.95rem;color:rgb(var(--sky))}
+.pg:hover{transform:translateY(-3px);border-color:rgba(var(--blue),.6);box-shadow:0 16px 40px rgba(var(--blue),.22)}
+.pg.prev::before{content:"‹";position:absolute;right:20px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.3);transition:.25s}
+.pg.prev:hover::before{right:28px;color:#fff}
+.pg.next{align-items:flex-end;text-align:right;border-color:rgba(var(--blue),.5);background:linear-gradient(135deg,rgba(46,90,222,.5),rgba(56,192,226,.2))}
+.pg.next small{color:#cfe0ff}
+.pg.next::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(var(--sky),.28),transparent 68%);pointer-events:none}
+.pg.next::before{content:"›";position:absolute;left:22px;top:50%;transform:translateY(-52%);font-size:3rem;font-weight:300;color:rgba(255,255,255,.5);transition:.25s}
+.pg.next:hover::before{left:30px;color:#fff}
+.top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:800;color:#06102a;background:linear-gradient(135deg,rgb(var(--sky)),rgb(var(--blue)));box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.top.on{opacity:1;pointer-events:auto}
+
+.pager.two{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.pager.two{grid-template-columns:1fr}.hero{padding:28px 20px 24px}.toc ol{grid-template-columns:1fr}.pager{grid-template-columns:1fr}.pg.prev::before{display:none}.pg.next{align-items:flex-start;text-align:left}.pg.next::before{display:none}h2{font-size:1.2rem;gap:12px}h2 .hn{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1 class="title"><span class="num gt">4 |</span> SOCIOLOGY OF DEVELOPMENT AND MIGRATION (Unit 4)</h1>
+<div class="meta"><span class="chip">Professor: Simone Baglioni</span><span class="chip">Section 4: Migrant Entrepreneurship</span></div>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">Topic and aims</a></li>
+<li><a href="#s2">Definitions and measurement</a></li>
+<li><a href="#s3">Necessity vs opportunity, solo vs employer</a></li>
+<li><a href="#s4">Measurement cautions</a></li>
+<li><a href="#s5">EU and OECD data</a></li>
+<li><a href="#s6">Theory 1: disadvantage / blocked mobility</a></li>
+<li><a href="#s7">Theory 2: ethnic resources and social capital</a></li>
+<li><a href="#s8">Theory 3: mixed embeddedness</a></li>
+<li><a href="#s9">Theory 4: transnational entrepreneurship</a></li>
+<li><a href="#s10">Platform work</a></li>
+<li><a href="#s11">Outcomes: positive and negative</a></li>
+<li><a href="#s12">Policy supports</a></li>
+<li><a href="#s13">Recap</a></li>
+</ol></div>
+
+<!-- 1 -->
+<h2 id="s1">1. Topic and aims</h2>
+<div class="box def"><b class="lab">MIGRANT ENTREPRENEURSHIP</b>People born in another country who start, own or run a business in the country where they now live (restaurants, grocery stores, repair shops, hairdressers, delivery and logistics, construction, care services, increasingly digital services).</div>
+<ul>
+<li>Visibility can mislead. Two quick assumptions: migrants are more entrepreneurial than non-migrants; or migrants are pushed into self-employment because regular jobs are harder to access.</li>
+<li>Three aims: (1) define migrant entrepreneurship and its forms (self-employment vs employer; necessity vs opportunity); (2) explain the major theories (disadvantage / blocked mobility; ethnic resources and social capital; mixed embeddedness; transnational entrepreneurship); (3) use EU and OECD data on scale, sectors, occupations.</li>
+<li>Migrant entrepreneurs are <b>not a single group</b>: they differ by education, language, legal status, time since arrival, gender, ethnicity, access to economic resources (family savings), family responsibilities.</li>
+</ul>
+<div class="box key"><b class="lab">BIG QUESTION</b>Not whether migrants are more entrepreneurial, but under what conditions different migrants become entrepreneurs, in what sectors, with what outcomes.</div>
+
+<!-- 2 -->
+<h2 id="s2">2. Definitions and measurement</h2>
+<ul>
+<li>Working definition: a person born outside the country of residence who owns and operates a business there. Other definitions use citizenship, or foreign-born / migration background; datasets differ, which matters for comparisons. Always ask: immigrants defined by birthplace, citizenship, or parents' birthplace or citizenship?</li>
+<li><b>Self-employment</b> is used as a proxy (e.g., Eurostat) but is not the same as a firm. It includes one-person businesses, freelancers, contractors working for one platform or client (gig economy), family businesses, and work that looks like employment but is legally self-employment. It mixes a high-income consultant and a precarious courier.</li>
+<li>Key distinction: does the entrepreneur <b>employ others</b>? Employers have larger economic impact: create jobs, training opportunities, stronger links to local supply chains. Solo self-employment may be a stepping stone or a long survival strategy.</li>
+</ul>
+<div class="stat g" style="max-width:260px"><div class="n">~30%</div><div class="l">of self-employed immigrants in the EU have employees, similar to non-immigrants</div></div>
+
+<!-- 3 -->
+<h2 id="s3">3. Necessity vs opportunity, solo vs employer</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Type</th><th>Meaning</th></tr>
+<tr><td>Necessity entrepreneurship</td><td>Starting a business because decent employment options are limited: high unemployment, discrimination, credential barriers, no stable decent jobs (needs-led)</td></tr>
+<tr><td>Opportunity entrepreneurship</td><td>Starting because you spot a market gap, have a scalable idea, or want independence, growth, innovation</td></tr>
+</table></div>
+<ul>
+<li>In real life motivations are mixed: pushed by barriers and pulled by opportunity at the same time.</li>
+</ul>
+<h3>Mental map: two axes, four patterns</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Example</th></tr>
+<tr><td>Necessity + solo</td><td>Survival self-employment</td></tr>
+<tr><td>Necessity + employer</td><td>Small businesses employing family or a few workers</td></tr>
+<tr><td>Opportunity + solo</td><td>High-skilled freelance, consulting, digital services</td></tr>
+<tr><td>Opportunity + employer</td><td>Largest ventures, scale-ups; rational decision led by passion, competence, resources; generates further employment</td></tr>
+</table></div>
+<ul>
+<li>Theories help explain which quadrant becomes common and under which conditions.</li>
+</ul>
+
+<!-- 4 -->
+<h2 id="s4">4. Measurement cautions</h2>
+<ul>
+<li>Self-employment captures <b>activity</b>, not always innovation or capacity to disrupt a market; shows who works for themselves, not who creates a high-growth company.</li>
+<li><b>Informality</b> is often missing: undeclared work, cash-only business, informally employing relatives, operating without required licenses; more likely when regulation is complex or legal status uncertain.</li>
+<li><b>Sector</b> matters: low entry costs, more self-employment; high licensing barriers (medicine, law), lower or delayed migrant entrepreneurship.</li>
+<li><b>Country and city context</b> matters: welfare state design, labor market segmentation (revise the earlier lectures), business regulation, discrimination, urban demand. Hence the influence of mixed embeddedness: analyze group and individual resources <b>and</b> opportunity structures.</li>
+</ul>
+
+<!-- 5 -->
+<h2 id="s5">5. EU and OECD data</h2>
+<p>Main source: OECD-EU report <b>"The Missing Entrepreneurs"</b> (available on Moodle, to be used in class), plus Eurostat.</p>
+<div class="stats">
+<div class="stat"><div class="n">10.4%</div><div class="l">non-EU immigrants self-employed in the EU, 2024 (vs 13% of non-immigrants: difference not statistically significant)</div></div>
+<div class="stat a"><div class="n">2% to 4%</div><div class="l">self-employed born in another EU state, 2013 to 2022</div></div>
+<div class="stat a"><div class="n">5% to 8%</div><div class="l">self-employed born outside the EU, 2013 to 2022</div></div>
+<div class="stat g"><div class="n">+20%</div><div class="l">share of immigrants who are self-employed, 2022 vs 2013</div></div>
+<div class="stat g"><div class="n">~30%</div><div class="l">self-employed immigrants with at least one employee, 2022 (same as non-immigrants)</div></div>
+<div class="stat p"><div class="n">60%</div><div class="l">of German unicorns (valued over $1 billion) have at least one immigrant founder</div></div>
+</div>
+<ul>
+<li>Over the decade the immigrant share among the self-employed has <b>nearly doubled</b>: the trend is real.</li>
+<li>Non-EU-born immigrants slightly more likely to employ others than those born in another EU state. So immigrants are not simply solo; a substantial minority are employers.</li>
+<li><b>Sectors</b>: self-employed immigrants work in similar sectors to non-immigrants overall; some concentration but not only a few "ethnic" sectors (food, retail). Non-EU-born show higher self-employment in wholesale and food services, transportation and storage, education (vs EU-born immigrants).</li>
+<li><b>Occupations</b>: self-employed immigrants, especially non-EU-born, more often in service and sales occupations than non-immigrants. Migrant entrepreneurship also includes professional work, logistics, education services.</li>
+<li><b>Labor market context</b> (Eurostat, 2014-2024): non-EU citizens consistently more exposed to temporary contracts than nationals and intra-EU immigrants: almost double. Does not automatically cause entrepreneurship, but insecurity in standard employment can make self-employment an alternative, sometimes good, sometimes risky.</li>
+<li>The German unicorn figure is not about all immigrant entrepreneurs, but shows a high-growth segment exists.</li>
+</ul>
+
+<!-- 6 -->
+<h2 id="s6">6. Theory 1: disadvantage / blocked mobility</h2>
+<p>No single theory explains everything; four approaches, each highlights specific mechanisms.</p>
+<div class="box def"><b class="lab">DISADVANTAGE / BLOCKED MOBILITY</b>Some migrants turn to self-employment because access to stable, well-paid, decent employment is limited: discrimination in hiring, language barriers, lack of networks in the host labor market, credential recognition. The OECD-EU report says these barriers can weigh more on immigrants than on citizens; language limits access to networks (important for jobs and for creating businesses); credential problems block licenses: a chain of barriers.</div>
+<h3>Mechanisms</h3>
+<ul>
+<li><b>Labor market exclusion</b>: segmented labor markets channel immigrants into unstable or precarious jobs; self-employment can give autonomy, income, status.</li>
+<li><b>Credential barriers</b>: unrecognized qualifications lead migrants to avoid regulated professions and enter sectors with lower formal barriers.</li>
+<li><b>Insecurity-risk trade-off</b>: if employment is insecure anyway (temporary contracts, seasonal work), self-employment may not look riskier (Eurostat temporary-contract data as context).</li>
+</ul>
+<h3>Predictions</h3>
+<ul>
+<li>Higher self-employment among groups with worse employment prospects; concentration in low-barrier, low-capital sectors; more solo self-employment; more informality where regulation is complex or enforcement uneven.</li>
+</ul>
+<div class="box ex"><b class="lab">EXAMPLE</b>An electrician or nurse trained abroad: certification not recognized quickly, so lower-paid jobs first; self-employment becomes a path to use their skills, maybe informally at first, then formally once local certification is achieved; it can grow into something that generates income for the wider community.</div>
+<div class="box warn"><b class="lab">LIMIT</b>If disadvantage were the full explanation, migrant entrepreneurs would be trapped in marginal low-growth niches. Evidence says otherwise (30% employers; German unicorns). Need other mechanisms: resources, networks, market opportunities.</div>
+
+<!-- 7 -->
+<h2 id="s7">7. Theory 2: ethnic resources and social capital</h2>
+<ul>
+<li>Migrants may have <b>distinctive resources</b>: dense community networks (cf. diaspora lectures), trust based on common belonging, shared language, customer knowledge, community financing. A framework of opportunity structures, group characteristics and strategies: ethnic groups adapt to resources in their environment.</li>
+<li><b>Social capital</b> = relational resources: trust, information, access to economic resources created by social interaction; instrumental to business.</li>
+<li>New to a country, with limited networks with locals, you use <b>co-ethnic networks</b> as a bridge between yourself, your company and a first market, e.g., an <b>enclave market</b>.</li>
+</ul>
+<div class="box def"><b class="lab">ENCLAVE MARKET</b>Serving customers who share language, cultural preferences or specific needs; recruiting workers from the same community. Examples: culturally specific foods, translation and paperwork services, remittance and logistics services, religious-specific products, culturally familiar personal services.</div>
+<ul>
+<li>Predictions: clustering in neighborhoods where the community lives; family labor and intra-community hiring; sectoral concentration where community demand is strong (e.g., a grocery for the community's food culture); starting with limited formal finance via informal lending, family loans, <b>rotating credit</b>.</li>
+<li><b>Caution on "culture"</b>: avoid "this group has an entrepreneurial culture". Literature stresses resource mobilization and structural conditions; hard to separate imported cultural values from post-migration experience. Culture is not destiny: ask what networks exist, what resources circulate, what constraints and opportunities shape strategies.</li>
+<li>Enclave markets are a powerful entry point but can limit growth: saturated demand, intense competition, thin margins, narrow customer base. Hence <b>breaking out</b>: moving to mainstream markets, higher-value segments, new sectors.</li>
+</ul>
+
+<!-- 8 -->
+<h2 id="s8">8. Theory 3: mixed embeddedness</h2>
+<ul>
+<li>Widely used in European research; avoids one-sided explanations. Entrepreneurship is shaped by (1) embeddedness in <b>social networks</b> and (2) embeddedness in the <b>socio-economic and political-institutional environment</b> (regulation, labor market characteristics, other opportunity structures).</li>
+</ul>
+<div class="box quote"><b class="lab">Rath and Kloosterman</b>The prospects of immigrant entrepreneurs can only be understood by considering both their embeddedness in migrant networks and their embeddedness in the broader socio-economic and political institutional environment.</div>
+<ul>
+<li>Combining social and institutional embeddedness through the concept of <b>opportunity structure</b>: shaped by technology, cost of production factors, demand, and the institutional framework (immigration policies, policies on businesses or specific sectors, banking system, access to credit).</li>
+<li>Opportunity structure = how contexts open or close opportunities: open or closed markets; growing economy or recession; how you access credit and suppliers. Markets assessed by <b>accessibility</b> (barriers) and <b>growth potential</b>.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<tr><th>Zone</th><th>Features</th></tr>
+<tr><td>Low barrier, low growth</td><td>Small retail, basic services, highly competitive local markets; accessible to newcomers but hard to scale</td></tr>
+<tr><td>Low barrier, high growth</td><td>Some digital services, niche products with scalable demand, some logistics niches; accessible and scalable</td></tr>
+<tr><td>High barrier, low growth</td><td>Regulated or credentialed sectors with limited expansion; hard to enter, not rewarding (tend to be avoided)</td></tr>
+<tr><td>High barrier, high growth</td><td>Regulated professional services with high demand, innovation-driven initiatives; hard to enter, potentially high returns</td></tr>
+</table></div>
+<ul>
+<li>Migrant entrepreneurs distribute across the zones depending on skills, networks, resources, local demand, regulation and licensing, discrimination, access to finance.</li>
+<li>Link to EU data: significant and growing immigrant self-employment, employers at the same rate as non-immigrants, sector patterns not separate from non-immigrants (concentration, but not extreme): migrants are not locked into one sector; they respond to openings set by institutions and market demand.</li>
+<li><b>Licensing example</b>: where a license needs local certification, even a highly skilled migrant may temporarily move to a low-barrier sector; in a country with faster credential recognition or a less regulated sector, the same person may enter a high-barrier, high-reward market. Same group characteristics, different outcomes under different institutional contexts.</li>
+<li><b>Breakout</b> depends on access to finance, hiring beyond family networks, formalization and compliance capacity, language skills for broader customers, a wider opportunity structure.</li>
+<li><b>Informality</b>: Rath and Kloosterman link certain markets (saturated, low-margin), competitive pressure and regulatory context to informal economic practices.</li>
+</ul>
+<div class="box warn"><b class="lab">EXERCISE</b>Take a migrant-owned business in your city: What market? Low or high barrier? Depends on local walk-in customers or could it scale? Which regulations (licenses, inspections, taxes)? Which networks (family labor, community customers, suppliers)? That is mixed embeddedness thinking.</div>
+
+<!-- 9 -->
+<h2 id="s9">9. Theory 4: transnational entrepreneurship</h2>
+<div class="box def"><b class="lab">TRANSNATIONAL ENTREPRENEURSHIP</b>Ventures pursued while relying on the exploitation of social and economic resources in more than one country (business relying on resources, networks or markets in more than one country).</div>
+<ul>
+<li>Examples: importing specialized goods from the origin country for diaspora and mainstream consumers; exporting from the destination back to the origin market; using cross-border family networks for staffing, supply chains, investment; serving customers in several countries through digital platforms.</li>
+<li>A route out of saturated local enclave markets (cross-border trade raises margins or differentiates; a strategy open to any company). Digital communication, cheaper logistics, online platforms make coordination easier: the opportunity structure can be <b>transnational</b>, not only local.</li>
+<li>Compatible with mixed embeddedness: embedded in social networks across borders (the life of migrants), in the destination's institutional context, and interacting with origin-country institutions or the global market. It often <b>extends</b> mixed embeddedness rather than replacing it.</li>
+</ul>
+
+<!-- 10 -->
+<h2 id="s10">10. Platform work</h2>
+<ul>
+<li>Theories predate the platform economy. Platforms create low-barrier openings: freelance gig platforms, food delivery, ride-hailing, home services marketplaces, online retail marketplaces; quick entry, no storefront, little capital, platforms handle payment and customer acquisition.</li>
+<li>But also <b>precarious self-employment</b>: platforms can inflate self-employment even with limited autonomy, unstable income, algorithmic control; some look like entrepreneurship, others like disguised paid labor.</li>
+<li>Analytical move: treat platform entrepreneurship as another case of mixed embeddedness; opportunity structure set partly by platform rules and institutional context (labor law, tax enforcement, social protection).</li>
+</ul>
+
+<!-- 11 -->
+<h2 id="s11">11. Outcomes: positive and negative</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Positive</th><th>Negative</th></tr>
+<tr><td>Economic incorporation and mobility: income, autonomy, sometimes upward mobility (low-margin to higher-value segments)</td><td>Low margins and long hours: saturated low-barrier markets, family labor, thin profits</td></tr>
+<tr><td>Job creation: ~30% of self-employed immigrants in the EU have employees</td><td>Exploitation risk: informal employment, underpayment, within or beyond ethnic communities</td></tr>
+<tr><td>Urban revitalization: fill vacant shops, extend opening hours, diversify local services</td><td>Lock-in and limited mobility: narrow customers, capital and compliance capacity hard to obtain, discrimination limits mainstream expansion</td></tr>
+<tr><td>Innovation and high growth: 60% of German unicorns with at least one immigrant founder</td><td>Regulatory vulnerability: gray areas (licensing, taxes, informal labor) expose to crackdowns, fines, sudden loss of livelihood</td></tr>
+</table></div>
+<ul>
+<li>Mixed embeddedness: outcomes shaped by networks and institutions, not just individual choices.</li>
+</ul>
+
+<!-- 12 -->
+<h2 id="s12">12. Policy supports</h2>
+<ul>
+<li>Inclusive entrepreneurship research: <b>one-size-fits-all policies don't work</b> (migrant entrepreneurs are not homogeneous). Supports that often matter:</li>
+<li><b>Credential recognition and bridging</b>: faster recognition or bridging programs enable entry into higher-value entrepreneurship;</li>
+<li><b>language and business training integrated</b> with local market knowledge, compliance, networks leading to customers and suppliers;</li>
+<li><b>access to finance</b>: lack of collateral or credit history; addressing it enables breakout to higher-margin sectors;</li>
+<li><b>mentoring and network expansion</b>: bridges beyond enclave markets help scale up;</li>
+<li><b>smart regulation</b>: overcomplex rules push people into informality; clear compliance pathways increase formalization and stability.</li>
+</ul>
+<div class="box warn"><b class="lab">CAUTION</b>Do not treat migrant entrepreneurship as a magic solution to economic inclusion: it can be empowering but can also reflect the absence of decent employment (cf. higher temporary-contract shares among non-EU citizens).</div>
+
+<!-- 13 -->
+<h2 id="s13">13. Recap</h2>
+<div class="box key"><b class="lab">KEY POINTS</b>
+<ul>
+<li>Migrant entrepreneurship is often measured as self-employment, which covers very different realities; key distinctions: employers vs not; necessity vs opportunity;</li>
+<li>data (recap): about 10% of all self-employed were immigrants in 2024; the immigrant share has nearly doubled over the decade; about 30% have employees, similar to non-immigrants; higher representation in service and sales and in wholesale, food services, transportation and storage for non-EU-born;</li>
+<li>disadvantage / blocked mobility = adaptation to barriers (credential recognition, labor market segmentation);</li>
+<li>ethnic resources / social capital = networks, trust, family labor, community finance, within the limits of community opportunities; beware simplistic cultural explanations;</li>
+<li>mixed embeddedness = social networks plus institutional and market environment, creating opportunity structures;</li>
+<li>transnational entrepreneurship = cross-border ties and resources spanning more than one country; migrants at the junction between origin and residence countries, connecting information and social capital.</li>
+</ul>
+<b>One sentence to remember:</b> migrant entrepreneurship is best explained not by a single cause but by the interaction between people's resources, their networks, and the opportunity structures created by markets and institutions.</div>
+
+<nav class="pager" aria-label="Lecture navigation">
+<a class="pg prev" href="SOCIOLOGY%204.3%20%28B%29%20Trafficking%20and%20Smuggling.html"><small>Back to the previous section</small><b>Section 3</b><span>Trafficking and Smuggling</span></a>
+<a class="pg home" href="../../index.html"><small>Back to</small><b>Lecture index</b></a>
+<a class="pg next" href="SOCIOLOGY%204.5%20%28B%29%20Migration%20and%20Colonialism.html"><small>Next section</small><b>Go to Section 5</b><span>Migration and Colonialism</span></a>
+</nav>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+
+</div>
+<script>
+(function(){
+  var h2s=[].slice.call(document.querySelectorAll('h2[id]'));
+  h2s.forEach(function(h){
+    var m=h.textContent.trim().match(/^(\d+)\.\s*(.*)$/);
+    if(!m)return;
+    h.innerHTML='<span class="hn">'+m[1]+'</span><span>'+m[2]+'</span>';
+  });
+  var prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  var top=document.getElementById('top');
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    prog.style.width=(max>0?scrollY/max*100:0)+'%';
+    top.classList.toggle('on',scrollY>700);
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>

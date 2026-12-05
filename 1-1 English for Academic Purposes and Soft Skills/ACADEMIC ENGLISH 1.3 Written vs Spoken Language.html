@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic English and Soft Skills – Written and spoken language and their functions</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0818;
+  --panel:#171027;
+  --panel-2:#211638;
+  --ink:#ece4fa;
+  --strong:#fff;
+  --muted:#ad9fc9;
+  --line:rgba(255,255,255,.12);
+  --pink:255,138,200;
+  --violet:176,148,255;
+  --sky:124,196,255;
+  --c-def:176,148,255;
+  --c-key:255,138,200;
+  --c-ex:124,196,255;
+  --c-quote:215,170,255;
+  --c-warn:255,130,165;
+  --c-who:150,170,255;
+  --kw:#e3c4ff;
+  --accent:#c5a5ff;
+  --accent-bg:rgba(84,48,135,.28);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;color:var(--ink);min-height:100vh;
+  font:17px/1.72 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(950px 620px at 9% -8%,rgba(168,85,247,.32),transparent 63%),
+    radial-gradient(850px 600px at 100% 5%,rgba(244,114,182,.23),transparent 61%),
+    radial-gradient(800px 650px at 50% 108%,rgba(96,165,250,.16),transparent 62%),
+    linear-gradient(180deg,#0d0818 0%,#100a1d 55%,#0d0818 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:940px;margin:0 auto;padding:34px 20px 110px}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(var(--pink),.34);color:#fff}
+
+/* HERO */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:36px;padding:42px 38px 34px;margin-bottom:22px;
+  border:1px solid rgba(255,255,255,.15);
+  background:linear-gradient(132deg,rgba(94,40,160,.68),rgba(36,16,72,.84) 54%,rgba(120,36,110,.48));
+  box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 42px rgba(168,85,247,.10),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px);animation:glowDrift 13s ease-in-out infinite alternate}
+.hero::before{right:-105px;top:-145px;width:390px;height:390px;background:radial-gradient(circle,rgba(255,138,200,.38),rgba(176,148,255,.12) 42%,transparent 70%)}
+.hero::after{left:-125px;bottom:-205px;width:390px;height:390px;background:radial-gradient(circle,rgba(124,196,255,.26),rgba(176,148,255,.08) 45%,transparent 70%);animation-delay:-5s}
+@keyframes glowDrift{from{transform:translate3d(0,0,0) scale(.96);opacity:.72}to{transform:translate3d(18px,-12px,0) scale(1.06);opacity:1}}
+h1.title{
+  position:relative;margin:0 0 28px;color:var(--strong);
+  font-size:clamp(1.75rem,4vw,2.65rem);line-height:1.16;font-weight:900;
+  letter-spacing:.018em;text-transform:uppercase;text-wrap:balance;
+  text-shadow:0 4px 26px rgba(0,0,0,.24);
+}
+h1.title span{
+  display:inline-block;margin-right:8px;
+  background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 55%,rgb(var(--sky)));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 15px rgba(255,138,200,.32));
+}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mb{
+  position:relative;overflow:hidden;border-radius:20px;padding:15px 20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.mb small{display:block;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:4px;font-weight:800}
+.mb span{font-size:1.08rem;font-weight:650;color:var(--strong);line-height:1.35}
+
+/* CONTENTS */
+.toc{
+  position:relative;overflow:hidden;border-radius:24px;padding:20px 26px 18px;
+  background:linear-gradient(145deg,rgba(37,23,61,.88),rgba(22,14,39,.88));
+  border:1px solid var(--line);box-shadow:0 16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.toc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 52%,rgb(var(--sky)))}
+.toc b{display:inline-block;color:var(--strong);font-size:1.08rem;letter-spacing:.03em}
+.toc ol{margin:10px 0 2px;padding-left:23px;columns:2;column-gap:34px}
+.toc li{margin:5px 0;break-inside:avoid;padding-left:3px}
+.toc li::marker{color:rgb(var(--pink));font-weight:800}
+.toc a{color:var(--ink);text-decoration:none;transition:color .2s,text-shadow .2s}
+.toc a:hover{color:rgb(var(--sky));text-shadow:0 0 14px rgba(var(--sky),.3)}
+
+/* SECTION HEADINGS */
+h2{
+  position:relative;isolation:isolate;overflow:hidden;
+  font-size:1.62rem;line-height:1.28;margin:64px 0 22px;padding:17px 24px 17px 28px;
+  color:var(--strong);font-weight:850;border-radius:22px;
+  border:1px solid rgba(var(--violet),.32);
+  background:linear-gradient(110deg,rgba(91,52,146,.58),rgba(44,27,73,.78) 58%,rgba(75,35,88,.48));
+  box-shadow:0 12px 34px rgba(0,0,0,.18),0 0 28px rgba(var(--violet),.07),inset 0 1px 0 rgba(255,255,255,.07);
+  scroll-margin-top:24px;
+}
+h2::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,rgb(var(--pink)),rgb(var(--violet)),rgb(var(--sky)));box-shadow:0 0 18px rgba(var(--pink),.35)}
+h2::after{content:"";position:absolute;z-index:-1;right:-60px;top:-90px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(var(--pink),.16),transparent 68%)}
+h3{position:relative;font-size:1.28rem;line-height:1.35;margin:38px 0 10px;padding:0 0 9px;color:var(--strong);font-weight:750;border:0}
+h3::after{content:"";display:block;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 46%,rgb(var(--sky)) 72%,transparent)}
+h3 small{font-weight:400;color:var(--muted);font-size:.88rem}
+h4{font-size:1.04rem;margin:27px 0 7px;color:rgb(var(--sky));font-weight:750;text-shadow:0 0 16px rgba(var(--sky),.12)}
+p{margin:11px 0}
+b{font-weight:650;color:var(--strong)}
+.k{color:var(--kw);font-weight:650}
+.s{color:rgb(var(--sky));font-weight:650}
+.p{color:rgb(var(--pink));font-weight:650}
+
+/* LISTS */
+ul{margin:8px 0 14px;padding-left:27px}
+li{margin:7px 0;padding-left:2px}
+li::marker{color:rgb(var(--pink))}
+li li::marker{color:rgb(var(--sky))}
+
+/* CHIP CLUSTERS */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:11px 0 17px}
+.chips span{
+  --ch:var(--violet);padding:6px 15px;border-radius:999px;font-size:.93rem;font-weight:650;line-height:1.48;
+  color:rgb(var(--ch));background:linear-gradient(145deg,rgba(var(--ch),.16),rgba(var(--ch),.055));
+  border:1px solid rgba(var(--ch),.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 4px 15px rgba(var(--ch),.045);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.chips span:nth-child(3n+2){--ch:var(--sky)}
+.chips span:nth-child(3n){--ch:var(--pink)}
+.chips span:hover{transform:translateY(-2px);border-color:rgba(var(--ch),.62);box-shadow:0 7px 20px rgba(var(--ch),.12)}
+
+/* DEFINITION / EXAMPLE / QUOTE PANELS */
+.box{
+  --c:var(--c-def);position:relative;isolation:isolate;overflow:hidden;
+  border-radius:21px;padding:16px 22px 18px;margin:20px 0;
+  background:linear-gradient(145deg,rgba(var(--c),.145),rgba(255,255,255,.025) 72%);
+  border:1px solid rgba(var(--c),.34);
+  box-shadow:0 10px 28px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.box::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,rgb(var(--c)),rgba(var(--c),.16));box-shadow:0 0 18px rgba(var(--c),.3)}
+.box::after{content:"";position:absolute;z-index:-1;right:-65px;top:-95px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(var(--c),.12),transparent 68%);pointer-events:none}
+.box .lab{display:block;margin:0 0 7px;font-size:.76rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:rgb(var(--c))}
+.box ul{margin:5px 0 0}
+.box li::marker{color:rgb(var(--c))}
+.def{--c:var(--c-def)} .key{--c:var(--c-key)} .ex{--c:var(--c-ex)} .quote{--c:var(--c-quote)} .warn{--c:var(--c-warn)} .who{--c:var(--c-who)}
+.quote .txt{font-style:italic;color:var(--strong)}
+
+/* TABLES */
+.tbl-wrap{
+  overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,.13);margin:19px 0;
+  background:rgba(24,15,42,.86);box-shadow:0 14px 35px rgba(0,0,0,.18),0 0 24px rgba(var(--violet),.045);
+}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:.94rem;line-height:1.58}
+th{background:linear-gradient(100deg,rgba(105,65,161,.88),rgba(67,45,112,.92) 58%,rgba(91,47,105,.88));color:rgb(var(--sky));text-align:left;padding:12px 16px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.1)}
+td{padding:12px 16px;border-top:1px solid rgba(255,255,255,.075);vertical-align:top}
+td:first-child{font-weight:750;color:var(--kw);width:30%}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tbody tr:hover td{background:rgba(var(--violet),.075)}
+
+/* ACCESSIBILITY + SMALL SCREENS */
+a:focus-visible{outline:2px solid rgb(var(--sky));outline-offset:3px;border-radius:5px}
+@media (max-width:700px){
+  .wrap{padding:22px 13px 76px}
+  .hero{padding:29px 22px 24px;border-radius:28px}
+  h1.title{font-size:clamp(1.55rem,7vw,2.1rem);margin-bottom:22px}
+  .meta{grid-template-columns:1fr;gap:10px}
+  .mb{padding:13px 16px}
+  .toc{padding:18px 20px}
+  .toc ol{columns:1;column-gap:0}
+  h2{font-size:1.36rem;padding:15px 18px 15px 22px;margin-top:52px}
+  h3{font-size:1.18rem}
+  .box{padding:14px 17px 16px}
+  .tbl-wrap{border-radius:15px}
+  table{font-size:.9rem}
+  th,td{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <h1 class="title"><span>3 |</span> Introduction to Academic English and Soft Skills</h1>
+  <div class="meta">
+    <div class="mb"><small>Professor</small><span>Michela Canepari</span></div>
+    <div class="mb"><small>Section 3</small><span>The differences between written and spoken language and their functions</span></div>
+  </div>
+</div>
+
+<div class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#s1">Written language</a></li>
+    <li><a href="#s2">Tannen’s model (1993): written language</a></li>
+    <li><a href="#s3">Saussure and Derrida</a></li>
+    <li><a href="#s4">Spoken language</a></li>
+    <li><a href="#s5">Tannen’s model: spoken language</a></li>
+    <li><a href="#s6">Spoken grammar</a></li>
+    <li><a href="#s7">Jakobson’s model of communication</a></li>
+    <li><a href="#s8">Jakobson’s 6 functions of language</a></li>
+    <li><a href="#s9">Halliday’s model: metafunctions</a></li>
+    <li><a href="#s10">Reasons for speaking, writing, listening, reading</a></li>
+    <li><a href="#s11">Text types by dominant metafunction</a></li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Written language</h2>
+
+<h3>History</h3>
+<ul>
+  <li>writing developed late in human history: 32nd century BC, ancient Mesopotamia;</li>
+  <li>essential to preserve knowledge across time and space; basis of historical consciousness: <b>Hegel</b> (philosopher) considered history to begin only when it was written down;</li>
+  <li>printing developed by <b>Gutenberg</b> in the 15th century → writing available to a much larger audience, higher literacy.</li>
+</ul>
+
+<div class="box def"><b class="lab">Writing is a product (Halliday, one of the main linguists of the 20th century)</b>Final result of a process (writing, revising, rewriting, changing); errors, crossings-out and interruptions are invisible to the reader.</div>
+
+<div class="box def"><b class="lab">Writing is not context-bound</b>Writer and reader share neither space nor time (textbooks, articles; letters, postcards, emails, text messages); the writer is distant from the reader and often does not know who the reader will be.
+<ul>
+  <li>no visual contact: no facial expressions, gaze, immediate feedback;</li>
+  <li>avoids deictic expressions (<i>this, here</i>): ambiguous in writing because they presuppose a shared context (acceptable in conversation or in class: <i>“here we see this”</i>).</li>
+</ul></div>
+
+<div class="box def"><b class="lab">Writing is space-bound, static and permanent</b>Latin <i>scripta manent</i>.
+<ul>
+  <li>suited to recording facts, communicating ideas, memory and learning;</li>
+  <li>allows repeated reading and close analysis;</li>
+  <li>promotes careful organization (in creation and decoding); typical: multiple subordination in the same sentence, elaborately balanced syntactic patterns.</li>
+</ul></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Tannen’s model (1993): written language</h2>
+
+<div class="box who"><b class="lab">Who · Deborah Tannen</b>Linguist (conversational analysis, gender differences in communication); categories of her model mainly for academic and scientific prose.</div>
+
+<p>Macrocategories:</p>
+<div class="chips"><span>personal vs impersonal</span><span>implicit vs explicit</span><span>nonverbal and verbal aspects</span><span>lexical differences</span><span>morphosyntactic differences</span></div>
+
+<h3>Personal vs impersonal</h3>
+<ul>
+  <li><span class="s">Focus on message content</span> — no paralinguistic features or personal interaction: the words must carry the full weight of the communication;</li>
+  <li><span class="s">Knowledge learned later in life</span> — vocabulary, grammar and structures acquired through formal education, not intuitively as children acquire speech;</li>
+  <li><span class="s">Detachment from the text</span> — deliberate choice to keep objectivity and minimize personal bias; frequent passive: <i>“The experiment was conducted”</i> rather than <i>“We conducted the experiment”</i>; or inclusive <i>we</i> / <i>the team conducted the experiment</i>;</li>
+  <li><span class="s">Objectivity</span> — more objective, precise, less ambiguous and more logical than speech (time to structure the text); needs careful word choice, precise definitions, logical progression of ideas;</li>
+  <li><span class="s">Reliability and respectability</span> — perceived as more reliable and authoritative than personal opinion; better suited to law and science (exactness, precision, detail, verifiable information);</li>
+  <li><span class="s">Suited to communication over large distances and between strangers</span> — strong limitations on negotiation between writer and reader; excels in asynchronous communication; the text must be self-sufficient and clear (no real-time clarification).</li>
+</ul>
+
+<h3>Implicit vs explicit</h3>
+<ul>
+  <li><span class="s">Autonomous use of language</span> — everything needed for comprehension must be in the text; self-contained; the writer anticipates the reader’s questions;</li>
+  <li><span class="s">Minimal filling in by readers</span> — the writer is explicit; little room for misinterpretation; the reader has no interlocutor and relies only on the text;</li>
+  <li><span class="s">Bias toward literal meaning</span> — need for precision; nuance, irony, metaphor, sarcasm are less prevalent in academic writing and must be handled carefully.</li>
+</ul>
+
+<h3>Nonverbal and verbal aspects</h3>
+<ul>
+  <li><span class="s">Less sound symbolism</span> — in speech, sounds carry meaning (onomatopoeia, vocal tones for irony and sarcasm); in writing meaning is conveyed through words;</li>
+  <li><span class="s">Psychological atmosphere through terms with appropriate connotations</span> — words chosen for denotative (literal) and connotative (associated, emotional) meaning; shapes the reader’s perception and emotional response;</li>
+  <li><span class="s">Grouping of text units signalled by sequencing of words and punctuation</span> — word order, sentence structure, commas, periods, paragraphs (no intonation, pauses, gestures);</li>
+  <li><span class="s">Less memorable</span> — dense, complex forms need more cognitive effort to process and retain than speech (which has repetition, rhythm, direct interaction).</li>
+</ul>
+
+<h3>Lexical differences</h3>
+<ul>
+  <li><span class="s">Richer vocabulary</span> — more variety; longer words; more attributive adjectives; more abstract nouns; more nominalizations;</li>
+  <li><span class="s">Fewer words in proportion to the number of ideas</span> — conciseness (consequence of nominalization); articles and personal pronouns omitted through nominalization; agents omitted through passivization;</li>
+  <li><span class="s">Cohesion established lexically</span> — synonyms, antonyms, repetition of key terms, word families;</li>
+  <li><span class="s">Relatively more precise quantification</span> — specific numbers, units, quantifiers: <i>“approximately 20% of the people said this”</i>; <i>“a majority of instances prove that”</i> (speech: vague language).</li>
+</ul>
+
+<div class="box def"><b class="lab">Nominalization</b>Turning verbs or adjectives into nouns: <i>to decide → decision</i>; <i>important → importance</i>; <i>to allege → allegation</i>; <i>analysis, development, theory</i> instead of <i>to analyze, to develop, to theorize</i>; condenses ideas into denser sentences; no subject, no verb, no tense, so harder to decode.</div>
+
+<h3>Morphosyntactic differences</h3>
+<ul>
+  <li><span class="s">Greater lexical complexity</span>;</li>
+  <li><span class="s">Greater syntactic consistency</span> — adheres to grammatical rules, consistent sentence structure; aids clarity for an absent audience;</li>
+  <li><span class="s">Studied sequencing</span> — order of elements carefully planned: logical flow, clear topic sentences, transitions, conclusions;</li>
+  <li><span class="s">Integrated nature</span> — information packaging: more information packed into an idea unit (embedded clauses, participle phrases, nominalization); higher density of information per sentence, efficient but harder to process.</li>
+</ul>
+
+<div class="box key"><b class="lab">📖 Key takeaway</b><b>Formal written language</b> — highly constructed, explicit, self-sufficient, objective, precise, logical medium; compensates for the absence of real-time interaction and nonverbal cues.</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Saussure and Derrida</h2>
+
+<div class="box who"><b class="lab">Who · Ferdinand de Saussure (Swiss linguist, 1857–1913)</b>His work laid the foundation of much 20th-century linguistics and semiotics; spoken language became the centre of scholarly and philosophical inquiry.</div>
+
+<p>Two sides of the linguistic sign:</p>
+<ul>
+  <li><span class="s">Signifier</span> — form the sign takes: sound image / material aspect (the word <i>tree</i>, the letters T-R-E-E); what we perceive through the senses;</li>
+  <li><span class="s">Signified</span> — concept or meaning the signifier refers to: mental image or idea (large woody plant with trunk, branches, leaves).</li>
+</ul>
+
+<div class="box def"><b class="lab">Arbitrariness of the sign</b>No inherent or natural connection between signifier and signified; based on convention, shared understanding within a linguistic community (<i>tree</i> has different signifiers in different languages).</div>
+
+<div class="box def"><b class="lab">Logocentrism</b>The signifier/signified dichotomy rests on the metaphysics of presence and the privileged status granted to speech since Antiquity.</div>
+<ul>
+  <li>Saussure sees writing as mere representation of speech, but uses examples from writing to explain the sign → unwittingly admits that speech is a form of more generalized writing;</li>
+  <li><b>Derrida</b> (French post-structuralist philosopher, active in the 1970s and 1980s) subverts the hierarchy: speech derives from <i>archi-writing</i> (general idea of writing); reverses the opposition that made speech the positive term and writing the negative one;</li>
+  <li>after Derrida, much more scholarly interest in the written text.</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Spoken language</h2>
+
+<div class="box def"><b class="lab">Speech is a process (Halliday)</b>Created as we speak; the text may change according to the interlocutors’ verbal and nonverbal reactions (e.g. the lecturer notices a student frowning → stops and asks).</div>
+
+<h3>Features</h3>
+<ul>
+  <li>time-bound, dynamic, transient; participants normally present, which affects how an exchange is started, conducted and ended;</li>
+  <li>can rethink an utterance in progress (restart, add a qualification, change subject), but errors cannot be withdrawn (an argument; a wrong exam answer; can be apologized for, not unheard);</li>
+  <li>context-bound: facial expressions, gestures; feedback need not be complete sentences (sounds, noises);</li>
+  <li>vague lexicon (<i>things, stuff, nice</i>); deictic expressions used for effectiveness;</li>
+  <li>lengthy coordinate sentences; written language is more lexically dense (more content words), speech is more intricate (interruptions, false starts, sudden changes of construction).</li>
+</ul>
+
+<h3>Functions</h3>
+<ul>
+  <li>writing = communicates mostly objective content, describes the world;</li>
+  <li>speech = establishes and maintains personal and social relationships, expresses opinions and attitudes;</li>
+  <li>exceptions: text messages and emails (social/personal relationship, “glue”); lectures and conferences (focus on content).</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Tannen’s model: spoken language</h2>
+
+<p>Spontaneous face-to-face conversation. Same macrocategories.</p>
+
+<h3>Personal vs impersonal</h3>
+<ul>
+  <li><span class="s">Interpersonal involvement</span> — priority is connection between participants: build relationships, rapport (topic choice, shared laughter);</li>
+  <li><span class="s">Structures and strategies learned early in life</span> — foundation of linguistic competence, acquired in childhood through informal interaction (writing: learned later);</li>
+  <li><span class="s">Personal intrusion in the text</span> — personal pronouns <i>I, you, we</i>; direct address; shared experiences (immediacy);</li>
+  <li><span class="s">More subjective, less precise, more ambiguous, more emotional</span> — less pressure for precision; clarification can be sought immediately; emotion conveyed by tone, pauses, vocal shifts;</li>
+  <li><span class="s">Immediate and heartfelt</span> — genuine emotion and spontaneity;</li>
+  <li><span class="s">Better suited to social relationships and practical learning</span> — social bonds, informal learning through dialogue, everyday practicalities, conflict resolution;</li>
+  <li><span class="s">Frequent changes resulting from feedback from the receiver</span> — mutual sense-making; back-channel cues (nods, noises, facial expressions); co-construction of meaning (consistent with <i>speech is a process</i>).</li>
+</ul>
+
+<h3>Implicit vs explicit</h3>
+<ul>
+  <li><span class="s">Non-autonomous or local use of language</span> — comprehension depends on immediate context and shared socio-cultural background; much is left unsaid;</li>
+  <li><span class="s">Maximal filling in by listeners</span> — listeners infer meaning and implicit references; requires conversational competence, otherwise communication fails;</li>
+  <li><span class="s">Invites inference</span> — hints, suggestive language, unstated conclusions; conversation = collaborative construction of meaning (writing = one-way transmission).</li>
+</ul>
+
+<h3>Nonverbal and verbal aspects</h3>
+<ul>
+  <li><span class="s">Onomatopoeia and sound symbolism</span> — words imitating sounds (<i>buzz, bang</i>); manipulating sounds to convey emotion or intensity; in writing only indirectly via orthography;</li>
+  <li><span class="s">Psychological atmosphere through intonation</span> — emotional tone, attitude, intent: <i>“Oh, really.”</i> (genuine question) vs <i>“Oh, really?”</i> (sarcastic disbelief);</li>
+  <li><span class="s">Grouping of units signalled by prosody, physical context, gestures, paralinguistic cues</span> — prosody = pitch, loudness, stress, rhythm; gestures, body language; laughs, sighs, pauses; integral parts of communication;</li>
+  <li><span class="s">More redundant</span> — repetition, rephrasing, fillers, multiple examples; gives processing time and compensates for the ephemeral nature of spoken words (can’t be heard twice unless repeated).</li>
+</ul>
+
+<h3>Lexical differences</h3>
+<ul>
+  <li><span class="s">More limited vocabulary</span> — more one-syllable words (listeners must decode immediately); more verbs than adjectives (dynamic events); more concrete nouns;</li>
+  <li><span class="s">More words in proportion to the number of ideas</span> — less condensed structures; repetition and elaboration;</li>
+  <li><span class="s">Paralinguistic features establish cohesion</span> — pauses, intonation changes, shared laughter, conversational turns signal connections or topic shifts;</li>
+  <li><span class="s">Relatively less precise quantification</span> — approximations: <i>a lot, a few, around five o’clock</i>.</li>
+</ul>
+
+<h3>Morphosyntactic differences</h3>
+<ul>
+  <li><span class="s">Greater grammatical complexity</span> — of a different kind: managing turns, overlaps, completing each other’s sentences, direct speech, deictic expressions; dynamic and interactive rather than hierarchical;</li>
+  <li><span class="s">Relatively frequent syntactic abnormalities</span> — false starts, hesitations, self-corrections; inversion of subject and verb, also with a poetic nuance (<i>“Gone are the days when life was so much easier”</i> vs <i>“The days when life was much easier are gone”</i>); topic fronting;</li>
+  <li><span class="s">Less careful sequencing</span> — ideas emerge in an associative, reactive way;</li>
+  <li><span class="s">Fragmented</span> — one idea unit at a time; units strung together with <i>and, then, but</i> or simply juxtaposed without connectives (context and intonation signal the relationship); allows rapid on-the-fly production and processing.</li>
+</ul>
+
+<div class="box key"><b class="lab">📖 Key takeaway</b>Features of speech are not deficiencies: they are adaptive mechanisms for face-to-face interaction.</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Spoken grammar</h2>
+
+<div class="box def"><b class="lab">Spoken grammar</b>Very different from written standard grammar; abbreviated and disjunctive.
+<ul>
+  <li><b>Abbreviated</b> — contractions; omission of auxiliary verbs, main verbs, articles, sometimes subjects: <i>“You want coffee?”</i>; <i>“Coffee?”</i> (written: <i>“Do you want…?”</i>, <i>“Would you like a cup of coffee?”</i>);</li>
+  <li><b>Disjunctive</b> — can omit the subject(s) of the sentence.</li>
+</ul></div>
+
+<p>Typical of written language that borrows from speech, e.g. advertising:</p>
+<ul>
+  <li><i>“Difficult morning?”</i> (no auxiliary, main verb, subject; written: <i>“Are you having a difficult morning?”</i>);</li>
+  <li>KitKat: <i>“Have a break, have a KitKat.”</i> (imperative, no subject, no tense);</li>
+  <li>word order and intonation pattern are essential clues in speech.</li>
+</ul>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Jakobson’s model of communication</h2>
+
+<div class="box who"><b class="lab">Who · Roman Jakobson</b>Prague School of Linguistics, 20th century; pioneer of structuralism; key figure in phonology and poetics; influenced semiotics, anthropology, literary criticism. One of the first to study systematically how language is influenced by its context. Goes beyond the linear sender–message–receiver model; each factor corresponds to a function of language.</div>
+
+<h3>6 factors of communication</h3>
+<ul>
+  <li><span class="s">Sender</span> (addresser) — individual/entity originating the message; encodes it (speaks, writes);</li>
+  <li><span class="s">Receiver</span> (addressee) — individual/entity the message is directed to; decodes it;</li>
+  <li><span class="s">Message</span> — the content conveyed; sequence of signs organized according to a code (verbal or visual);</li>
+  <li><span class="s">Context</span> — what the message refers to: reality, situation or topic (the “aboutness”);</li>
+  <li><span class="s">Contact</span> — physical channel and psychological connection between sender and receiver; medium (airwaves for speech, paper for writing); ability of both parties to establish and maintain communication (<i>“Can you hear me?”</i>); Jakobson was the first to include it;</li>
+  <li><span class="s">Code</span> — shared system of signs (language, gestures, symbols, images); both parties must understand it to encode and decode.</li>
+</ul>
+
+<h4>Dependence on the channel and register</h4>
+<ul>
+  <li>spoken language = dynamic representation of the world; written = more static;</li>
+  <li>face-to-face, email, fax, text message: the channel changes communication;</li>
+  <li>different register with friends in a pub vs parents, professors, employer; importance greater in intercultural and interlingual contexts.</li>
+</ul>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. Jakobson’s 6 functions of language</h2>
+
+<h3>Functions (focus of language)</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Function</th><th>Focus on</th><th>What it does</th></tr>
+<tr><td>Emotive / expressive</td><td>sender</td><td>feelings, attitudes, opinions, emotions</td></tr>
+<tr><td>Conative / appellative</td><td>receiver</td><td>to influence or elicit a response</td></tr>
+<tr><td>Poetic</td><td>message</td><td>emphasis on language itself, its aesthetic qualities and construction (rhymes, alliteration)</td></tr>
+<tr><td>Referential / denotative</td><td>context</td><td>reality or topic being discussed</td></tr>
+<tr><td>Phatic</td><td>contact</td><td>establishes, maintains or discontinues communication</td></tr>
+<tr><td>Metalingual / metalinguistic</td><td>code</td><td>language refers to the language system itself; clarifies or defines the code</td></tr>
+</table></div>
+
+<div class="box key"><b class="lab">📖 Key takeaway</b>Most real communication is <b>multifunctional</b>: one function is dominant, others are at work too.</div>
+
+<h3>Model applied to 6 examples</h3>
+<div class="tbl-wrap wide"><table>
+<tr><th>Message</th><th>Sender</th><th>Receiver</th><th>Context</th><th>Contact</th><th>Code</th></tr>
+<tr><td><b>1.</b> Text message: <i>“OMG! Just saw the most amazing sunset! Wish you were here”</i> + image</td><td>person texting</td><td>friend</td><td>sunset; shared experience; intimate relationship</td><td>mobile phone network; psychological connection</td><td>English; emojis; texting conventions</td></tr>
+<tr><td><b>2.</b> Public service announcement: <i>“Starting July 1st, all cyclists in Rome must wear helmets. Failure to comply will result in a €50 fine. Stay safe, wear a helmet.”</i></td><td>municipal authority of Rome</td><td>general public, cyclists in Rome (large audience, no interpersonal relationship)</td><td>new traffic law on cycling safety</td><td>TV, radio, posters, social media</td><td>English (originally Italian); legal terminology; warning signs</td></tr>
+<tr><td><b>3.</b> Dictionary entry <i>anarchy</i>: (1) <i>“a state of disorder due to absence or non-recognition of authority or other controlling systems”</i>; (2) <i>“absence of government and absolute freedom of the individual, regarded as a political ideal”</i></td><td>dictionary publisher/editor</td><td>any reader (large, impersonal audience)</td><td>English lexicon</td><td>physical book or online platform (offline computer = no access; online reading is decoded differently from paper, per neuroscience)</td><td>English; phonetic transcription; grammatical labels; numbered definitions</td></tr>
+<tr><td><b>4.</b> Child saying <i>“mama”</i> (a message can be a single word)</td><td>child</td><td>mother</td><td>child’s need (comfort, attention, help)</td><td>sound waves, auditory channel</td><td>simple vocalization understood in the family; American English (<i>mama</i> more common than in British English)</td></tr>
+<tr><td><b>5.</b> Slogan <i>“Just Do It”</i></td><td>Nike Corporation</td><td>general public (athletes, potential customers; Nike doesn’t know who)</td><td>sports, fitness, ambition, overcoming challenges; advertising</td><td>TV, billboards, social media, merchandise, magazines</td><td>English (brief, incisive, malleable; never translated, exported as it is, from Italy to Japan); iconic font and logo are part of the message</td></tr>
+<tr><td><b>6.</b> Phone call opening: <i>“Hello, can you hear me? Is this John?”</i></td><td>caller</td><td>person who answered (may not be John)</td><td>starting a phone conversation</td><td>acoustic connection; telephone line (if John is not in proximity, shouting doesn’t work)</td><td>spoken language</td></tr>
+</table></div>
+
+<h4>Functions of the 6 examples</h4>
+<ul>
+  <li><span class="s">1. Text message</span> — emotive dominant (<i>OMG</i>, <i>amazing</i>, exclamation marks, <i>wish you were here</i>); referential (<i>just saw the most amazing sunset</i> = factual event); phatic (implicit: sending the message maintains the bond; reply <i>“Wow, sounds beautiful”</i> keeps contact); conative (subtle: <i>wish you were here</i> = implied invitation);</li>
+  <li><span class="s">2. Announcement</span> — referential dominant (new regulation and consequences); strong conative (imperative <i>Stay safe, wear a helmet</i>); emotive (subtle: concern for well-being, but authoritative tone);</li>
+  <li><span class="s">3. Dictionary</span> — metalingual dominant (language that talks about language, defines the word); referential (disorder, government, political ideals);</li>
+  <li><span class="s">4. Mama</span> — phatic dominant (<i>“Mom, are you there? I need you now”</i>); conative (demand for attention/action: the mother runs to the child); emotive (distress, urgency, or happiness, e.g. welcoming the mother back home);</li>
+  <li><span class="s">5. Just Do It</span> — poetic dominant (concise, memorable, rhythm; effectiveness from form and evocative power, literal meaning reduced); conative (direct imperative, urges action); emotive (determination, empowerment, energy);</li>
+  <li><span class="s">6. Phone call</span> — phatic dominant (checks the channel); metalingual (subtle: <i>Is this John?</i> confirms the receiver’s identity, needed for the code to work); conative (subtle: request for confirmation).</li>
+</ul>
+
+<h3>More examples for each function</h3>
+
+<h4>Emotive</h4>
+<ul>
+  <li>Rome, sudden summer storm: <i>“Mannaggia! I left my umbrella at home. Che disastro!”</i> (= <i>Darn it!… What a disaster!</i>) → frustration, disappointment; tone of voice a strong indicator; goal is not to inform or command;</li>
+  <li>Instagram post: <i>“Just finished my first marathon! So incredibly <b>proud</b> and <b>exhausted</b>!”</i> + bold, exclamation marks, hashtag, celebratory emoji.</li>
+</ul>
+
+<h4>Conative</h4>
+<ul>
+  <li>parent in an Italian piazza: <i>“Marco, vieni qui subito!”</i> (= <i>Marco, come here immediately</i>): imperative; aims at an immediate action;</li>
+  <li>billboard: <i>“Buy now and save 50%!”</i>: imperative + persuasive statement; potential customer → actual customer;</li>
+  <li>politician: <i>“My fellow citizens, let us work together to build a better future.”</i>: appeal for collective action.</li>
+</ul>
+
+<h4>Referential</h4>
+<ul>
+  <li>news report: <i>“The temperature in Florence today reached 32 degrees Celsius with clear skies.”</i> (verifiable);</li>
+  <li>textbook: <i>“Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize foods with the aid of chlorophyll.”</i> (precise, objective);</li>
+  <li>conversation: <i>“The train to Milan leaves at 10:30 AM from platform 7.”</i></li>
+</ul>
+
+<h4>Phatic <small style="font-weight:400;color:var(--muted)">(small talk, ritualistic speech)</small></h4>
+<ul>
+  <li>two neighbours in an Italian town: <i>“Ciao, tutto bene?”</i> / <i>“Sì, grazie. E tu?”</i> (acknowledge the other, keep a friendly connection; a detailed answer would be strange);</li>
+  <li>phone: <i>“Hello, can you hear me now? Are you still there?”</i> (no emotive, no referential);</li>
+  <li>online meeting: <i>“Just testing my mic, can everyone hear me okay?”</i></li>
+</ul>
+
+<h4>Metalingual</h4>
+<ul>
+  <li>non-Italian speaker: <i>“Che significa prego?”</i> (= <i>What does prego mean?</i>);</li>
+  <li>grammar class: <i>“The verb ‘to be’ is irregular in English.”</i>;</li>
+  <li>clarification: <i>“By ‘urgent’, I mean it needs to be done before the end of the day, not next week.”</i></li>
+</ul>
+
+<h4>Poetic <small style="font-weight:400;color:var(--muted)">(not only in poetry)</small></h4>
+<ul>
+  <li>Italian proverb: <i>“Chi va piano, va sano e va lontano”</i> (alliteration <i>va piano, va sano, va lontano</i>; rhythm; memorable; meaning: do things slowly and properly to go far);</li>
+  <li>tongue twister: <i>“Peter Piper picked a peck of pickled peppers”</i> (alliteration of /p/; content secondary to the linguistic play);</li>
+  <li><i>“Just Do It”</i> (cognitive element, but conciseness, rhythm and structure make it poetic);</li>
+  <li>Shakespeare: <i>“The world is a stage”</i> (metaphor: vivid image, deeper meaning, artistic construction).</li>
+</ul>
+
+<h4>Multifunctionality and uses of the model</h4>
+<ul>
+  <li>advertising combines conative + poetic, sometimes metalingual, plus referential (gives some information);</li>
+  <li>useful in marketing, education, politics, interpersonal communication;</li>
+  <li>academic analysis: categorize communication across media, cultures, contexts;</li>
+  <li>professional writing: craft messages that inform, persuade or establish a connection;</li>
+  <li>personal growth: recognize one’s own and other people’s communication patterns, improve interactions.</li>
+</ul>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. Halliday’s model: metafunctions</h2>
+
+<p>Halliday reduces Jakobson’s 6 functions to <b>2 main functions + 1</b>.</p>
+
+<h3>3 metafunctions <small>(↔ register variables)</small></h3>
+<ul>
+  <li><span class="s">Ideational</span> — language used to convey information, express content (= Jakobson’s referential); the speaker/writer commits to language their knowledge of the world: naming and describing things in the environment; constructs experience of the external and internal world; ↔ <b>field</b>;</li>
+  <li><span class="s">Interpersonal</span> — language used to express the speaker’s beliefs, attitudes, evaluations and to influence others’ attitudes and behaviours; language for interaction; defines the relationship between speaker/writer and addressee and the roles adopted (persuading, informing, questioning); ↔ <b>tenor</b>;</li>
+  <li><span class="s">Textual</span> — instrumental to the other two: ensures that what is said/written is relevant and related to its context; potential to form the text into a coherent and cohesive entity; relation of language to its verbal and situational environment; ↔ <b>mode</b>.</li>
+</ul>
+
+<div class="box def"><b class="lab">Texture</b>Property of being a text; what distinguishes a text from a series of words; derives from the text functioning as a unity with respect to its environment; English resources: cohesion.</div>
+
+<h4>Metafunctions and mode</h4>
+<ul>
+  <li>ideational / referential texts are more likely written; interpersonal (emotive / conative) texts more likely spoken;</li>
+  <li>exceptions: conference paper = spoken but ideational (gives information); propagandistic text = written but interpersonal (borrows from speech, engages the consumer);</li>
+  <li>textual function generally characterizes written text (cohesion, coherence), but is important in speech too.</li>
+</ul>
+
+<div class="box def"><b class="lab">Systemic functional linguistics (Halliday)</b>Language is a social semiotic system, a resource for making meaning in social context; speaking, listening, writing, reading all stem from the meanings we want to create and exchange; the 3 metafunctions are simultaneously present in almost any act of communication.</div>
+
+<div class="box key"><b class="lab">📖 Key takeaway</b><b>Dominant</b> function = the aspect of meaning-making foregrounded in a given context; all three are always present. E.g. scientific report: mainly ideational, but formality (interpersonal) and clear structure (textual) matter; casual conversation: mainly interpersonal, but also informs and is organized.</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. Reasons for speaking, writing, listening, reading</h2>
+
+<h3>Ideational</h3>
+<h4>Speaking / writing</h4>
+<ul>
+  <li><span class="s">to inform</span> — facts, observations, data, news (<i>“The cat sat on the mat”</i>, <i>“The meeting is at 3:00 PM”</i>);</li>
+  <li><span class="s">to explain</span> — processes, concepts, how things work (photosynthesis; giving directions);</li>
+  <li><span class="s">to describe</span> — characteristics of people, places, things (a sunset, a character’s traits);</li>
+  <li><span class="s">to report</span> — narrating events, recounting experiences (a story, an incident);</li>
+  <li><span class="s">to hypothesize or theorize</span> — possibilities, predictions, abstract ideas (<i>“If we do this, then that might happen”</i>).</li>
+</ul>
+<h4>Listening / reading</h4>
+<ul>
+  <li>to learn = acquire information, facts, concepts (textbook, lecture, news);</li>
+  <li>to understand = comprehend explanations, descriptions, reports; build a knowledge base.</li>
+</ul>
+
+<h3>Interpersonal</h3>
+<h4>Speaking / writing</h4>
+<ul>
+  <li><span class="s">to persuade and influence</span> — request, command, argue a point, advertisement;</li>
+  <li><span class="s">to express feelings and attitudes</span> — joy, anger, compliment, criticism;</li>
+  <li><span class="s">to build or maintain relationships</span> — greeting, small talk, apology, affection; show solidarity; establish roles;</li>
+  <li><span class="s">to negotiate</span> — discuss and agree on terms, make deals;</li>
+  <li><span class="s">to ask and demand</span> — information, goods, services.</li>
+</ul>
+<h4>Listening / reading</h4>
+<ul>
+  <li>to respond = react to requests, commands, questions;</li>
+  <li>to empathize = grasp the emotions/attitudes conveyed;</li>
+  <li>to evaluate or judge = form an opinion, including the speaker’s/writer’s stance;</li>
+  <li>to participate = engage in dialogue; contribute to a (scholarly, written) discussion.</li>
+</ul>
+
+<h3>Textual</h3>
+<h4>Speaking / writing</h4>
+<ul>
+  <li><span class="s">to create coherent discourse</span> — structure the message so it makes sense (logical connectors, clear sentences, appropriate paragraphs);</li>
+  <li><span class="s">to manage the information flow</span> — what comes first (foregrounded) and how new information links to previous information (pronouns, conjunctions);</li>
+  <li><span class="s">to adapt to the channel</span> — spoken (dynamic, less lexically dense) vs written (crystallized, dense).</li>
+</ul>
+<h4>Listening / reading</h4>
+<ul>
+  <li>to follow the flow of information = how the text is organized, what is emphasized;</li>
+  <li>to identify logical connections = relationships between parts of the message;</li>
+  <li>to process meaning efficiently and effectively.</li>
+</ul>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11">11. Text types by dominant metafunction</h2>
+
+<h3>Ideational <small>(represents experience: information, facts, descriptions, logical relations)</small></h3>
+<h4>Written</h4>
+<ul>
+  <li><span class="s">Scientific report / research paper</span> — presents objective findings, methodologies, data, conclusions (medical paper on a clinical trial; engineering report on a bridge’s stability);</li>
+  <li><span class="s">Textbook / encyclopedia entry</span> — systematically explains concepts, theories, factual knowledge (biology textbook chapter on cellular respiration; Wikipedia entry on the history of Rome);</li>
+  <li><span class="s">Hard news report</span> — facts, not interpretation: who, what, when, where, why (article on a political decision or a natural disaster);</li>
+  <li><span class="s">Instruction manual / procedural text</span> — representation of a process, step by step (furniture assembly instructions; cake recipe; software usage guide);</li>
+  <li><span class="s">Historical account / biography</span> — narrates past events and lives; factual accuracy, chronological coherence (book on the decline of the Roman Empire; autobiography).</li>
+</ul>
+<h4>Spoken</h4>
+<ul>
+  <li><span class="s">Lecture / presentation</span> — conveys information, explains concepts, presents research (professor explaining quantum physics; business presentation on market trends);</li>
+  <li><span class="s">News broadcast</span> — factual updates delivered orally (evening news anchor);</li>
+  <li><span class="s">Tour guide commentary</span> — facts, no opinion or evaluation: <i>“This is the Colosseum, built in 70–80 AD, capable of holding 50,000 spectators.”</i>;</li>
+  <li><span class="s">Giving directions</span> — sequence of actions: <i>“Go straight for two blocks, then turn left at the traffic light.”</i></li>
+</ul>
+
+<h3>Interpersonal <small>(enacts social relations: attitudes, opinions, influence)</small></h3>
+<h4>Written</h4>
+<ul>
+  <li><span class="s">Advertisement / persuasive essay</span> — persuasive language, appeals, evaluative lexis; the receiver is addressed directly (political manifesto; car ad: <i>“You deserve this luxury”</i>);</li>
+  <li><span class="s">Opinion piece / editorial</span> — unlike objective journalistic types, expresses the writer’s stance, judgment, emotional response (newspaper editorial arguing for a policy; blog post with strong personal views: wants to gain consensus);</li>
+  <li><span class="s">Letter of complaint / apology</span> — engages the receiver to express dissatisfaction, regret, or request redress (letter to customer service about a faulty product; email apologizing for a mistake);</li>
+  <li><span class="s">Personal email / letter to a friend</span> — maintain social connection, share feelings, personal warmth: <i>“Just wanted to say hi, how have you been?”</i>; <i>“I was so sad to hear your news.”</i>;</li>
+  <li><span class="s">Written political speech</span> — rally support, persuade voters, express solidarity, rhetorical devices (close to the language of advertising); <i>“We must stand united for our future.”</i>; Jakobson: conative; Halliday: interpersonal.</li>
+</ul>
+<h4>Spoken</h4>
+<ul>
+  <li><span class="s">Debate / argument</span> — persuade, challenge, express opinions (parliamentary debate; heated discussion among friends);</li>
+  <li><span class="s">Interview</span> — demands or gives information, establishes roles (job interview: questions about previous experience; police interview: details about an event);</li>
+  <li><span class="s">Conversation</span> — establish and maintain social bonds, share experiences, reciprocal interaction (<i>“How was your weekend?”</i>; <i>“I agree with you completely.”</i>; <i>“What do you think?”</i>); often also phatic function, a subtype of interpersonal focus on contact;</li>
+  <li><span class="s">Service encounter</span> — exchange of goods and services through offers, commands, requests (<i>“A coffee, please.”</i> / <i>“Here you go.”</i>; <i>“Please sign here.”</i>).</li>
+</ul>
+
+<h3>Textual <small>(organizes the message; in support of the ideational and interpersonal)</small></h3>
+<p>Transversal metafunction: concerns the structure of the message, so that it is coherent, cohesive and effective.</p>
+<h4>Written</h4>
+<ul>
+  <li><span class="s">Academic essay / research abstract</span> — supports the ideational function: logical organization, clear thematic progression, cohesive links (abstract of a journal article: concise, highly structured summary of key information and findings, later developed in the article);</li>
+  <li><span class="s">Formal letter / report</span> — supports ideational and/or interpersonal: conventions of layout, headings, logical sequencing for clarity and professionalism (business report; formal proposal: introduction, background, analysis, conclusive recommendations);</li>
+  <li><span class="s">Poetry / literary fiction</span> — supports the other two functions, especially for aesthetic impact: rhythm, rhyme, imagery, narrative structure, sentence patterns; Jakobson’s poetic function falls within Halliday’s textual metafunction (sonnet: rigid structure; novel with complex narrative techniques);</li>
+  <li><span class="s">Legal document / contract</span> — supports mainly ideational but also interpersonal (a contract must be signed by at least two people; legal language performs both); precision, unambiguous organization, clear referencing to avoid misinterpretation (property deed; terms and conditions agreement).</li>
+</ul>
+<h4>Spoken</h4>
+<ul>
+  <li><span class="s">Formal speech</span> — supports the interpersonal function (dominant: inspire) and often the ideational (inform); relies on well-structured argument, rhetorical devices, clear transitions; introduction, main points, conclusion; signposting phrases (<i>firstly</i>, <i>in conclusion</i>); e.g. commencement address;</li>
+  <li><span class="s">Planned public announcement</span> — supports the ideational function (some interpersonal); designed for clarity and immediate comprehension; intonation and pause patterns: <i>“Attention all passengers, the train to Milan is now departing from platform 5.”</i>;</li>
+  <li><span class="s">News commentary</span> — supports the ideational function (little interpersonal); credibility relies on clear logical presentation of arguments and evidence (radio pundit breaking down a political event with clear topic sentences and logical flow).</li>
+</ul>
+
+<div class="box key"><b class="lab">📖 Key takeaway</b>For Halliday we write, read, speak and listen because language is our primary tool for making meaning in our social world; the specific reason depends on which metafunction (ideational, interpersonal, textual) is foregrounded.</div>
+
+</div>
+</body>
+</html>
