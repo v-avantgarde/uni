@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L37 · Lecture notes · Università di Parma</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0818;--ink:#ece4fa;--strong:#fff;--muted:#a99bc9;--line:rgba(255,255,255,.12);--pink:255,138,200;--violet:176,148,255;--sky:124,196,255}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;min-height:100vh;
+background:radial-gradient(900px 520px at 12% -6%,rgba(168,85,247,.34),transparent 62%),radial-gradient(800px 520px at 96% 2%,rgba(244,114,182,.26),transparent 60%),radial-gradient(760px 600px at 50% 112%,rgba(96,165,250,.14),transparent 60%);background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 18px 120px}
+a{color:inherit;text-decoration:none}
+.gt{background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 55%,rgb(var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-radius:36px;padding:44px 40px 36px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(94,40,160,.62),rgba(36,16,72,.78) 55%,rgba(120,36,110,.45))}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,200,.38),transparent 68%)}
+.hero::after{content:"";position:absolute;left:-70px;bottom:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,196,255,.22),transparent 68%)}
+.hero>*{position:relative;z-index:1}
+h1{margin:0 0 30px;font-size:clamp(1.7rem,4.3vw,3.05rem);line-height:1.13;font-weight:900;letter-spacing:.015em;text-transform:uppercase;color:var(--strong)}
+h1 .l37{display:inline-block;margin-right:.18em;filter:drop-shadow(0 0 16px rgba(255,138,200,.4))}
+.uni{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{height:84px;min-width:74px;display:flex;align-items:center;flex:none}
+.logo img{height:100%;width:auto;max-width:230px;display:block;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.logo .fb{display:none;width:74px;height:74px}
+.logo.nologo img{display:none}.logo.nologo .fb{display:block}
+.uni-name{font-size:1.45rem;font-weight:700;color:var(--strong);line-height:1.2}
+.uni-name small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--sky));margin-bottom:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{border-radius:20px;padding:14px 10px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1)}
+.stat b{display:block;font-size:1.9rem;line-height:1.1;font-weight:800;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* TOOLBAR */
+.bar{position:sticky;top:10px;z-index:20;margin:20px 0 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-radius:22px;background:rgba(22,12,42,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.bar input{flex:1 1 220px;min-width:0;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:10px 16px;font:inherit;outline:none}
+.bar input:focus{border-color:rgba(var(--pink),.6);box-shadow:0 0 0 3px rgba(var(--pink),.15)}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:9px 15px;border-radius:16px;font:inherit;font-size:.9rem;cursor:pointer;transition:.2s}
+.btn:hover{background:linear-gradient(90deg,rgba(var(--pink),.3),rgba(var(--sky),.25));border-color:transparent}
+.jump{display:flex;gap:8px}
+
+/* SEMESTER */
+.sem{margin-top:44px}
+.semhead{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.pill{padding:9px 22px;border-radius:999px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;color:#13091f;background:linear-gradient(90deg,rgb(var(--pink)),rgb(var(--violet)) 60%,rgb(var(--sky)));white-space:nowrap}
+.semline{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--pink),.7),rgba(var(--sky),.5),transparent)}
+
+/* SUBJECTS */
+.subject{margin:26px 0 38px;border-radius:34px;padding:28px 26px 26px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 40%)}
+.shead{display:flex;gap:18px;align-items:center;margin-bottom:6px}
+.roman{flex:none;width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-size:1.7rem;font-weight:900;color:#13091f;background:linear-gradient(135deg,rgb(var(--pink)),rgb(var(--violet)) 55%,rgb(var(--sky)));box-shadow:0 10px 26px rgba(168,85,247,.35)}
+.subject h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.25;color:var(--strong)}
+.taught{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.group{margin:26px 4px 12px;display:flex;align-items:center;gap:12px;font-size:.82rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--sky))}
+.group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--sky),.5),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px}
+.group+.grid{margin-top:0}
+
+/* MODULES */
+.mod{--m:176,148,255;border-radius:26px;border:1px solid rgba(var(--m),.38);background:linear-gradient(165deg,rgba(var(--m),.17),rgba(255,255,255,.02) 58%);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.mod:hover{box-shadow:0 14px 40px rgba(var(--m),.16);transform:translateY(-2px)}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;position:relative}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,rgb(var(--m)),rgba(var(--m),.15))}
+.mnum{flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#13091f;background:linear-gradient(135deg,rgb(var(--m)),rgba(var(--m),.65))}
+.mnum.dot::after{content:"";width:14px;height:14px;border-radius:50%;background:#13091f;opacity:.75}
+.mhead{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kick{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:rgb(var(--m))}
+.mtitle{font-size:1.08rem;font-weight:700;color:var(--strong);line-height:1.3}
+.tagc{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;margin-left:6px;border-radius:999px;background:rgba(var(--m),.25);color:rgb(var(--m));vertical-align:2px;white-space:nowrap}
+.prof{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);margin-top:2px}
+.prof i{font-style:normal;font-size:.68rem;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#13091f;background:rgb(var(--m))}
+.cnt{flex:none;font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.chev{flex:none;width:11px;height:11px;border-right:2.5px solid rgb(var(--m));border-bottom:2.5px solid rgb(var(--m));transform:rotate(45deg);transition:transform .25s;margin:0 4px 4px 2px}
+.mod[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.secs{padding:2px 14px 16px;display:flex;flex-direction:column;gap:7px}
+.sec{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid transparent;transition:.2s}
+a.sec:hover{background:rgba(var(--m),.22);border-color:rgba(var(--m),.55);transform:translateX(4px)}
+.sn{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:.82rem;font-weight:800;background:rgba(var(--m),.25);color:rgb(var(--m))}
+.st{flex:1;font-size:.96rem;line-height:1.4;color:var(--ink)}
+.ar{flex:none;opacity:.35;transition:.2s;color:rgb(var(--m));font-weight:700}
+a.sec:hover .ar{opacity:1;transform:translateX(3px)}
+.sec.pending{border:1px dashed rgba(var(--m),.45);background:transparent}
+.sec.pending .st{color:var(--muted)}
+.soon{flex:none;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+.hide{display:none!important}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.foot{margin-top:50px;text-align:center;color:var(--muted);font-size:.85rem}
+.top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:1.2rem;font-weight:800;color:#13091f;background:linear-gradient(135deg,rgb(var(--pink)),rgb(var(--sky)));box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s}
+.top.on{opacity:1;pointer-events:auto}
+@media (max-width:700px){.hero{padding:30px 22px 26px}.stats{grid-template-columns:repeat(2,1fr)}.subject{padding:20px 14px}.jump{display:none}.logo{height:66px}}
+</style>
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1><span class="l37 gt">(L37)</span> Global Studies for Sustainable Local and International Development and Cooperation</h1>
+  <div class="uni">
+    <!-- LOGO: put your file next to this page and name it logo.png (transparent background, so a white logo shows nicely) -->
+    <div class="logo"><img src="logo.png" alt="Università degli Studi di Parma" onerror="this.parentNode.classList.add('nologo')">
+      <svg class="fb" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8ac8"/><stop offset=".55" stop-color="#b094ff"/><stop offset="1" stop-color="#7cc4ff"/></linearGradient></defs><path d="M32 10 6 24l26 14 26-14-26-14Z" fill="url(#g)"/><path d="M16 33v11c0 4 7 8 16 8s16-4 16-8V33l-16 8.6L16 33Z" fill="url(#g)" opacity=".75"/><path d="M58 24v18" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div class="uni-name"><small>University</small>Università degli Studi di Parma</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2</b><span>Subjects</span></div>
+    <div class="stat"><b>10</b><span>Modules</span></div>
+    <div class="stat"><b>42</b><span>Sections ready</span></div>
+    <div class="stat"><b>5</b><span>Professors</span></div>
+  </div>
+</header>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="Search a section, module or professor…" aria-label="Search">
+  <div class="jump"><a class="btn" href="#subj1">I · English</a><a class="btn" href="#subj2">II · Migration</a></div>
+  <button class="btn" id="open">Expand all</button>
+  <button class="btn" id="close">Collapse all</button>
+</div>
+
+<!-- ============ SEMESTER BLOCK · copy this whole <section class="sem"> for the next semester ============ -->
+<section class="sem">
+  <div class="semhead"><span class="pill">1st year · 1st semester</span><span class="semline"></span></div>
+
+  <!-- ===== SUBJECT I ===== -->
+  <section class="subject" id="subj1">
+    <div class="shead"><div class="roman">I</div>
+      <div><h2>English for Academic Purposes and Soft Skills</h2><p class="taught">Taught by Prof. Michela Canepari · 13 sections</p></div></div>
+    <div class="grid">
+<details class="mod" open style="--m:174,112,250"><summary>
+<span class="mnum">1</span>
+<span class="mhead">
+<span class="mtitle">Introduction to Academic English and Soft Skills</span>
+</span><span class="cnt">3</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/ACADEMIC%20ENGLISH%201.1%20Introduction%20and%20Definitions.html"><span class="sn">1</span><span class="st">Introduction and definitions</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/ACADEMIC%20ENGLISH%201.2%20Fundamental%20Characteristics.html"><span class="sn">2</span><span class="st">The fundamental characteristics of Academic English</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/ACADEMIC%20ENGLISH%201.3%20Written%20vs%20Spoken%20Language.html"><span class="sn">3</span><span class="st">The differences between written and spoken language and their functions</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:255,120,176"><summary>
+<span class="mnum">2</span>
+<span class="mhead">
+<span class="mtitle">Non Verbal Elements of Communication</span>
+</span><span class="cnt">3</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/NONVERBAL%202.1%20Non%20verbal%20communication.html"><span class="sn">1</span><span class="st">Non verbal communication</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/NONVERBAL%202.2%20The%20paralinguistic%20elements%20of%20communication.html"><span class="sn">2</span><span class="st">The paralinguistic elements of communication</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/NONVERBAL%202.3%20The%20different%20genres%20and%20types%20of%20texts%20in%20the%20academic%20field.html"><span class="sn">3</span><span class="st">The different genres and types of texts in the academic field</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:255,214,64"><summary>
+<span class="mnum">3</span>
+<span class="mhead">
+<span class="mtitle">Writing an Effective Academic Text</span>
+</span><span class="cnt">3</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/WRITING%203.1%20The%20paragraph%20and%20its%20various%20functions.html"><span class="sn">1</span><span class="st">The paragraph and its various functions</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/WRITING%203.2%20Analysing%2C%20understanding%20and%20producing%20an%20academic%20text.html"><span class="sn">2</span><span class="st">Analysing, understanding and producing an academic text</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/WRITING%203.3%20Different%20types%20of%20text%20and%20their%20strategies.html"><span class="sn">3</span><span class="st">Different types of text and their strategies</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:255,110,100"><summary>
+<span class="mnum">4</span>
+<span class="mhead">
+<span class="mtitle">Developing Useful Soft Skills</span>
+</span><span class="cnt">4</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/SOFT%20SKILLS%204.1%20Tools%20for%20Academic%20Research.html"><span class="sn">1</span><span class="st">Tools for academic research</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/SOFT%20SKILLS%204.2%20Oral%20Academic%20Language.html"><span class="sn">2</span><span class="st">Oral academic language</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/SOFT%20SKILLS%204.3%20Language%20and%20Cultural%20Strategies.html"><span class="sn">3</span><span class="st">Language and cultural strategies and skills for effective communication</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20English%20for%20Academic%20Purposes%20and%20Soft%20Skills/SOFT%20SKILLS%204.4%20Intercultural%20aspects%20of%20language.html"><span class="sn">4</span><span class="st">Intercultural aspects of language</span><span class="ar">→</span></a>
+</div></details>
+    </div>
+  </section>
+
+  <!-- ===== SUBJECT II ===== -->
+  <section class="subject" id="subj2">
+    <div class="shead"><div class="roman">II</div>
+      <div><h2>Migration, Development and International Cooperation</h2><p class="taught">29 sections · four professors</p></div></div>
+    <div class="group">Anthropology</div>
+    <div class="grid">
+<details class="mod" open style="--m:255,138,38"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="mtitle">Anthropology of Sustainability</span>
+<span class="prof"><i>MG</i>Prof. Martina Giuffrè</span>
+</span><span class="cnt">8</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.1%20%28G%29%20Voices%2C%20Perspectives%2C%20and%20Journeys%20Toward%20the%20Other.html"><span class="sn">1</span><span class="st">Anthropology of Sustainability: Voices, Perspectives, and Journeys Toward the Other</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.2%20%28G%29%20Anthropology%20as%20a%20Critical%20and%20Applied%20Discipline.html"><span class="sn">2</span><span class="st">Anthropology as a Critical and Applied Discipline</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.3%20%28G%29%20Colonialism%2C%20Anthropology%2C%20and%20the%20Construction%20of%20Otherness.html"><span class="sn">3</span><span class="st">Colonialism, Anthropology, and the Construction of Otherness</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.4%20%28G%29%20Universalism%20and%20Relativism.html"><span class="sn">4</span><span class="st">Universalism and Relativism</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.5%20%28G%29%20Introduction%20to%20Fieldwork%20in%20Anthropology.html"><span class="sn">5</span><span class="st">Introduction to Fieldwork in Anthropology</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.6%20%28G%29%20The%20Concept%20of%20Gender.html"><span class="sn">6</span><span class="st">The Concept of Gender</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.7%20%28G%29%20Global%20and%20Local.html"><span class="sn">7</span><span class="st">Global and Local</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/SUSTAINABILITY%201.8%20%28G%29%20Introduction%20to%20Development%20Anthropology.html"><span class="sn">8</span><span class="st">Introduction to Development Anthropology</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:46,196,132"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="mtitle">Anthropology and Decolonisation of Conservation</span>
+<span class="prof"><i>STC</i>Prof. Sabrina Tosi Cambini</span>
+</span><span class="cnt">6</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.1%20The%20Concept%20of%20Culture.html"><span class="sn">1</span><span class="st">The Concept of Culture</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.2%20The%20Process%20of%20Ethnicization.html"><span class="sn">2</span><span class="st">The Process of Ethnicization</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.3%20Beyond%20the%20Nature-Culture%20Dichotomy.html"><span class="sn">3</span><span class="st">Beyond the Nature/Culture Dichotomy</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.4%20Environmental%20Anthropology%20and%20Fortress%20Conservation.html"><span class="sn">4</span><span class="st">Environmental Anthropology and Fortress Conservation</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.5%20Urban%20Environement%20and%20Applied%20Anthropology.html"><span class="sn">5</span><span class="st">Urban Environment and Applied Anthropology</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/ANTHROPOLOGY/DECOLONISATION%20OF%20CONSERV%202.6%20Mobility%2C%20Borders%20and%20Environmental%20Migration.html"><span class="sn">6</span><span class="st">Mobility, Borders and Environmental Migration</span><span class="ar">→</span></a>
+</div></details>
+    </div>
+    <div class="group">Sociology of Development and Migration</div>
+    <div class="grid">
+<details class="mod" open style="--m:184,146,255"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="kick">Sociology of Development and Migration</span>
+<span class="mtitle">Development and Peace <em class="tagc">Unit 1</em></span>
+<span class="prof"><i>AC</i>Prof. Andrea Castronovo</span>
+</span><span class="cnt">2</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%201.1%20%28C%29%20Development.html"><span class="sn">1</span><span class="st">Development</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%201.2%20%28C%29%20Peace.html"><span class="sn">2</span><span class="st">Peace</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:238,138,232"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="kick">Sociology of Development and Migration</span>
+<span class="mtitle">Myanmar Case Study <em class="tagc">Unit 2</em></span>
+<span class="prof"><i>AC</i>Prof. Andrea Castronovo</span>
+</span><span class="cnt">2</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%202.1%20%28C%29%20Myanmar%20case%20study.html"><span class="sn">1</span><span class="st">Myanmar Case Study: Part 1</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%202.2%20%28C%29%20Myanmar%20case%20study.html"><span class="sn">2</span><span class="st">Myanmar Case Study: Part 2</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:148,172,255"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="kick">Sociology of Development and Migration</span>
+<span class="mtitle">Unit 3</span>
+<span class="prof"><i>SB</i>Prof. Simone Baglioni</span>
+</span><span class="cnt">6</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.1%20%28B%29%20Introduction%20to%20the%20course.html"><span class="sn">1</span><span class="st">Introduction to the course</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.2%20%28B%29%20Migration%20and%20Development.html"><span class="sn">2</span><span class="st">Migration and Development</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.3%20%28B%29%20Remittances.html"><span class="sn">3</span><span class="st">Remittances</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.4%20%28B%29%20Diasporas.html"><span class="sn">4</span><span class="st">Diasporas</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.5%20%28B%29%20Labour%20market%20and%20migration%3B%20the%20segmentation.html"><span class="sn">5</span><span class="st">Labour market and migration: the segmentation</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%203.6%20%28B%29%20Migration%20and%20the%20labour%20market%20in%20Europe.html"><span class="sn">6</span><span class="st">Migration and the labour market in Europe</span><span class="ar">→</span></a>
+</div></details>
+<details class="mod" open style="--m:88,140,238"><summary>
+<span class="mnum dot"></span>
+<span class="mhead">
+<span class="kick">Sociology of Development and Migration</span>
+<span class="mtitle">Unit 4</span>
+<span class="prof"><i>SB</i>Prof. Simone Baglioni</span>
+</span><span class="cnt">5</span><span class="chev"></span></summary><div class="secs">
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%204.1%20%28B%29%20Migration%20Governance.html"><span class="sn">1</span><span class="st">Migration Governance</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%204.2%20%28B%29%20Forced%20Migration.html"><span class="sn">2</span><span class="st">Forced Migration</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%204.3%20%28B%29%20Trafficking%20and%20Smuggling.html"><span class="sn">3</span><span class="st">Trafficking and Smuggling</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%204.4%20%28B%29%20Migrant%20Entrepreneurship.html"><span class="sn">4</span><span class="st">Migrant Entrepreneurship</span><span class="ar">→</span></a>
+<a class="sec" target="_blank" rel="noopener" href="1-1%20Migration%2C%20Development%20and%20International%20Cooperation/SOCIOLOGY%20OF%20DEVELOPMENT%20AND%20MIGRATION/SOCIOLOGY%204.5%20%28B%29%20Migration%20and%20Colonialism.html"><span class="sn">5</span><span class="st">Migration and Colonialism</span><span class="ar">→</span></a>
+</div></details>
+    </div>
+  </section>
+</section>
+<!-- ============ end of semester block ============ -->
+
+<div class="empty" id="empty">Nothing matches that search.</div>
+<div class="foot"><span class="gt">L37</span> · Università degli Studi di Parma</div>
+</div>
+<button class="top" id="top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var q=document.getElementById('q'),mods=[].slice.call(document.querySelectorAll('.mod'));
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function run(){
+    var t=norm(q.value.trim()),any=false;
+    mods.forEach(function(m){
+      var head=norm(m.querySelector('summary').textContent),modHit=t&&head.indexOf(t)>-1,vis=0;
+      [].forEach.call(m.querySelectorAll('.sec'),function(s){
+        var ok=!t||modHit||norm(s.textContent).indexOf(t)>-1;
+        s.classList.toggle('hide',!ok); if(ok)vis++;
+      });
+      m.classList.toggle('hide',vis===0); if(vis){any=true; if(t)m.open=true;}
+    });
+    [].forEach.call(document.querySelectorAll('.subject'),function(s){
+      s.classList.toggle('hide',!s.querySelector('.mod:not(.hide)'));
+    });
+    [].forEach.call(document.querySelectorAll('.group'),function(g){
+      var n=g.nextElementSibling; g.classList.toggle('hide',!n||!n.querySelector('.mod:not(.hide)'));
+    });
+    document.getElementById('empty').style.display=any?'none':'block';
+  }
+  q.addEventListener('input',run);
+  document.getElementById('open').onclick=function(){mods.forEach(function(m){m.open=true})};
+  document.getElementById('close').onclick=function(){mods.forEach(function(m){m.open=false})};
+  var top=document.getElementById('top');
+  window.addEventListener('scroll',function(){top.classList.toggle('on',window.scrollY>600)});
+  top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+<script src="nav.js" data-page="index" defer></script>
+</body>
+</html>
